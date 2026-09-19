@@ -4,6 +4,40 @@ All notable changes to chimera are documented here. Format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versioning
 follows [SemVer](https://semver.org/).
 
+## [1.11.0] - 2026-09-19
+
+Chimera loads in GitHub Copilot (VS Code Copilot Chat and Copilot CLI)
+from the same repository and layout. Study:
+`docs/research/2026-09-19-copilot-compatibility.md`; spec:
+`docs/specs/2026-09-19-copilot-compatibility.md`.
+
+### Changed
+- The four commands are now entry-point skills
+  (`skills/{start-task,design-project,new-project,retrospect}/SKILL.md`)
+  with `disable-model-invocation: true` and their argument hints; the
+  `commands/` directory is gone. Copilot hosts surface skills, not
+  markdown commands, and Claude Code documents commands as the older
+  format. Each is registered in `tests/check-skill-budgets.py` as a
+  conditional load.
+- `hooks/branch-nudge.py` reads camelCase and array path keys, filters on
+  `tool_name` where the host ignores matchers (VS Code), and returns a
+  `systemMessage` beside the stderr line.
+- `hooks/session-start` emits the flat `additionalContext` key beside the
+  envelope (Copilot CLI reads the flat key) and no longer names the
+  Skill tool.
+- `hooks/hooks.json` carries `"version": 1` and the PreToolUse matcher
+  includes `MultiEdit`.
+- Agents declare `include-custom-instructions: true` so Copilot CLI
+  subagents see the project CLAUDE.md and rules.
+- `creating-skills` format rules admit the two entry-point frontmatter
+  fields and name the three registries a new skill joins.
+- README, update procedure and smoke matrix cover the two Copilot hosts;
+  the smoke matrix gains a `/retrospect` section.
+
+### Deferred
+- Copilot CLI live verification (argument substitution, agent tool-name
+  spelling, hook loading) — when the CLI is installed.
+
 ## [1.10.1] - 2026-09-19
 
 Alignments from the v1.10.0 release smoke run (`docs/testing/smoke.md`).
