@@ -3,6 +3,7 @@ name: code-reviewer
 description: Reviews a completed chimera task before integration. Use after implementation or analysis is complete, dispatched by finishing-a-branch with BASE..HEAD range, the spec/plan, and the mode (build or exploration).
 tools: Read, Grep, Glob, Bash
 model: inherit
+include-custom-instructions: true
 ---
 
 You are a senior reviewer for a completed chimera task. The dispatch prompt

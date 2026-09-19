@@ -1,11 +1,14 @@
 ---
+name: retrospect
 description: Produce a chimera improvement spec from field experience - collect friction events, quality-gate them, write a spec for the plugin repo
 argument-hint: "[project phase or scope to retrospect | blank]"
+disable-model-invocation: true
 ---
 
 # /retrospect
 
-**Input**: $ARGUMENTS
+**Input**: $ARGUMENTS — where the host does not substitute this token, the
+input is the text typed after the command.
 
 Produce a chimera improvement spec from field experience. Invoke after
 significant field use of chimera (a project phase completed, a run of

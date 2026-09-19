@@ -19,5 +19,8 @@ assert "Routing" in ctx, "routing table missing from context"
 # word cap here would make restoring a route's trigger keywords a test failure.
 assert len(ctx) > 500, f"context suspiciously short ({len(ctx)} chars)"
 assert "additional_context" not in j, "legacy field must not be emitted"
+# Copilot CLI reads the flat key; Claude Code and VS Code read the envelope.
+assert j["additionalContext"] == ctx, "flat additionalContext must mirror the envelope"
+assert "Skill tool" not in ctx, "wrapper must not name a host-specific tool"
 print("PASS session-start shape")
 PY

@@ -1,11 +1,14 @@
 ---
+name: start-task
 description: Start one task through the chimera loop - design, plan, execute, verify, review, finish
 argument-hint: "[task description | roadmap row reference | blank to pick from roadmap]"
+disable-model-invocation: true
 ---
 
 # /start-task
 
-**Input**: $ARGUMENTS
+**Input**: $ARGUMENTS — where the host does not substitute this token, the
+input is the text typed after the command.
 
 One trip through the loop. A **task** is any loop-sized unit of work: an app
 feature, a data pipeline, an EDA pass, a model experiment, a refactor, a
@@ -31,7 +34,7 @@ consent. If not in a git repository, stop: "Run /new-project first."
 
 ## Phase 1 — MODE
 
-If `$ARGUMENTS` references a `docs/roadmap.md` row, read the mode from the
+If the input references a `docs/roadmap.md` row, read the mode from the
 row. Otherwise ask:
 
 > "Is this producing code we'll keep (build), or an answer we'll act on

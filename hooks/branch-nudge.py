@@ -2,7 +2,10 @@
 """Warn-only nudge: editing source files on main/master suggests /start-task.
 
 Never blocks (always exit 0). Git context is resolved from the edited file's
-directory, not the CWD. Spec: docs/specs/2026-07-29-chimera-v1-design.md §3.2
+directory, not the CWD. Three hosts send PreToolUse payloads: Claude Code and
+Copilot CLI use snake_case keys and Claude tool names, and their matcher
+already limits the hook to edit tools; VS Code uses camelCase keys, its own
+tool names, and ignores matchers, so this script filters on tool_name itself.
 """
 import json
 import os
@@ -11,6 +14,18 @@ import sys
 
 DOC_BASENAMES = ("CHANGELOG", "README", "LICENSE")
 DOC_EXACT = (".gitignore", ".gitattributes", ".editorconfig")
+
+# Claude names first (Claude Code; Copilot CLI maps its tools to these), then
+# the VS Code names as documented, then Copilot CLI runtime names. An unknown
+# tool_name is treated as a non-edit: a silent nudge costs less than one that
+# fires on every read.
+EDIT_TOOLS = frozenset({
+    "Write", "Edit", "MultiEdit", "NotebookEdit",
+    "editFiles", "createFile", "create_file", "replace_string_in_file",
+    "insert_edit_into_file", "multi_replace_string_in_file", "apply_patch",
+    "create", "edit", "str_replace_editor",
+})
+PATH_KEYS = ("file_path", "notebook_path", "filePath", "path")
 
 
 def is_doc(path: str) -> bool:
@@ -23,21 +38,18 @@ def is_doc(path: str) -> bool:
     )
 
 
-def main() -> int:
-    if os.environ.get("CHIMERA_SILENCE_NUDGE") == "1":
-        return 0
-    try:
-        payload = json.load(sys.stdin)
-        ti = payload.get("tool_input", {})
-        path = ti.get("file_path") or ti.get("notebook_path") or ""
-    except Exception:
-        return 0
-    if not path or is_doc(path):
-        return 0
-    workdir = os.path.dirname(os.path.abspath(path)) or "."
-    if not os.path.isdir(workdir):
-        workdir = os.getcwd()
-    branch = ""
+def edited_paths(payload: dict) -> list:
+    """Return the candidate paths from a payload, in any host's key shape."""
+    ti = payload.get("tool_input") or {}
+    paths = [ti.get(k) for k in PATH_KEYS if ti.get(k)]
+    files = ti.get("files")
+    if isinstance(files, list):
+        paths.extend(f for f in files if isinstance(f, str))
+    return paths
+
+
+def current_branch(workdir: str) -> str:
+    """Return the branch name, or an empty string outside a git repo."""
     for cmd in (["rev-parse", "--abbrev-ref", "HEAD"],
                 ["symbolic-ref", "--short", "HEAD"]):  # fallback: unborn branch (fresh repo)
         try:
@@ -46,18 +58,38 @@ def main() -> int:
                 capture_output=True, text=True, timeout=5,
             )
         except Exception:
-            return 0
+            return ""
         if r.returncode == 0:
-            branch = r.stdout.strip()
-            break
-    if not branch:
-        return 0  # not a git repo
+            return r.stdout.strip()
+    return ""
+
+
+def main() -> int:
+    if os.environ.get("CHIMERA_SILENCE_NUDGE") == "1":
+        return 0
+    try:
+        payload = json.load(sys.stdin)
+    except Exception:
+        return 0
+    tool = payload.get("tool_name")
+    if tool and tool not in EDIT_TOOLS:
+        return 0
+    paths = [p for p in edited_paths(payload) if not is_doc(p)]
+    if not paths:
+        return 0
+    workdir = os.path.dirname(os.path.abspath(paths[0])) or "."
+    if not os.path.isdir(workdir):
+        workdir = os.getcwd()
+    branch = current_branch(workdir)
     if branch in ("main", "master"):
-        print(
+        message = (
             "chimera: editing source on {} - for task work, /start-task will "
-            "branch first. (CHIMERA_SILENCE_NUDGE=1 to mute)".format(branch),
-            file=sys.stderr,
+            "branch first. (CHIMERA_SILENCE_NUDGE=1 to mute)".format(branch)
         )
+        # stderr for Claude Code's transcript; systemMessage is the documented
+        # user-visible channel on VS Code and is also honored by Claude Code.
+        print(message, file=sys.stderr)
+        print(json.dumps({"systemMessage": message}))
     return 0
 
 

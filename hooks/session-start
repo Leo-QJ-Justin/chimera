@@ -1,6 +1,9 @@
 #!/usr/bin/env bash
-# Injects the using-chimera bootstrap at session start (startup|clear|compact).
-# Claude Code only. Never blocks: any failure exits 0 with no output.
+# Injects the using-chimera bootstrap at session start.
+# Never blocks: any failure exits 0 with no output.
+# Emits the context in both documented shapes: the hookSpecificOutput
+# envelope (Claude Code, VS Code Copilot) and a flat additionalContext key
+# (Copilot CLI). Each host ignores the key it does not read.
 set -euo pipefail
 PLUGIN_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 SKILL="${PLUGIN_ROOT}/skills/using-chimera/SKILL.md"
@@ -8,13 +11,15 @@ SKILL="${PLUGIN_ROOT}/skills/using-chimera/SKILL.md"
 content="$(cat "$SKILL")" || exit 0
 payload="<CHIMERA_BOOTSTRAP>
 You have chimera. Below is your 'chimera:using-chimera' skill - how to find
-and use all other chimera skills (use the Skill tool for those):
+and use all other chimera skills (invoke each by its name):
 
 ${content}
 </CHIMERA_BOOTSTRAP>"
 python3 - "$payload" <<'PY' || exit 0
 import json, sys
-print(json.dumps({"hookSpecificOutput": {
-    "hookEventName": "SessionStart",
-    "additionalContext": sys.argv[1]}}))
+ctx = sys.argv[1]
+print(json.dumps({
+    "hookSpecificOutput": {"hookEventName": "SessionStart",
+                           "additionalContext": ctx},
+    "additionalContext": ctx}))
 PY

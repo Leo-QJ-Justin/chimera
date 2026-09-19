@@ -39,3 +39,16 @@ each project's `.claude/rules/chimera/` against `<plugin>/rules/`.
 For testing unreleased changes, add the local repo as a marketplace:
 `/plugin marketplace add ~/dev/chimera` — then install from it. Remember
 the same cache/restart rules apply.
+
+## GitHub Copilot hosts
+
+Both read the same repository and the same version fields.
+
+- **VS Code Copilot Chat.** Bump `version` in both manifests before
+  pushing, then run "Extensions: Check for Extension Updates" from the
+  Command Palette. Plugins installed from a local `file:///` source
+  re-read the directory on reload. Hooks load per session, so start a
+  new chat after updating.
+- **Copilot CLI.** `copilot plugin update chimera`, then a new session.
+  VS Code discovers CLI-installed plugins from
+  `~/.copilot/installed-plugins/` without a second install.

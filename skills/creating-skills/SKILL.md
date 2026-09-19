@@ -30,9 +30,11 @@ instead | Drop.** Only "Create" proceeds to Step 2.
 
 ## Step 2: Format Rules
 
-- Frontmatter: exactly `name` + `description`. Nothing else.
+- Frontmatter: `name` + `description`. An entry point the user invokes
+  adds only `argument-hint` and `disable-model-invocation: true`.
 - `name`: verb-first gerund, lowercase-hyphen, matches the directory
-  (`creating-skills`, not `skill-creation`).
+  (`creating-skills`, not `skill-creation`). Register every new skill in
+  the routing table, `tests/check-skill-budgets.py`, and the README.
 - `description`: third person, starts "Use when …", and states **only
   triggering conditions, never process. Include symptoms, errors, synonyms,
   and "about to violate" moments. Limit it to 30 words and 200 characters.

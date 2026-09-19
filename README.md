@@ -1,7 +1,8 @@
 # chimera
 
-Self-contained personal Claude Code harness: a mode-aware development loop
-with project-genesis and scaffolding commands. Skills are adapted from
+Self-contained personal harness for Claude Code and GitHub Copilot (VS
+Code, CLI): a mode-aware development loop with project-genesis and
+scaffolding entry points. Skills are adapted from
 [Superpowers](https://github.com/obra/superpowers) (Jesse Vincent, MIT) and
 the review agent from
 [Everything Claude Code](https://github.com/affaan-m/everything-claude-code)
@@ -59,9 +60,11 @@ acceptance criteria. Spike code is never merged.
   recipe for many-instance investigations), `persistent-model-discovery`
   (grain, immutability, corrections, consumers, acceptance locked into a
   TRD before the PRD)
-- **4 commands** — `/design-project`, `/start-task`, `/new-project`,
-  `/retrospect` (the learning loop: friction events → quality gate →
-  improvement spec)
+- **4 entry points** — user-invoked skills, never auto-loaded:
+  `/design-project`, `/start-task`, `/new-project`, `/retrospect` (the
+  learning loop: friction events → quality gate → improvement spec).
+  Plugin skills are namespaced on Claude Code and VS Code
+  (`/chimera:start-task`) and bare on Copilot CLI (`/start-task`)
 - **3 agents** — `code-reviewer` (read-only on the working tree;
   confidence-gated; "zero findings is a valid review"; build + exploration
   rubrics; proves new-behavior coverage by an executed mutation),
@@ -69,9 +72,10 @@ acceptance criteria. Spike code is never merged.
   analysis style contract; judgment calls returned as questions), and
   `corpus-profiler` (its non-tabular sibling: heterogeneous corpora,
   report regenerated from a committed script)
-- **2 hooks** — SessionStart bootstrap injection (`startup|clear|compact`);
-  warn-only branch nudge on source edits on main (never blocks;
-  `CHIMERA_SILENCE_NUDGE=1` to mute)
+- **2 hooks** — SessionStart bootstrap injection (`startup|clear|compact`
+  on Claude Code; once per session on Copilot hosts); warn-only branch
+  nudge on source edits on main (never blocks; `CHIMERA_SILENCE_NUDGE=1`
+  to mute; filters on tool name itself where the host ignores matchers)
 - **5 templates** — `CLAUDE.user.md`, `CLAUDE.project.md`, `prd-app.md`,
   `prd-ml.md`, `system-design.md` (modules and contracts, plus an AI
   properties section — memory, evaluation, cost — for systems with a
@@ -100,10 +104,34 @@ flattened copy loses one.
 
 ## Install
 
+Claude Code:
+
 ```bash
 /plugin marketplace add Leo-QJ-Justin/chimera
 /plugin install chimera@chimera
 ```
+
+GitHub Copilot in VS Code — add the marketplace in `settings.json`, or use
+Command Palette → "Chat: Install Plugin From Source" with the repo URL:
+
+```json
+"chat.plugins.marketplaces": ["Leo-QJ-Justin/chimera"]
+```
+
+GitHub Copilot CLI (VS Code also picks up CLI-installed plugins):
+
+```bash
+copilot plugin marketplace add Leo-QJ-Justin/chimera
+copilot plugin install chimera@chimera
+```
+
+All three read this repository's Claude-format layout unchanged. The
+differences that show: the entry points appear as `/chimera:<name>` on
+Claude Code and VS Code and as `/<name>` on the CLI; `$ARGUMENTS` is
+substituted on Claude Code and appended as trailing prompt text on VS
+Code; VS Code fires the branch nudge on every tool call and the script
+filters by tool name. The `.claude/rules` copies load on every host; VS
+Code also honors their `paths:` scoping.
 
 Copy `templates/CLAUDE.user.md` over `~/.claude/CLAUDE.md` (merge with any
 existing preferences). New projects get their CLAUDE.md via `/new-project`.

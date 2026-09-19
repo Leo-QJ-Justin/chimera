@@ -12,7 +12,7 @@ run.
 ## 0. Scripted checks (always first)
 
 ```bash
-bash tests/test-branch-nudge.sh      # 7 cases, all PASS
+bash tests/test-branch-nudge.sh      # 14 cases, all PASS
 bash tests/test-session-start.sh     # JSON shape PASS
 python3 -c "import json;[json.load(open(f)) for f in ['hooks/hooks.json','.claude-plugin/plugin.json','.claude-plugin/marketplace.json']];print('OK')"
 # the two version files must agree (they silently drifted once)
@@ -23,7 +23,7 @@ python3 tests/check-skill-budgets.py --enforce
 # operational surfaces (author metadata in manifests is the only allowed
 # personal reference). docs/ is scanned too - scenarios and specs are
 # written from real projects and are where project detail leaks in.
-! grep -rn "Leo\b\|in conversation" skills commands agents templates docs/testing docs/specs README.md CHANGELOG.md | grep -v "Leo-QJ"
+! grep -rn "Leo\b\|in conversation" skills agents templates docs/testing docs/specs README.md CHANGELOG.md | grep -v "Leo-QJ"
 ```
 
 ## 1. Bootstrap injection
@@ -33,6 +33,12 @@ start a fresh session, and confirm the context contains the
 `CHIMERA_BOOTSTRAP` block with the routing table. Then `/clear` and confirm
 it's re-injected.
 
+VS Code Copilot: Command Palette → "Chat: Install Plugin From Source" →
+`file:///path/to/chimera`. The Agent Plugins – Installed view lists
+chimera; a new chat's `/` menu shows `/chimera:start-task` with its
+argument hint; the agent debug log shows the bootstrap on the first prompt.
+No `/clear` re-injection: VS Code fires SessionStart once per session.
+
 ## 2. Branch nudge behavior
 
 In a throwaway repo on `main`:
@@ -40,6 +46,18 @@ In a throwaway repo on `main`:
   transcript, edit NOT blocked.
 - Ask Claude to edit a `.md` file → no nudge.
 - `export CHIMERA_SILENCE_NUDGE=1`, edit a `.py` → no nudge.
+
+VS Code Copilot: same three, and a file read produces no nudge (the host
+ignores hook matchers, so the script filters on `tool_name`). Record the
+`tool_name` values seen in the agent debug log against `EDIT_TOOLS` in
+`hooks/branch-nudge.py`.
+
+## 2b. `/retrospect` (any project with chimera history)
+
+Expect: candidates collected from history, each quality-gated with a cited
+event, a verdict per candidate, dropped ones listed with a reason, and the
+spec written to `docs/chimera-improvements-<date>.md` in the consuming
+project, never an edit to the plugin.
 
 ## 3. `/new-project` (throwaway dir)
 

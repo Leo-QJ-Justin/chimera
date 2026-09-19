@@ -1,6 +1,8 @@
 ---
+name: new-project
 description: Scaffold chimera project files - CLAUDE.md, gitignore, docs skeleton - into the current directory
 argument-hint: "[blank]"
+disable-model-invocation: true
 ---
 
 # /new-project

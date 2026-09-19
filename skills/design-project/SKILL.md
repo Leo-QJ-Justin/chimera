@@ -1,11 +1,14 @@
 ---
+name: design-project
 description: Design a new project - PRD, architecture, system design, and roadmap - before any code exists
 argument-hint: "[one-line project idea | blank]"
+disable-model-invocation: true
 ---
 
 # /design-project
 
-**Input**: $ARGUMENTS
+**Input**: $ARGUMENTS — where the host does not substitute this token, the
+input is the text typed after the command.
 
 Project genesis: the altitude above the loop. Produces the documents
 `/start-task` consumes. Ask questions one at a time; get approval at each

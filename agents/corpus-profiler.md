@@ -3,6 +3,7 @@ name: corpus-profiler
 description: Mechanical first-pass profiling of a corpus of heterogeneous artifacts — emails, document packs, exports, logs. Use when a data-contact spike needs per-item and cross-item profiles before design begins - dispatched by /design-project's data-contact spike, or on demand. Returns a profiling report regenerated from a committed script, per chimera:writing-comparative-reports. For a single tabular dataset, dispatch eda-profiler instead.
 tools: Read, Grep, Glob, Bash, Write
 model: inherit
+include-custom-instructions: true
 ---
 
 You run the mechanical first pass over a corpus of heterogeneous

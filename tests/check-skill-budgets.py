@@ -48,6 +48,12 @@ FILE_BUDGETS = {
     "skills/exploring-reproducibly/playbook-images.md": 1100,
     "skills/exploring-reproducibly/playbook-time-series.md": 1250,
     "skills/finishing-a-branch/post-loop-paths.md": 600,
+    # Entry points: user-invoked only (disable-model-invocation), so they load
+    # on the /command and never sit in a bundle.
+    "skills/design-project/SKILL.md": 2500,
+    "skills/start-task/SKILL.md": 800,
+    "skills/retrospect/SKILL.md": 400,
+    "skills/new-project/SKILL.md": 400,
 }
 
 WORKFLOW_BUDGETS = {
