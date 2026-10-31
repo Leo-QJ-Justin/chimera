@@ -68,6 +68,11 @@ a dataset snapshot, a second process such as a conversion engine — with
 the one command that proves it is live NOW. "none" is a valid entry.
 /start-task Phase 4 runs these before Task 1.]
 
+## Contract Changes
+
+[Only when the task renames a concept or changes a shared
+representation; otherwise "none". See *Contract Changes* below.]
+
 ## Patterns to Mirror
 
 [The Pattern Grounding citations: category → file:line → one-line note]
@@ -126,7 +131,9 @@ snapshot → run baseline → record in findings doc → run experiment → reco
 ## Task Right-Sizing
 
 A task carries one test cycle or experiment and can be reviewed alone.
-Fold setup, config, and docs into its deliverable; split where a reviewer
+Fold setup, config, docstrings and comments into its deliverable;
+documents outside the code are brought up to date once, at
+finishing-a-branch Step 0b. Split where a reviewer
 could reject one task but approve its neighbor. Each step is one action.
 
 **Bulk artifacts split at one unit.** Where a task produces many units of
@@ -136,6 +143,40 @@ judgment call it forced that the interface did not cover, and get a ruling
 before the rest are produced. This meets the criterion above rather than
 bending it: a reviewer genuinely could approve the first unit's rulings and
 reject the batch built on them.
+
+## Contract Changes
+
+A rename or representation change is complete only where every producer
+and consumer moved. Before Task 1, list each affected surface that
+applies; a change with no shared surface writes "none":
+
+- types, public functions, imports and module files;
+- tables, columns, constraints, foreign keys and queries;
+- serialized fields, report columns, generated schemas, artifact
+  readers and writers;
+- config keys, defaults, paths, command examples and deployment;
+- logs, telemetry, tests, docs and diagrams.
+
+For the change as a whole, record:
+
+- the old and new meaning, not only the old and new string;
+- the authoritative representation, and each derived value or retained
+  snapshot;
+- per public surface, the compatibility decision - migrate, accept
+  legacy input, or break - and any operator action. For a surface read
+  outside the repository, the decision is your human partner's, asked
+  before the plan is approved;
+- terms left unchanged on purpose, including different concepts that
+  share a spelling;
+- the tests that prove the exact output shapes and the preserved
+  behavior.
+
+Adapt a historical format at one named reader boundary. The adapter
+keeps every choice an artifact records explicitly, such as a selected
+subset. A malformed entry is recorded as invalid evidence or refuses
+the artifact; it never becomes a success-shaped default. Never replace
+a word repository-wide: archived records and historical evidence keep
+their names unless the spec names them.
 
 ## No Placeholders
 
@@ -158,6 +199,9 @@ After writing the complete plan, check against the spec with fresh eyes:
 2. **Placeholder scan:** search for the patterns above; fix them.
 3. **Consistency:** names/signatures/metrics in later tasks match earlier
    definitions exactly.
+4. **Contract map:** every surface listed under Contract Changes has a
+   task that moves it, a recorded reason it stays, or - for documents
+   outside the code - finishing-a-branch Step 0b.
 
 Fix inline. No re-review.
 

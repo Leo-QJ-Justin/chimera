@@ -82,6 +82,9 @@ writing-plans:
   plan carries an empty ## Deviations section (Ch. 5)
   plan carries ## Preconditions: every external resource with the
     one command that proves it live (v1.10 E)
+  plan carries ## Contract Changes for a rename or representation
+    change: every surface, old and new meaning, compatibility
+    decision (v1.12 M)
    ↓
 Phase 4 opens (both modes): preconditions run BEFORE task 1; a
   failure stops the phase — renew / reorder / split (v1.10 E)
