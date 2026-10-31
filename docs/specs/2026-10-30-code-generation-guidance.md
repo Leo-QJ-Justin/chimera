@@ -135,6 +135,10 @@ What changes:
 8. The checklist gains four items and restates the rent rule.
 9. A concept's name is the name the system design gives it, where one
    exists (Change Q).
+10. Names that share a root word (run, source, attempt, version,
+    candidate) keep one meaning per root, or each carries a qualifier.
+    (E3, E9, and the source-project one-shot test: both v1.12 runs used one root
+    in three senses.)
 
 **Rationale.** The rules load in every session of every project. They
 are the place that shapes code as the agent writes it. The previous
@@ -200,7 +204,10 @@ What changes:
    external writers as a deployment fact, audit scope, and removal of
    mechanisms whose assumptions changed.
 7. *Decisions That Are the Human's Call* adds: removing a safeguard, or
-   accepting less runtime detection (Decision D5).
+   accepting less runtime detection (Decision D5); and adding a
+   mechanism beyond the simplest model, presented with the failure it
+   prevents and the simpler design it replaces (Decision D9). The
+   vocabulary check adds the root-word list.
 8. *Design for Isolation* states that a test is not a second caller and
    that isolation never splits one workflow's steps across modules.
 9. Five rows join *Common Rationalizations*.
@@ -342,7 +349,9 @@ What changes:
    and quality are separate status rows; one writer per table and one
    producer per shape; one edge module per external system; per-item
    scope, commit points and a reason for parallel work in the flow;
-   each safeguard names its failure.
+   each safeguard names its failure; names sharing a root word keep
+   one meaning per root; each mechanism beyond the simplest model is
+   listed for the owner's decision, not recorded as decided (D9).
 
 **Rationale.** E3, E4, E9, and Decision D8. Changes J and L tell the
 agent to use "the system design's names", and before this change the
@@ -360,6 +369,7 @@ system design had no place to hold them. The genesis vocabulary test
 | D5 | Removing a safeguard, or accepting less runtime detection, is asked of the human, not only recorded. | Record the removal in Decisions only. | none | none |
 | D6 | The Python rules stay unchanged. | Add Python-specific forms of J. | none | none |
 | D7 | Code names follow the system design's Concepts table, whose domain nouns match the PRD Terms table; no separate glossary mechanism. | A required glossary per project. | none | none |
+| D9 | Adding a mechanism beyond the simplest model is the human's call, asked with its failure case, the same as removing one. (Human ruling, 2026-10-31.) | Scrutinize removal only (D5 alone). | none | none |
 | D8 | The PRD Terms table holds domain terms; the system design holds every name the design adds, in a Concepts table. (Human ruling, 2026-10-30.) | The PRD holds all vocabulary, and module names match the PRD. | A domain term and a solution term collide and neither home resolves it. | "Module names match the PRD Terms table exactly" in the system-design template |
 
 ## Validation
@@ -399,6 +409,36 @@ the self-check gained a status line after it. Limits: two runs per
 version, graders on the same model, and the round-3 runs rewrote their
 outputs from memory after a temporary directory was cleared.
 
+**Source-project one-shot test (2026-10-31).** A day-0 brief (27 facts dated on or
+before the source project's genesis) went to two runs of the v1.11
+genesis and two of the v1.12 drafts (one Fable 5.1, one Opus 5.5 each).
+A blind Sonnet grader scored them and the project's historical genesis
+against twelve properties the owner endorsed and five defects of the
+current system.
+
+| Design | Endorsed (of 12) | Defects avoided (of 5) |
+|---|---|---|
+| Historical genesis | 5.5 | 2 |
+| v1.11, Fable / Opus | 5.5 / 6.5 | 3 / 4 |
+| v1.12, Fable / Opus | 7.0 / 6.5 | 3 / 2 |
+
+The differences are within grader noise. All five missed the items that
+were owner preferences or needed later evidence; the test decided every
+human gate without the human. The owner's ruling on the key showed that
+five of the "hard-won" properties were model recommendations accepted
+without a strong view (D9). Two v1.12 failures were specific: both runs
+used one root word in three senses (root-word check added to J, L and
+Q), and one run added overlap tolerance, a three-attempt retry limit
+and an attempts table for twenty emails a week (D9).
+
+A second grader checked whether each design surfaced five topics as the
+owner's decision or chose them silently. Scanned-page handling was
+surfaced by 4 of 5 designs and line-item acceptance by 3 of 5; one call
+versus split calls by 2 of 5; run overlap by none; and added mechanisms
+(retry limits, attempt tables, review tables, transaction scope) were
+chosen silently in every design. D9 makes the last two the owner's
+call.
+
 The walks were not re-run after the last revision of K, L, M–O and P.
 The pressure scenarios for these changes carry `PASS (predicted).` until
 a walk runs on the landed text.
@@ -410,14 +450,14 @@ Word counts are `wc -w` on the tested drafts; the skill ceilings come from
 
 | File | Before | Draft | Ceiling |
 |---|---|---|---|
-| `rules/common/coding-style.md` | 436 | 1,142 | none (always loaded in projects) |
+| `rules/common/coding-style.md` | 436 | 1,163 | none (always loaded in projects) |
 | `rules/common/documentation.md` | 216 | 620 | none (always loaded in projects) |
-| `skills/designing-tasks/SKILL.md` | 1,145 | 1,881 | 1,300 |
+| `skills/designing-tasks/SKILL.md` | 1,145 | 1,953 | 1,300 |
 | `skills/writing-plans/SKILL.md` | 911 | 1,209 | 950 |
 | `skills/verifying-before-done/SKILL.md` | 632 | 744 | 700 |
 | `skills/finishing-a-branch/SKILL.md` | 1,102 | 1,245 | 1,150 |
 | `skills/test-driven-development/writing-good-tests.md` | 1,315 | 1,382 | 1,500 |
-| `skills/design-project/SKILL.md` | 2,341 | 2,463 | 2,500 |
+| `skills/design-project/SKILL.md` | 2,341 | 2,500 | 2,500 |
 
 The full text fails `check-skill-budgets.py --enforce` and the build
 bundle ceiling. Per D1 this is the expected state after the first pass.
@@ -526,7 +566,9 @@ code, storage, config keys, artifacts and telemetry, and it is the name
 the system design gives it where one exists. A new term needs a
 difference in values, identity, lifetime, authority or behavior;
 otherwise use the established term. Qualify an overloaded term in any
-scope where both meanings occur.
+scope where both meanings occur. Names that share a root word (`run`,
+`source`, `attempt`, `version`, `candidate`) keep one meaning per root,
+or each carries a qualifier.
 
 An identifier's name answers: there is one of these per ___, and it
 changes when ___. `batch_id` (one per invocation) and `attempt_id` (one
@@ -749,7 +791,7 @@ find that home from the docs, the docs are incomplete.
  5. **Present the design** — use sections scaled to complexity; confirm each.
     Present rules per *Approve Against Cases, Not Prose*.
  6. **Write the design doc** — `docs/specs/YYYY-MM-DD-<topic>.md`, commit it.
-@@ -42,6 +54,10 @@
+@@ -42,6 +54,13 @@
       happen", "X addresses no unit", or "X is never emitted" names its
       validator or test. Without enforcement, enforce it or move it to
       Decisions with a false-making trigger. Fix inline; no re-review.
@@ -757,10 +799,13 @@ find that home from the docs, the docs are incomplete.
 +     difference from the existing one, and every identifier states its
 +     grain. A class that cannot be told apart from an existing one in
 +     plain words is a redundancy to resolve before anything consumes it.
++     List the names that share a root word (run, source, attempt,
++     version, candidate); each root keeps one meaning, or each name
++     carries a qualifier that tells the meanings apart.
  8. **User review gate** — "Spec written and committed to `<path>`. Please
     review before we write the implementation plan." Wait. Make requested
     changes.
-@@ -60,12 +76,49 @@
+@@ -60,12 +79,49 @@
    state each value's one representation, two or three inputs mapping to it,
    and its source rule. `str` is a type; "lowercase ISO-639-1, from the
    request header" is a form. This binds fixtures, expected output, config,
@@ -815,16 +860,20 @@ find that home from the docs, the docs are incomplete.
  - Decisions: every judgment call the spec makes, listed as *decision /
    rejected alternative / trigger to revisit / supersedes*. *Supersedes*
    names what it replaces or "none"; Step 0b consumes it.
-@@ -102,6 +155,8 @@
+@@ -102,6 +158,12 @@
    the sample and name one concrete wrong input. "A wrong case found in
    review" is not a trigger. The entry is incomplete without that case.
  - Any renegotiation of a requirement's stated scope.
 +- Removing a safeguard, or accepting less runtime detection than the
 +  code has now.
++- Adding a mechanism beyond the simplest model - a lock, retry, audit,
++  cache, queue, extra table or extra layer. Present it with the failure
++  it prevents and the simpler design it replaces. A mechanism the model
++  proposes is still the human's call.
  
  Litmus: if a reviewer could plausibly say "this cleverness does not
  belong in a correctness path," the human decides at design time.
-@@ -123,6 +178,10 @@
+@@ -123,6 +185,10 @@
  
  Each unit has one purpose and a defined interface: behavior, use, and
  dependencies. Internals must change without breaking consumers.
@@ -835,7 +884,7 @@ find that home from the docs, the docs are incomplete.
  
  ## Common Rationalizations
  
-@@ -135,6 +194,11 @@
+@@ -135,6 +201,11 @@
  | "The Decisions section records it, that's enough" | Recording is not consent. A heuristic in a correctness path is asked as a question, not filed. |
  | "The spec describes the rule clearly" | A rule is understood through its cases. Show three real inputs traced to their outputs. |
  | "It's the same judgment 18 times, just do them all" | Then one unit costs nothing and surfaces every choice before it is applied 18 times. |
@@ -1143,7 +1192,7 @@ find that home from the docs, the docs are incomplete.
  
  The `Boundary` column marks each module deterministic or probabilistic
  and decides what can be tested; every probabilistic module names the
-@@ -252,8 +257,15 @@
+@@ -252,8 +257,19 @@
  mermaid `gantt`. ASCII arrows are correct only for a single linear chain,
  and repo layout stays a text tree.
  
@@ -1152,12 +1201,16 @@ find that home from the docs, the docs are incomplete.
 +**Self-check before presenting:** the STE pass is run; every domain
 +noun matches the PRD Terms table; every other name in the document has
 +a Concepts row, and no name - module names included - has two rows or
-+two meanings; processing outcome, item decision and quality are
++two meanings; names that share a root word (run, source, attempt,
++version, candidate) keep one meaning per root or carry qualifiers;
++processing outcome, item decision and quality are
 +separate status rows; module inputs and outputs name Concepts shapes; each
 +table has one writing module and each shape one producing module; each
 +external system has one edge module; the data flow shows per-item scope,
 +transaction commits, and a reason for any parallel work; each safeguard
-+names the failure it prevents; and
++names the failure it prevents, and each mechanism beyond the simplest
++model is listed for your human partner's decision, not recorded as
++decided; and
  when a TRD exists, the preamble's grain, immutability policy, and
  consumers match the TRD verbatim.
  
@@ -1226,7 +1279,7 @@ find that home from the docs, the docs are incomplete.
  can be unit tested, it is deterministic. If it depends on domain
  judgment, tradeoffs, or incomplete context, it may stay probabilistic.
  Every probabilistic module names the output contract that checks it and
-@@ -39,7 +77,21 @@
+@@ -39,7 +77,24 @@
  ## Data flow
  
  {{A mermaid flowchart. Note where exploration (notebooks) reads from and
@@ -1243,7 +1296,10 @@ find that home from the docs, the docs are incomplete.
 +unnoticed or cannot be undone; a loud, recoverable failure gets no
 +safeguard until it is observed. State whether two invocations can
 +overlap under the stated schedule and run time, and what prevents or
-+tolerates it.
++tolerates it. Each safeguard and each other mechanism beyond the
++simplest model (retry limits, attempt or version tables, review
++queues, caches) is a question for the project owner, listed with the
++failure it prevents and the simpler design it replaces.
 +
 +ASCII arrows are correct only for a single linear
  chain; anything that branches or rejoins becomes unreadable as text.}}
