@@ -18,8 +18,9 @@ The project owner wrote a recommendation from these rounds on
 2026-10-30. A design session on the same date checked each proposal
 against the chimera rules and skills, drafted the edits, and tested
 each draft with a blind walk (see *Validation*). The project owner
-ruled on three questions during that session; the rulings are
-Decisions D1 to D3.
+ruled on four questions during that session; the rulings are
+Decisions D1 to D4 and D8. A second test on 2026-10-31 measured the
+genesis change (Change Q) with a scored answer key.
 
 | ID | Observed event |
 |---|---|
@@ -57,6 +58,13 @@ failure waits until it is observed. E6 is this failure in both
 directions: speculative mechanisms were added, and their removal risked
 the transactions that the deployment still needed.
 
+**Principle 2a — the system design owns the solution vocabulary.**
+The PRD Terms table holds domain terms: words a requirement or a
+stakeholder uses. Every name the design adds - identifiers, stages,
+statuses, shapes, tables, modules - lives in a Concepts table in the
+system design, with its grain and its owner. Code takes its names from
+there. E3 and E4 were failures of solution vocabulary that had no home.
+
 **Principle 4 — documents outside the code are made current once, at
 the finish.** Docstrings, comments and stage headings are code and move
 with it. An overview, README, system design or diagram is updated once,
@@ -80,8 +88,12 @@ plugin cache under `~/.claude/plugins/`.
 | `agents/code-reviewer.md` | O, P |
 | `skills/finishing-a-branch/SKILL.md` | P |
 | `skills/finishing-a-branch/post-loop-paths.md` | P |
-| `docs/process-map.md` | L, M, P |
-| `docs/testing/pressure-scenarios/` | one file per change, J to P |
+| `skills/design-project/SKILL.md` | Q |
+| `templates/system-design.md` | Q |
+| `templates/prd-app.md`, `templates/prd-ml.md` | Q |
+| `docs/process-map.md` | L, M, P, Q |
+| `docs/testing/pressure-scenarios/` | one file per change, J to Q |
+| `docs/testing/genesis-vocabulary/` | Q (test harness, already added) |
 | `CHANGELOG.md`, `.claude-plugin/*.json` | release 1.12.0 |
 
 The letters continue from the v1.10 improvements (A to I).
@@ -121,6 +133,8 @@ What changes:
 7. *Failure sorting* adds a log line to "labels match epistemics" and
    adds the safeguard entry condition (Principle 3). (E6)
 8. The checklist gains four items and restates the rent rule.
+9. A concept's name is the name the system design gives it, where one
+   exists (Change Q).
 
 **Rationale.** The rules load in every session of every project. They
 are the place that shapes code as the agent writes it. The previous
@@ -164,8 +178,9 @@ in *Appendix 3*.
 What changes:
 
 1. Step 1 adds *Read the existing vocabulary*: find the existing term and
-   representation (PRD Terms table, system-design names, then code,
-   storage and config) before a new name, model or status is proposed.
+   representation (the system design's Concepts table, the PRD Terms
+   table, then code, storage and config) before a new name, model or
+   status is proposed.
 2. Step 4 states the simplest-model start (Principle 3).
 3. Step 7 adds a *Vocabulary check*.
 4. *Interfaces* classifies each new or reshaped model: new values,
@@ -273,7 +288,9 @@ What changes:
 2. Step 0b becomes *Bring the Living Documents Current*. It runs two
    walks: a build-mode walk of the branch diff for every document
    outside the code that describes changed behavior, then the existing
-   Decisions walk. README joins the list of living documents.
+   Decisions walk. README joins the list of living documents. A name
+   the branch introduced gets a Concepts row in the system design; a
+   new domain term gets a PRD Terms row.
 3. The reviewer lists stale documents with the passage, in a new
    output section. The list is the starting point for Step 0b, not a
    finding. A stale docstring or comment is a finding.
@@ -287,6 +304,51 @@ What changes:
 which documents describe the changed behavior; Step 0b walked only the
 spec's Decisions.
 
+## Change Q — genesis: the system design owns the solution vocabulary
+
+**Targets:** `templates/system-design.md`, `templates/prd-app.md`,
+`templates/prd-ml.md`, `skills/design-project/SKILL.md`. **Edit:** apply
+the diffs in *Appendix 8*.
+
+What changes:
+
+1. The system-design template gains a **Concepts** table before the
+   module table: concept, kind (entity, identifier, stage, status,
+   shape, table), "one per / changes when", owner, meaning. Its
+   guidance fills each kind:
+   - an identifier states what it identifies and when a new one is
+     issued;
+   - a stage is a role over the same values;
+   - a status names its entity and its guarantee, and holds one value
+     at a time;
+   - the main value of each stage is its own shape, and a verdict
+     refers to it;
+   - a table states the meaning of one row and its one writing module;
+   - a module name never reuses a concept's name.
+2. The module table names Concepts shapes as inputs and outputs. Each
+   external system sits behind one edge module; alternative
+   implementations of one step are peer modules behind one contract.
+3. The data-flow guidance asks for per-invocation and per-item scope,
+   sequential work unless a stated requirement with numbers forces
+   parallel work, the commit points, and a safeguard list below the
+   diagram that uses the entry condition of Principle 3 and states
+   whether two invocations can overlap.
+4. The template preamble narrows "module names match the PRD Terms
+   table" to domain nouns. The PRD Terms guidance holds domain terms
+   only.
+5. Design-project Phase 3 fills Concepts first, and its self-check
+   adds: every non-domain name has a Concepts row; no name, module
+   names included, has two meanings; processing outcome, item decision
+   and quality are separate status rows; one writer per table and one
+   producer per shape; one edge module per external system; per-item
+   scope, commit points and a reason for parallel work in the flow;
+   each safeguard names its failure.
+
+**Rationale.** E3, E4, E9, and Decision D8. Changes J and L tell the
+agent to use "the system design's names", and before this change the
+system design had no place to hold them. The genesis vocabulary test
+(*Validation*) measured the effect.
+
 ## Decisions
 
 | ID | Decision | Rejected alternative | Trigger to revisit | Supersedes |
@@ -297,7 +359,8 @@ spec's Decisions.
 | D4 | Keep the two-files-per-call fallback as the point where justification starts, and add the qualitative rent rule. (Human ruling, 2026-10-30.) | Drop the number for judgment only. | A justified hop is refused only because of the count. | none |
 | D5 | Removing a safeguard, or accepting less runtime detection, is asked of the human, not only recorded. | Record the removal in Decisions only. | none | none |
 | D6 | The Python rules stay unchanged. | Add Python-specific forms of J. | none | none |
-| D7 | Code names follow the PRD Terms table and system-design names where they exist; no new glossary mechanism. | A required glossary per project. | none | none |
+| D7 | Code names follow the system design's Concepts table, whose domain nouns match the PRD Terms table; no separate glossary mechanism. | A required glossary per project. | none | none |
+| D8 | The PRD Terms table holds domain terms; the system design holds every name the design adds, in a Concepts table. (Human ruling, 2026-10-30.) | The PRD holds all vocabulary, and module names match the PRD. | A domain term and a solution term collide and neither home resolves it. | "Module names match the PRD Terms table exactly" in the system-design template |
 
 ## Validation
 
@@ -316,6 +379,26 @@ sentence, and the sentence was rewritten. The table records the walks.
 | M–O | plans, verification, tests, reviewer | 18 | 13 clear, 5 arguable (who decides compatibility; adapter on malformed input; diagram "viewed" vs correct; structure findings dropped by the Pre-Report Gate) | applied |
 | P | document timing | 10 | 5 clear, 5 arguable or silent (lists without README; no reviewer output slot; exploration mode silent; rationalization row licensed skipping the walk) | applied |
 
+**Genesis vocabulary test (Change Q).** Fresh agent sessions ran
+design-project phases 1c and 3 on a neutral brief, with no human. A
+separate grader scored each output against an answer key of fourteen
+items written before the first run. The brief, the key and the
+procedure are in `docs/testing/genesis-vocabulary/`.
+
+| Round | Genesis version | Fully right (of 14) | WRONG |
+|---|---|---|---|
+| 1 | v1.11 (current) | 6, 6 | 2, 2 |
+| 1 | Concepts, first draft | 12, 12 | 0, 0 |
+| 2 (stricter grader) | + safeguards, sequential default, module names | 8, 11 | 0, 0 |
+| 3 | + edge modules, peers, stage values as shapes | 12, 10 | 0, 1 |
+
+The current genesis merged the try outcome and the package decision
+into one status, and put module names in the PRD Terms table, in both
+runs. No Concepts run did the second. One round-3 run merged statuses;
+the self-check gained a status line after it. Limits: two runs per
+version, graders on the same model, and the round-3 runs rewrote their
+outputs from memory after a temporary directory was cleared.
+
 The walks were not re-run after the last revision of K, L, M–O and P.
 The pressure scenarios for these changes carry `PASS (predicted).` until
 a walk runs on the landed text.
@@ -327,13 +410,14 @@ Word counts are `wc -w` on the tested drafts; the skill ceilings come from
 
 | File | Before | Draft | Ceiling |
 |---|---|---|---|
-| `rules/common/coding-style.md` | 436 | 1,129 | none (always loaded in projects) |
+| `rules/common/coding-style.md` | 436 | 1,142 | none (always loaded in projects) |
 | `rules/common/documentation.md` | 216 | 620 | none (always loaded in projects) |
-| `skills/designing-tasks/SKILL.md` | 1,145 | 1,874 | 1,300 |
+| `skills/designing-tasks/SKILL.md` | 1,145 | 1,881 | 1,300 |
 | `skills/writing-plans/SKILL.md` | 911 | 1,209 | 950 |
 | `skills/verifying-before-done/SKILL.md` | 632 | 744 | 700 |
-| `skills/finishing-a-branch/SKILL.md` | 1,102 | 1,219 | 1,150 |
+| `skills/finishing-a-branch/SKILL.md` | 1,102 | 1,245 | 1,150 |
 | `skills/test-driven-development/writing-good-tests.md` | 1,315 | 1,382 | 1,500 |
+| `skills/design-project/SKILL.md` | 2,341 | 2,463 | 2,500 |
 
 The full text fails `check-skill-budgets.py --enforce` and the build
 bundle ceiling. Per D1 this is the expected state after the first pass.
@@ -356,13 +440,16 @@ rule, entry condition), the safeguard prose in designing-tasks, and the
   are updated once, from the reviewer's list plus the diff walk; then
   every Decisions entry ..." (P).
 - Section 4, Amendment path: its one commit is its Step 0b (P).
+- Section 1, Phase 3 SYSTEM DESIGN: "Concepts table first: every name
+  the design adds, with kind, grain and owner; edge modules; per-item
+  scope, commits and safeguards in the data flow" (Q).
 
-Mark new elements `(v1.12 J)` to `(v1.12 P)`.
+Mark new elements `(v1.12 J)` to `(v1.12 Q)`.
 
 ## Pressure scenarios
 
-Add `change-24` to `change-30` under `docs/testing/pressure-scenarios/`,
-one per change J to P, in the shape the directory README states. Each
+Add `change-24` to `change-31` under `docs/testing/pressure-scenarios/`,
+one per change J to Q, in the shape the directory README states. Each
 Setup uses the change's observed events. Each scenario records the blind
 walk from *Validation* as evidence and carries `PASS (predicted).` with
 an `**Evidence status:**` line until a walk runs on the landed text.
@@ -370,7 +457,7 @@ Add the rows to the README index.
 
 ## Implementation order
 
-1. Land the full text of J to P, the process map and the pressure
+1. Land the full text of J to Q, the process map and the pressure
    scenarios, one commit per change.
 2. Run the existing checks: `tests/check-skill-budgets.py --report`,
    `tests/test-session-start.sh`, `tests/test-branch-nudge.sh`.
@@ -435,7 +522,8 @@ than copying its fields.
 ## Name by meaning and grain
 
 Distinct concepts get distinct names; one concept gets one name across
-code, storage, config keys, artifacts and telemetry. A new term needs a
+code, storage, config keys, artifacts and telemetry, and it is the name
+the system design gives it where one exists. A new term needs a
 difference in values, identity, lifetime, authority or behavior;
 otherwise use the established term. Qualify an overloaded term in any
 scope where both meanings occur.
@@ -641,9 +729,9 @@ find that home from the docs, the docs are incomplete.
       before making a ruling.
 +   - **Read the existing vocabulary.** Before proposing a name, model or
 +     status, find the term and representation already used for the
-+     concept: the PRD Terms table and system-design names where they
-+     exist, then the code, storage and config around the changed
-+     boundary. Note which values are authoritative and which are
++     concept: the system design's Concepts table for names the design
++     introduced, the PRD Terms table for domain terms, then the code,
++     storage and config around the changed boundary. Note which values are authoritative and which are
 +     projections. A new term or type names its difference in values,
 +     identity, lifetime, authority, behavior or guarantee; otherwise the
 +     design uses the existing one.
@@ -964,7 +1052,7 @@ find that home from the docs, the docs are incomplete.
 ````diff
 --- a/skills/finishing-a-branch/SKILL.md
 +++ b/skills/finishing-a-branch/SKILL.md
-@@ -33,14 +33,26 @@
+@@ -33,14 +33,28 @@
  Verify findings before acting. State the fix or counter-evidence; no blind
  implementation or performative agreement.
  
@@ -988,7 +1076,9 @@ find that home from the docs, the docs are incomplete.
 +is the one place documents are updated; earlier tasks leave them alone,
 +so a later task's change is not written twice. Exploration changes no
 +shipped behavior; a finding that changes a document's claim reaches it
-+through its Decisions entry.
++through its Decisions entry. A name the branch introduced gets a row in
++the system design's Concepts table; a new domain term gets a row in the
++PRD Terms table.
 +
 +**Decisions.** Walk the spec's Decisions. Mark each entry
 +**task-local**, or rewrite the current statement and reason in its
@@ -997,7 +1087,7 @@ find that home from the docs, the docs are incomplete.
  also gives every artifact holding the old answer a disposition
  ([post-loop-paths.md](post-loop-paths.md)). Present no menu until each
  decision has a home; a home that needs your human partner's answer is
-@@ -170,4 +182,4 @@
+@@ -170,4 +184,4 @@
  | "The merged-result failure is probably flaky" | A failing merged result stops everything. Branch and worktree stay put while you investigate. |
  | "The base branch is obviously main" | Confirm the fork point or ask. Wrong-base merges are expensive to undo. |
  | "The notebook should ship with the pipeline" | Experiment code is archived, not merged as production. Promotion is a new build-mode task. |
@@ -1028,4 +1118,167 @@ find that home from the docs, the docs are incomplete.
  
  - **moves in this branch** — the artifact is corrected here, in the
    same commit as the decision;
+````
+
+## Appendix 8 — genesis diffs (design-project, system-design and PRD templates)
+
+````diff
+--- a/skills/design-project/SKILL.md
++++ b/skills/design-project/SKILL.md
+@@ -234,9 +234,14 @@
+ ## Phase 3 — SYSTEM DESIGN
+ 
+ Fill `${CLAUDE_PLUGIN_ROOT}/templates/system-design.md` into
+-`docs/system-design.md`: the module table (module | responsibility |
+-inputs | outputs | depends on | boundary), external interfaces, data
+-flow, repo layout, risks, open questions.
++`docs/system-design.md`: the Concepts table, the module table (module |
++responsibility | inputs | outputs | depends on | boundary), external
++interfaces, data flow, repo layout, risks, open questions.
++
++Concepts comes first because every later section uses its names. It
++holds each name the design adds to the PRD's domain terms: identifiers
++with their grain, stages, statuses with their guarantee, shapes with
++their owning module, and tables with the meaning of one row.
+ 
+ The `Boundary` column marks each module deterministic or probabilistic
+ and decides what can be tested; every probabilistic module names the
+@@ -252,8 +257,15 @@
+ mermaid `gantt`. ASCII arrows are correct only for a single linear chain,
+ and repo layout stays a text tree.
+ 
+-**Self-check before presenting:** the STE pass is run; every module
+-name in the table matches the name used in the PRD Terms table; and
++**Self-check before presenting:** the STE pass is run; every domain
++noun matches the PRD Terms table; every other name in the document has
++a Concepts row, and no name - module names included - has two rows or
++two meanings; processing outcome, item decision and quality are
++separate status rows; module inputs and outputs name Concepts shapes; each
++table has one writing module and each shape one producing module; each
++external system has one edge module; the data flow shows per-item scope,
++transaction commits, and a reason for any parallel work; each safeguard
++names the failure it prevents; and
+ when a TRD exists, the preamble's grain, immutability policy, and
+ consumers match the TRD verbatim.
+ 
+--- a/templates/system-design.md
++++ b/templates/system-design.md
+@@ -5,20 +5,58 @@
+ > This document says what the system is. The ADRs say why it is that and
+ > not something else; never restate their reasoning here.
+ >
+-> Written in Simplified Technical English (ASD-STE100 register). Module
+-> names match the PRD Terms table exactly.
++> Written in Simplified Technical English (ASD-STE100 register). Domain
++> nouns match the PRD Terms table exactly; every name the design adds is
++> a row in Concepts.
+ 
+ {{This design realizes {{grain}}, enforces {{immutability policy}}, and
+ supports {{downstream consumers}} per `docs/technical-requirements.md`.
+ Values match the TRD verbatim. Delete this line when no TRD exists.}}
+ 
++## Concepts
++
++{{The solution vocabulary: every name the design introduces that the PRD
++Terms table does not hold - entities, identifiers, stages, statuses,
++value shapes, tables. Code, storage, config, telemetry and diagrams use
++these names exactly. One row per concept; one concept per name.}}
++
++| Concept | Kind | One per / changes when | Owner | Meaning |
++|---|---|---|---|---|
++| {{name}} | {{entity \| identifier \| stage \| status \| shape \| table}} | {{one per ___ / changes when ___}} | {{the module that creates it}} | {{what it is}} |
++
++{{Fill each kind this way:
++- identifier: what it identifies, and when a new one is issued. Two
++  scopes never share one identifier.
++- stage: a role the same values play at a point in the flow. A stage is
++  not a new shape unless a later module relies on a guarantee the
++  earlier shape lacks.
++- status: the entity it applies to, what it guarantees, and one value
++  per entity at a time - a list of codes is a shape, not a status.
++  Processing completion, the decision on an item, and data quality are
++  separate statuses; none implies another. A rule that sets one status
++  from another (five failed tries reject a package) is stated with its
++  owning module.
++- shape: one owning module. Other modules use it and never redefine it.
++  The main value each stage produces is its own shape row; a decision
++  or verdict refers to that value, it does not contain it.
++- table: what one row means, including rows for items that never reach
++  the working tables, and the one module that writes it.
++Module names are names the design adds too. A module is named for its
++responsibility and never reuses a concept's name: a `run` identifier and
++a `run` module cannot both exist.}}
++
+ ## Module table
+ 
+ | Module | Responsibility | Inputs | Outputs | Depends on | Boundary |
+ |--------|----------------|--------|---------|------------|----------|
+-| {{name}} | {{one clear purpose}} | {{exact types/shapes}} | {{exact types/shapes}} | {{modules}} | {{deterministic \| probabilistic}} |
++| {{name}} | {{one clear purpose}} | {{shapes named in Concepts}} | {{shapes named in Concepts}} | {{modules}} | {{deterministic \| probabilistic}} |
++
++{{Each external system - a bucket, a model API, a database - sits behind
++one edge module, and no other module calls it. Alternative
++implementations of one step (two conversion engines) are peer modules
++behind one contract, and one module selects between them.
+ 
+-{{The Boundary column decides what can be tested. If a module's output
++The Boundary column decides what can be tested. If a module's output
+ can be unit tested, it is deterministic. If it depends on domain
+ judgment, tradeoffs, or incomplete context, it may stay probabilistic.
+ Every probabilistic module names the output contract that checks it and
+@@ -39,7 +77,21 @@
+ ## Data flow
+ 
+ {{A mermaid flowchart. Note where exploration (notebooks) reads from and
+-what production writes. ASCII arrows are correct only for a single linear
++what production writes. Show what runs once per invocation and what
++runs per item. Repeated and branched work is sequential unless a stated
++requirement forces parallel work; name that requirement with its
++numbers. Mark where each transaction commits. Draw configuration,
++evidence and measurement beside the main path.
++
++Below the diagram, list each safeguard the flow carries - lock, retry
++limit, idempotency key, transaction - with the failure it prevents. The
++failure is one the stated deployment allows, and its damage would go
++unnoticed or cannot be undone; a loud, recoverable failure gets no
++safeguard until it is observed. State whether two invocations can
++overlap under the stated schedule and run time, and what prevents or
++tolerates it.
++
++ASCII arrows are correct only for a single linear
+ chain; anything that branches or rejoins becomes unreadable as text.}}
+ 
+ ```mermaid
+--- a/templates/prd-app.md
++++ b/templates/prd-app.md
+@@ -4,8 +4,11 @@
+ > sentences, active voice, simple tenses, one meaning per term.
+ 
+ ## Terms
+-{{One row per term that is not common English. One meaning each — the
+-document uses the term this way everywhere. Delete the section if empty.
++{{One row per domain term that is not common English: a word a
++requirement or a stakeholder uses. Names the system introduces -
++identifiers, stages, statuses, tables - live in the system design's
++Concepts table. One meaning each — the document uses the term this way
++everywhere. Delete the section if empty.
+ "Required", "essential" and "mandatory" name exactly the values whose
+ absence stops the system from accepting the thing being described; a
+ value wanted later whose absence stops nothing gets a different word.}}
+--- a/templates/prd-ml.md
++++ b/templates/prd-ml.md
+@@ -7,8 +7,11 @@
+ > sentences, active voice, simple tenses, one meaning per term.
+ 
+ ## Terms
+-{{One row per term that is not common English. One meaning each — the
+-document uses the term this way everywhere. Delete the section if empty.
++{{One row per domain term that is not common English: a word a
++requirement or a stakeholder uses. Names the system introduces -
++identifiers, stages, statuses, tables - live in the system design's
++Concepts table. One meaning each — the document uses the term this way
++everywhere. Delete the section if empty.
+ "Required", "essential" and "mandatory" name exactly the values whose
+ absence stops the system from accepting the thing being described; a
+ value wanted later whose absence stops nothing gets a different word.}}
 ````
