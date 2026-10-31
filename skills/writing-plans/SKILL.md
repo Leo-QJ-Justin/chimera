@@ -164,7 +164,7 @@ After writing the complete plan, check against the spec with fresh eyes:
 2. **Placeholder scan:** search for the patterns above; fix them.
 3. **Consistency:** names/signatures/metrics in later tasks match earlier
    definitions exactly.
-4. **Contract map:** each Contract Changes surface has a task, a reason
+4. **Contract Changes:** each listed surface has a task, a reason
    it stays, or (documents) Step 0b.
 
 Fix inline. No re-review.

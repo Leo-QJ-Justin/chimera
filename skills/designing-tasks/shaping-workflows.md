@@ -68,7 +68,10 @@ guarantee.
   mechanisms that relied on the old ones; each is removed with its tests
   and claims, or the spec says why it stays.
 
-Adding or removing any of these is the human's call (SKILL.md,
+A safeguard the entry condition requires - a transaction around writes
+that a half-finished write would corrupt, a validation on a correctness
+path - is recorded with its failure, not asked. A mechanism beyond that
+condition, or removing a safeguard, is the human's call (SKILL.md,
 *Decisions That Are the Human's Call*). A proposed mechanism the design
 does not adopt is listed as declined, with the failure it would
 prevent, so the human can overrule it.

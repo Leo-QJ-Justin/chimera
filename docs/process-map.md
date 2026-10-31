@@ -78,8 +78,10 @@ designing-tasks:
     depth budget (Ch. 6)
   flow sketch answers grain, lifecycle owner, commit scope and
     failure policy before helpers; existing vocabulary read first;
-    each safeguard and each added mechanism is ASKED with its
-    failure case; shared root words keep one meaning (v1.12 L)
+    a safeguard the coding rules require is recorded with its
+    failure; each mechanism beyond that is ASKED; a declined
+    proposal is listed visibly with the failure it would prevent;
+    shared root words keep one meaning (v1.12 L)
   interfaces state the FORM of each value, not only its type;
     every aggregate ships the instances behind it (v1.10 C)
   STE register; notation defined at first use (Ch. 3)

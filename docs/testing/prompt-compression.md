@@ -137,15 +137,15 @@ scope-down*).
 
 | File or bundle | v1.11 | v1.12 | Ceiling |
 |---|---:|---:|---:|
-| `designing-tasks` | 1,145 | 1,241 | 1,300 |
-| `designing-tasks/shaping-workflows.md` (conditional) | - | 785 | 900 |
-| `writing-plans` | 911 | 950 | 950 |
+| `designing-tasks` | 1,145 | 1,243 | 1,300 |
+| `designing-tasks/shaping-workflows.md` (conditional) | - | 819 | 900 |
+| `writing-plans` | 911 | 949 | 950 |
 | `writing-plans/contract-changes.md` (conditional) | - | 264 | 400 |
-| `verifying-before-done` | 632 | 720 | 750 (was 700) |
+| `verifying-before-done` | 632 | 722 | 750 (was 700) |
 | `finishing-a-branch` | 1,102 | 1,178 | 1,200 (was 1,150) |
 | `design-project` (entry point) | 2,341 | 2,500 | 2,500 |
-| Ordinary build | 5,269 | 5,568 | 5,600 (was 5,300) |
-| Tabular EDA | 7,272 | 7,571 | 7,600 (was 7,500) |
+| Ordinary build | 5,269 | 5,571 | 5,600 (was 5,300) |
+| Tabular EDA | 7,272 | 7,574 | 7,600 (was 7,500) |
 
 The rules files are not budgeted here but load every session in a
 project: `rules/common/coding-style.md` 436 to 1,163 words,

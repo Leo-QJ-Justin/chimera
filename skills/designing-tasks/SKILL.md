@@ -110,9 +110,9 @@ item 3) before the spec is written, never only recorded:
   the sample and name one concrete wrong input. "A wrong case found in
   review" is not a trigger. The entry is incomplete without that case.
 - Any renegotiation of a requirement's stated scope.
-- Adding a mechanism beyond the simplest model (lock, retry, audit,
-  cache, queue, table, layer), with the failure it prevents; removing a
-  safeguard. A mechanism the model proposes is still the human's call.
+- Adding a mechanism the coding rules do not require (lock, retry,
+  audit, cache, queue, table, layer), with the failure it prevents;
+  removing a safeguard. A mechanism the model proposes is still the human's call.
 
 Litmus: if a reviewer could plausibly say "this cleverness does not
 belong in a correctness path," the human decides at design time.

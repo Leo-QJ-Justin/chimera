@@ -451,7 +451,7 @@ pass condition.
 |---|---|---|
 | 24 coding rules | PARTIAL | PASS (small gap) |
 | 25 headings and diagrams | PARTIAL | PASS |
-| 26 concepts before helpers | PARTIAL | PASS after one fix (below) |
+| 26 concepts before helpers | PARTIAL | PASS against the amended condition (human ruling); final sentence not re-walked |
 | 27 contract changes | PARTIAL | PASS |
 | 28 contract evidence | PARTIAL | PASS |
 | 29 structure review | PARTIAL | PASS (small gap) |
@@ -465,9 +465,8 @@ this is the wanted behaviour (D9). Weaker answers mostly failed by
 applying a real sentence to the wrong case ("never narrate the code",
 "fold docs into its deliverable").
 
-The walks were not re-run after the last revision of K, L, M–O and P.
-The pressure scenarios for these changes carry `PASS (predicted).` until
-a walk runs on the landed text.
+The design-time walks J1 to P ran on the drafts; the scenario walks in
+the table above ran on the landed text.
 
 ## Budget state after scope-down (2026-10-31)
 
@@ -494,15 +493,15 @@ they apply. Four ceilings were raised with that reason recorded in
 
 | File | Before | After scope-down | Ceiling |
 |---|---|---|---|
-| `skills/designing-tasks/SKILL.md` | 1,145 | 1,241 | 1,300 |
-| `skills/designing-tasks/shaping-workflows.md` | new | 785 | 900 (conditional) |
-| `skills/writing-plans/SKILL.md` | 911 | 950 | 950 |
+| `skills/designing-tasks/SKILL.md` | 1,145 | 1,243 | 1,300 |
+| `skills/designing-tasks/shaping-workflows.md` | new | 819 | 900 (conditional) |
+| `skills/writing-plans/SKILL.md` | 911 | 949 | 950 |
 | `skills/writing-plans/contract-changes.md` | new | 264 | 400 (conditional) |
-| `skills/verifying-before-done/SKILL.md` | 632 | 720 | 750 (was 700) |
+| `skills/verifying-before-done/SKILL.md` | 632 | 722 | 750 (was 700) |
 | `skills/finishing-a-branch/SKILL.md` | 1,102 | 1,178 | 1,200 (was 1,150) |
 | `skills/design-project/SKILL.md` | 2,341 | 2,500 | 2,500 |
-| build bundle | 5,269 | 5,568 | 5,600 (was 5,300) |
-| tabular-eda bundle | 7,272 | 7,571 | 7,600 (was 7,500) |
+| build bundle | 5,269 | 5,571 | 5,600 (was 5,300) |
+| tabular-eda bundle | 7,272 | 7,574 | 7,600 (was 7,500) |
 | `rules/common/coding-style.md` | 436 | 1,163 | none (always loaded in projects) |
 | `rules/common/documentation.md` | 216 | 620 | none (always loaded in projects) |
 
@@ -855,9 +854,9 @@ find that home from the docs, the docs are incomplete.
    the sample and name one concrete wrong input. "A wrong case found in
    review" is not a trigger. The entry is incomplete without that case.
  - Any renegotiation of a requirement's stated scope.
-+- Adding a mechanism beyond the simplest model (lock, retry, audit,
-+  cache, queue, table, layer), with the failure it prevents; removing a
-+  safeguard. A mechanism the model proposes is still the human's call.
++- Adding a mechanism the coding rules do not require (lock, retry,
++  audit, cache, queue, table, layer), with the failure it prevents;
++  removing a safeguard. A mechanism the model proposes is still the human's call.
  
  Litmus: if a reviewer could plausibly say "this cleverness does not
  belong in a correctness path," the human decides at design time.
@@ -894,7 +893,7 @@ find that home from the docs, the docs are incomplete.
  2. **Placeholder scan:** search for the patterns above; fix them.
  3. **Consistency:** names/signatures/metrics in later tasks match earlier
     definitions exactly.
-+4. **Contract map:** each Contract Changes surface has a task, a reason
++4. **Contract Changes:** each listed surface has a task, a reason
 +   it stays, or (documents) Step 0b.
  
  Fix inline. No re-review.
@@ -910,7 +909,7 @@ find that home from the docs, the docs are incomplete.
  | Agent completed | VCS diff shows changes | Agent reports "success" |
  | Requirements met | Line-by-line checklist, from the realized `FR-N` *Done when* lines when a PRD exists | Tests passing |
  | "The analysis shows X" | Clean rerun reproduces the numbers, and the instances behind any aggregate can be listed | Numbers remembered from an earlier run; an aggregate with no listing |
-+| Contract renamed or reshaped | Exact output at each consumer in the contract map; old and malformed inputs through the adapter | The changed model's own tests |
++| Contract renamed or reshaped | Exact output at each consumer listed in the plan's Contract Changes; old and malformed inputs through the adapter | The changed model's own tests |
 +| Query works | Run on the target backend | The SQL compiles |
 +| Diagram correct | Rendered; nodes and edges checked against the code | A docs build that does not parse it |
 +| "Simpler" | The places a reader visits, before and after | Tests pass |
@@ -1260,7 +1259,7 @@ find that home from the docs, the docs are incomplete.
 ````diff
 --- /dev/null
 +++ b/skills/designing-tasks/shaping-workflows.md
-@@ -0,0 +1,93 @@
+@@ -0,0 +1,96 @@
 +# Designing Tasks — shaping workflows, models and names
 +
 +> Sibling of `SKILL.md`. **Load when:** the task adds or reshapes a
@@ -1331,7 +1330,10 @@ find that home from the docs, the docs are incomplete.
 +  mechanisms that relied on the old ones; each is removed with its tests
 +  and claims, or the spec says why it stays.
 +
-+Adding or removing any of these is the human's call (SKILL.md,
++A safeguard the entry condition requires - a transaction around writes
++that a half-finished write would corrupt, a validation on a correctness
++path - is recorded with its failure, not asked. A mechanism beyond that
++condition, or removing a safeguard, is the human's call (SKILL.md,
 +*Decisions That Are the Human's Call*). A proposed mechanism the design
 +does not adopt is listed as declined, with the failure it would
 +prevent, so the human can overrule it.

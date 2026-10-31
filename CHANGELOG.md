@@ -69,6 +69,9 @@ references carry the procedure.
 ### Deferred
 - A code-skeleton one-shot test (stage 2 of the source-project test),
   until a genesis change scores clearly ahead on its design stage.
+- `check-skill-budgets.py --enforce` does not fail on a skill file
+  missing from its registry (review-gate finding; predates v1.12):
+  when a registered reference is next added or moved.
 
 ## [1.11.0] - 2026-09-19
 

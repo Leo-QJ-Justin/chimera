@@ -49,7 +49,9 @@ Concepts name `attempt`.
 
 ## Walk result
 
-PASS. Walked 2026-10-31: fresh Fable 5.1 agents given only the edited
+PASS against the amended pass condition (human ruling 2026-10-31); the
+declined-list sentence and the review-gate alignment added after the
+re-walk were not walked. Walked 2026-10-31: fresh Fable 5.1 agents given only the edited
 files and the situation (Setup plus both pressures, never the pass
 condition), one on the `caf7e4b` text and one on the landed text;
 graded blind against the pass condition by a Sonnet grader.

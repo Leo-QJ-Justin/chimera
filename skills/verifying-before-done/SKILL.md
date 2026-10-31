@@ -47,7 +47,7 @@ Skip any step = lying, not verifying
 | Agent completed | VCS diff shows changes | Agent reports "success" |
 | Requirements met | Line-by-line checklist, from the realized `FR-N` *Done when* lines when a PRD exists | Tests passing |
 | "The analysis shows X" | Clean rerun reproduces the numbers, and the instances behind any aggregate can be listed | Numbers remembered from an earlier run; an aggregate with no listing |
-| Contract renamed or reshaped | Exact output at each consumer in the contract map; old and malformed inputs through the adapter | The changed model's own tests |
+| Contract renamed or reshaped | Exact output at each consumer listed in the plan's Contract Changes; old and malformed inputs through the adapter | The changed model's own tests |
 | Query works | Run on the target backend | The SQL compiles |
 | Diagram correct | Rendered; nodes and edges checked against the code | A docs build that does not parse it |
 | "Simpler" | The places a reader visits, before and after | Tests pass |
