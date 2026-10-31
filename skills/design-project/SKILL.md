@@ -234,9 +234,14 @@ over-engineering today and correct at ten times the scale.
 ## Phase 3 — SYSTEM DESIGN
 
 Fill `${CLAUDE_PLUGIN_ROOT}/templates/system-design.md` into
-`docs/system-design.md`: the module table (module | responsibility |
-inputs | outputs | depends on | boundary), external interfaces, data
-flow, repo layout, risks, open questions.
+`docs/system-design.md`: the Concepts table, the module table (module |
+responsibility | inputs | outputs | depends on | boundary), external
+interfaces, data flow, repo layout, risks, open questions.
+
+Concepts comes first because every later section uses its names. It
+holds each name the design adds to the PRD's domain terms: identifiers
+with their grain, stages, statuses with their guarantee, shapes with
+their owning module, and tables with the meaning of one row.
 
 The `Boundary` column marks each module deterministic or probabilistic
 and decides what can be tested; every probabilistic module names the
@@ -252,8 +257,19 @@ Data flows and module pipelines are mermaid `flowchart`; schedules are
 mermaid `gantt`. ASCII arrows are correct only for a single linear chain,
 and repo layout stays a text tree.
 
-**Self-check before presenting:** the STE pass is run; every module
-name in the table matches the name used in the PRD Terms table; and
+**Self-check before presenting:** the STE pass is run; every domain
+noun matches the PRD Terms table; every other name in the document has
+a Concepts row, and no name - module names included - has two rows or
+two meanings; names that share a root word (run, source, attempt,
+version, candidate) keep one meaning per root or carry qualifiers;
+processing outcome, item decision and quality are
+separate status rows; module inputs and outputs name Concepts shapes; each
+table has one writing module and each shape one producing module; each
+external system has one edge module; the data flow shows per-item scope,
+transaction commits, and a reason for any parallel work; each safeguard
+names the failure it prevents, and each mechanism beyond the simplest
+model is listed for your human partner's decision, not recorded as
+decided; and
 when a TRD exists, the preamble's grain, immutability policy, and
 consumers match the TRD verbatim.
 

@@ -5,20 +5,58 @@
 > This document says what the system is. The ADRs say why it is that and
 > not something else; never restate their reasoning here.
 >
-> Written in Simplified Technical English (ASD-STE100 register). Module
-> names match the PRD Terms table exactly.
+> Written in Simplified Technical English (ASD-STE100 register). Domain
+> nouns match the PRD Terms table exactly; every name the design adds is
+> a row in Concepts.
 
 {{This design realizes {{grain}}, enforces {{immutability policy}}, and
 supports {{downstream consumers}} per `docs/technical-requirements.md`.
 Values match the TRD verbatim. Delete this line when no TRD exists.}}
 
+## Concepts
+
+{{The solution vocabulary: every name the design introduces that the PRD
+Terms table does not hold - entities, identifiers, stages, statuses,
+value shapes, tables. Code, storage, config, telemetry and diagrams use
+these names exactly. One row per concept; one concept per name.}}
+
+| Concept | Kind | One per / changes when | Owner | Meaning |
+|---|---|---|---|---|
+| {{name}} | {{entity \| identifier \| stage \| status \| shape \| table}} | {{one per ___ / changes when ___}} | {{the module that creates it}} | {{what it is}} |
+
+{{Fill each kind this way:
+- identifier: what it identifies, and when a new one is issued. Two
+  scopes never share one identifier.
+- stage: a role the same values play at a point in the flow. A stage is
+  not a new shape unless a later module relies on a guarantee the
+  earlier shape lacks.
+- status: the entity it applies to, what it guarantees, and one value
+  per entity at a time - a list of codes is a shape, not a status.
+  Processing completion, the decision on an item, and data quality are
+  separate statuses; none implies another. A rule that sets one status
+  from another (five failed tries reject a package) is stated with its
+  owning module.
+- shape: one owning module. Other modules use it and never redefine it.
+  The main value each stage produces is its own shape row; a decision
+  or verdict refers to that value, it does not contain it.
+- table: what one row means, including rows for items that never reach
+  the working tables, and the one module that writes it.
+Module names are names the design adds too. A module is named for its
+responsibility and never reuses a concept's name: a `run` identifier and
+a `run` module cannot both exist.}}
+
 ## Module table
 
 | Module | Responsibility | Inputs | Outputs | Depends on | Boundary |
 |--------|----------------|--------|---------|------------|----------|
-| {{name}} | {{one clear purpose}} | {{exact types/shapes}} | {{exact types/shapes}} | {{modules}} | {{deterministic \| probabilistic}} |
+| {{name}} | {{one clear purpose}} | {{shapes named in Concepts}} | {{shapes named in Concepts}} | {{modules}} | {{deterministic \| probabilistic}} |
 
-{{The Boundary column decides what can be tested. If a module's output
+{{Each external system - a bucket, a model API, a database - sits behind
+one edge module, and no other module calls it. Alternative
+implementations of one step (two conversion engines) are peer modules
+behind one contract, and one module selects between them.
+
+The Boundary column decides what can be tested. If a module's output
 can be unit tested, it is deterministic. If it depends on domain
 judgment, tradeoffs, or incomplete context, it may stay probabilistic.
 Every probabilistic module names the output contract that checks it and
@@ -39,7 +77,24 @@ synchronous call unwise.}}
 ## Data flow
 
 {{A mermaid flowchart. Note where exploration (notebooks) reads from and
-what production writes. ASCII arrows are correct only for a single linear
+what production writes. Show what runs once per invocation and what
+runs per item. Repeated and branched work is sequential unless a stated
+requirement forces parallel work; name that requirement with its
+numbers. Mark where each transaction commits. Draw configuration,
+evidence and measurement beside the main path.
+
+Below the diagram, list each safeguard the flow carries - lock, retry
+limit, idempotency key, transaction - with the failure it prevents. The
+failure is one the stated deployment allows, and its damage would go
+unnoticed or cannot be undone; a loud, recoverable failure gets no
+safeguard until it is observed. State whether two invocations can
+overlap under the stated schedule and run time, and what prevents or
+tolerates it. Each safeguard and each other mechanism beyond the
+simplest model (retry limits, attempt or version tables, review
+queues, caches) is a question for the project owner, listed with the
+failure it prevents and the simpler design it replaces.
+
+ASCII arrows are correct only for a single linear
 chain; anything that branches or rejoins becomes unreadable as text.}}
 
 ```mermaid

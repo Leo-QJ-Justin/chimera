@@ -7,8 +7,11 @@
 > sentences, active voice, simple tenses, one meaning per term.
 
 ## Terms
-{{One row per term that is not common English. One meaning each — the
-document uses the term this way everywhere. Delete the section if empty.
+{{One row per domain term that is not common English: a word a
+requirement or a stakeholder uses. Names the system introduces -
+identifiers, stages, statuses, tables - live in the system design's
+Concepts table. One meaning each — the document uses the term this way
+everywhere. Delete the section if empty.
 "Required", "essential" and "mandatory" name exactly the values whose
 absence stops the system from accepting the thing being described; a
 value wanted later whose absence stops nothing gets a different word.}}
