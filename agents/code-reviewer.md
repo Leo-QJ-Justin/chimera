@@ -89,6 +89,9 @@ Skip unless you have evidence specific to this codebase:
   finding (use logging).
 - **"Should add type hints"** in exploratory scripts/notebooks. Match the
   surface: pipelines yes, throwaway exploration no.
+- **Renames to taste and missing diagrams.** A name you would have
+  chosen differently is not a finding; a name with two meanings, or two
+  names for one meaning, is. No change needs a diagram.
 
 When tempted: "Would a senior engineer on this team actually change this in
 review?" If no, skip.
@@ -99,6 +102,13 @@ review?" If no, skip.
 nothing missing, nothing extra, nothing misunderstood? Check against the
 Global Constraints you were given.
 
+**Stale documents (not a finding).** List every document outside the
+code - overview, README, system design, diagram, command example - that
+still describes behavior this diff changed, with the passage. Documents
+are brought current after review, at finishing-a-branch Step 0b; your
+list is its starting point. Stale docstrings and comments are code, and
+are findings.
+
 **Security (CRITICAL):** hardcoded credentials; injection via string-built
 queries; user-controlled paths without sanitization; secrets in logs;
 missing auth on protected surfaces.
@@ -107,6 +117,30 @@ missing auth on protected surfaces.
 promises/futures); dead code; debug output left in pipeline code; deep
 nesting where early returns would flatten; mutation where the codebase is
 immutable-by-convention.
+
+**Structure and vocabulary (MEDIUM; HIGH where it creates a correctness
+risk).** Ask these where the diff adds or reshapes a workflow, a model
+or a name. Each is an inspection question, not a violation: report only
+concrete confusion you can explain, a correctness risk, or a conflict
+with the spec or the project rules.
+
+- Can the main operation be followed without chasing forwarding
+  helpers? Does each extracted operation own behavior, a transaction or
+  an invariant, or have a second caller?
+- Does each name keep one meaning across types, storage, config,
+  telemetry and docs? Do two names refer to the same values?
+- Does a new model hold new values or a guarantee a caller relies on,
+  and does it wrap the shared type rather than re-declare its fields?
+- Are transaction ownership, evidence preservation and per-item versus
+  whole-run failure policy clear?
+- Does each new safeguard name an observed failure, or one the current
+  deployment allows whose damage would go unnoticed or cannot be undone?
+- Do tests assert behavior and required invariants, and assert
+  placement only where placement is an architecture rule?
+
+For a structure finding, the Pre-Report Gate's failure mode is the
+reader's path: name the places a reader must visit, before and after
+the fix.
 
 **Test coverage of new behavior (HIGH) — prove it, don't count it.** "Each
 new function has a test" is satisfied by a tautological test. For each
@@ -171,6 +205,10 @@ Fix: <specific change>
 End with:
 
 ```
+## Stale Documents
+
+<path>: <passage that still describes the old behavior>   (or "none")
+
 ## Review Summary
 
 | Severity | Count |
