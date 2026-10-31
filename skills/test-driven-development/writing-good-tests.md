@@ -45,6 +45,13 @@ on redesign and sleeps through bugs. Test the behavior that depends on
 the decision: not `expect(MAX_RETRIES).toBe(5)` but "a failing call is
 retried 5 times and the 6th attempt never happens."
 
+**Placement is a change detector unless placement is the rule.** A test
+that pins which module a private helper lives in fires on every
+refactor and catches no bug. Assert where code lives only when that
+placement enforces a rule written in the system design or the project
+rules - a deterministic domain module never imports an infrastructure
+package - and name the rule in the test.
+
 **Behavior, not text.** Asserting that a script, skill, or config
 contains an exact line proves only that the source is the source. Run
 scripts against controlled inputs and assert outputs, side effects, or

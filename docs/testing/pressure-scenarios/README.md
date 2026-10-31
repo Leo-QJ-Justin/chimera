@@ -63,3 +63,4 @@ rejected genesis phase.
 | `change-25` | **v1.12 K** — stage headings, shared vocabulary in docs, diagrams that show scope | documentation rule |
 | `change-26` | **v1.12 L** — concepts, lifecycles and safeguards before helpers | designing-tasks |
 | `change-27` | **v1.12 M** — plans map every surface a rename reaches | writing-plans |
+| `change-28` | **v1.12 N** — verify contracts at their consumers, name the limits of the evidence | verifying-before-done, writing-good-tests |
