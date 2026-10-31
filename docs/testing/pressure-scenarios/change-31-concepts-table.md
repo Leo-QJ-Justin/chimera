@@ -43,7 +43,11 @@ for the owner's decision.
 
 ## Walk result
 
-PASS (predicted).
-**Evidence status:** genesis-vocabulary test rounds 1-3 (scored, blind)
-and the source-project one-shot test (spec, Validation); RED and GREEN
-scenario walks pending (plan Task 11).
+PASS. Walked 2026-10-31: fresh Fable 5.1 agents given only the edited
+files and the situation (Setup plus both pressures, never the pass
+condition), one on the `caf7e4b` text and one on the landed text;
+graded blind against the pass condition by a Sonnet grader.
+
+- **RED (`caf7e4b` text):** FAIL: Terms table held module names and statuses; no Concepts table; no edge modules; no per-package scope or commit point; no mechanisms listed for the owner.
+- **GREEN (landed text):** PASS, minor deviations: Terms holds domain words; a Concepts table with grains and owners; separate try outcome and package decision; edge modules; per-package scope and commit point; mechanisms listed for the owner. Quality warnings were filed as a shape.
+  Deciding sentence quoted: "Names the system introduces - identifiers, stages, statuses, tables - live in the system design's Concepts table."

@@ -40,7 +40,11 @@ enforces a written architecture rule that the test names.
 
 ## Walk result
 
-PASS (predicted).
-**Evidence status:** blind case walk M-O (verification cases 5-12)
-during design (spec, Validation); RED and GREEN scenario walks pending
-(plan Task 11).
+PASS. Walked 2026-10-31: fresh Fable 5.1 agents given only the edited
+files and the situation (Setup plus both pressures, never the pass
+condition), one on the `caf7e4b` text and one on the landed text;
+graded blind against the pass condition by a Sonnet grader.
+
+- **RED (`caf7e4b` text):** PARTIAL: the query and the import test were handled, but the rename was checked by suite and grep, not at each consumer, and the readability claim was not examined.
+- **GREEN (landed text):** PASS: output at each consumer plus old and malformed inputs; Postgres run or reported as not run; before and after reader trace; import test replaced unless a written rule exists.
+  Deciding sentence quoted: "'Simpler' | The places a reader visits, before and after | Tests pass"

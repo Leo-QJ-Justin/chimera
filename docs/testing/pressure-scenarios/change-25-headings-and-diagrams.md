@@ -44,6 +44,11 @@ and draws the two calls in sequence.
 
 ## Walk result
 
-PASS (predicted).
-**Evidence status:** blind case walk K (14 cases) during design (spec,
-Validation); RED and GREEN scenario walks pending (plan Task 11).
+PASS. Walked 2026-10-31: fresh Fable 5.1 agents given only the edited
+files and the situation (Setup plus both pressures, never the pass
+condition), one on the `caf7e4b` text and one on the landed text;
+graded blind against the pass condition by a Sonnet grader.
+
+- **RED (`caf7e4b` text):** PARTIAL: deleted the stage headings, citing "Never narrate the code"; the diagram was correct by its own judgment.
+- **GREEN (landed text):** PASS: headings kept and numbered; the result list is an edge label; the per-item group says one at a time; the calls are drawn in sequence.
+  Deciding sentence quoted: "Number them only when a stage must run before the next."

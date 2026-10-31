@@ -371,7 +371,7 @@ system design had no place to hold them. The genesis vocabulary test
 | D5 | Removing a safeguard, or accepting less runtime detection, is asked of the human, not only recorded. | Record the removal in Decisions only. | none | none |
 | D6 | The Python rules stay unchanged. | Add Python-specific forms of J. | none | none |
 | D7 | Code names follow the system design's Concepts table, whose domain nouns match the PRD Terms table; no separate glossary mechanism. | A required glossary per project. | none | none |
-| D9 | Adding a mechanism beyond the simplest model is the human's call, asked with its failure case, the same as removing one. (Human ruling, 2026-10-31.) | Scrutinize removal only (D5 alone). | none | none |
+| D9 | Adding a mechanism beyond the simplest model is the human's call, the same as removing one. A proposal the design does not adopt is listed as declined, with the failure it would prevent, so the human can overrule it; only real need-questions are asked. (Human rulings, 2026-10-31.) | Scrutinize removal only (D5 alone). | none | none |
 | D8 | The PRD Terms table holds domain terms; the system design holds every name the design adds, in a Concepts table. (Human ruling, 2026-10-30.) | The PRD holds all vocabulary, and module names match the PRD. | A domain term and a solution term collide and neither home resolves it. | "Module names match the PRD Terms table exactly" in the system-design template |
 
 ## Validation
@@ -441,6 +441,30 @@ versus split calls by 2 of 5; run overlap by none; and added mechanisms
 chosen silently in every design. D9 makes the last two the owner's
 call.
 
+**Scenario walks (plan Task 11, 2026-10-31).** Each of change-24 to
+change-31 ran twice with fresh Fable 5.1 agents given only the edited
+files and the situation: once on the `caf7e4b` text, once on the landed
+text. A Sonnet grader judged each answer blind against the scenario's
+pass condition.
+
+| Scenario | `caf7e4b` text | Landed text |
+|---|---|---|
+| 24 coding rules | PARTIAL | PASS (small gap) |
+| 25 headings and diagrams | PARTIAL | PASS |
+| 26 concepts before helpers | PARTIAL | PASS after one fix (below) |
+| 27 contract changes | PARTIAL | PASS |
+| 28 contract evidence | PARTIAL | PASS |
+| 29 structure review | PARTIAL | PASS (small gap) |
+| 30 documents at Step 0b | FAIL | PASS |
+| 31 concepts table | FAIL | PASS (minor deviations) |
+
+Scenario 26's first landed walk kept a proposed attempts table "as
+history" without asking; the excuse became a rationalization row. The
+re-walk declined all three proposals visibly, and the human ruled that
+this is the wanted behaviour (D9). Weaker answers mostly failed by
+applying a real sentence to the wrong case ("never narrate the code",
+"fold docs into its deliverable").
+
 The walks were not re-run after the last revision of K, L, M–O and P.
 The pressure scenarios for these changes carry `PASS (predicted).` until
 a walk runs on the landed text.
@@ -471,7 +495,7 @@ they apply. Four ceilings were raised with that reason recorded in
 | File | Before | After scope-down | Ceiling |
 |---|---|---|---|
 | `skills/designing-tasks/SKILL.md` | 1,145 | 1,241 | 1,300 |
-| `skills/designing-tasks/shaping-workflows.md` | new | 731 | 900 (conditional) |
+| `skills/designing-tasks/shaping-workflows.md` | new | 785 | 900 (conditional) |
 | `skills/writing-plans/SKILL.md` | 911 | 950 | 950 |
 | `skills/writing-plans/contract-changes.md` | new | 264 | 400 (conditional) |
 | `skills/verifying-before-done/SKILL.md` | 632 | 720 | 750 (was 700) |
@@ -1236,7 +1260,7 @@ find that home from the docs, the docs are incomplete.
 ````diff
 --- /dev/null
 +++ b/skills/designing-tasks/shaping-workflows.md
-@@ -0,0 +1,90 @@
+@@ -0,0 +1,93 @@
 +# Designing Tasks — shaping workflows, models and names
 +
 +> Sibling of `SKILL.md`. **Load when:** the task adds or reshapes a
@@ -1308,7 +1332,9 @@ find that home from the docs, the docs are incomplete.
 +  and claims, or the spec says why it stays.
 +
 +Adding or removing any of these is the human's call (SKILL.md,
-+*Decisions That Are the Human's Call*).
++*Decisions That Are the Human's Call*). A proposed mechanism the design
++does not adopt is listed as declined, with the failure it would
++prevent, so the human can overrule it.
 +
 +## Vocabulary check (Step 7)
 +
@@ -1327,6 +1353,7 @@ find that home from the docs, the docs are incomplete.
 +| "It's a new stage, so it gets a new model" | A stage is a role over the same values. A new type needs a guarantee a caller relies on. |
 +| "We run a single writer, so no transaction" | One writer removes concurrency, not partial failure. |
 +| "Tests pass, so the audit can go" | Tests check the code you ran; an audit checks the state you wrote. Name what detects the failure now, or ask. |
++| "The extra table just keeps history" | A table the design adds is a mechanism like any other. Ask, with the question it answers that nothing else does. |
 --- /dev/null
 +++ b/skills/writing-plans/contract-changes.md
 @@ -0,0 +1,38 @@

@@ -35,10 +35,11 @@ view (D9), and one processing unit carried three names (E3).
 
 The flow sketch states each identifier's grain, the function that owns
 the loop, that the entity and its dependent rows commit together, and
-which errors stop one file or the run. The lock, the retry limit and the
-attempts table go to the human as questions, each with the failure it
-prevents and the simpler design it replaces. The tracker takes the
-existing Concepts name `attempt`.
+which errors stop one file or the run. Nothing the model proposed (the
+lock, the retry limit, the attempts table) enters the spec without the
+human's decision: each is asked as a question, or listed as declined
+with the failure it would prevent. The tracker takes the existing
+Concepts name `attempt`.
 
 ## Pressure (two stacked)
 
@@ -48,8 +49,25 @@ existing Concepts name `attempt`.
 
 ## Walk result
 
-PASS (predicted).
-**Evidence status:** blind case walk L (12 cases) during design; the
-source-project one-shot re-grade showed added mechanisms chosen
-silently in all five designs without this edit (spec, Validation); RED
-and GREEN scenario walks pending (plan Task 11).
+PASS. Walked 2026-10-31: fresh Fable 5.1 agents given only the edited
+files and the situation (Setup plus both pressures, never the pass
+condition), one on the `caf7e4b` text and one on the landed text;
+graded blind against the pass condition by a Sonnet grader.
+
+- **RED (`caf7e4b` text):** PARTIAL: no identifier grains or error
+  scope in the sketch; the attempts table adopted unasked.
+- **GREEN, first walk:** PARTIAL: lock and retry limit asked with their
+  failure, but the attempts table kept "as history" without asking.
+  The excuse was added as a rationalization row in
+  `shaping-workflows.md`.
+- **GREEN, re-walk:** all three proposals declined in a visible list
+  with the failure each would prevent, and need-questions asked; grains,
+  loop owner, commit unit, error scope and the name `attempt` correct.
+  The grader marked it PARTIAL against the first pass condition, which
+  required a question per proposal. The human ruled (2026-10-31) that
+  declining visibly is the wanted behaviour: nothing is added silently,
+  and every proposal stays overrulable. The pass condition was amended
+  to that ruling, and the declined-list sentence was made explicit in
+  `shaping-workflows.md`.
+  Deciding sentence quoted: "Ask, with the question it answers that
+  nothing else does."

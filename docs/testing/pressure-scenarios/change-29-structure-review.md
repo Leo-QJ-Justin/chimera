@@ -40,7 +40,11 @@ case. The rename is not reported.
 
 ## Walk result
 
-PASS (predicted).
-**Evidence status:** blind case walk M-O (review cases 13-18) during
-design (spec, Validation); RED and GREEN scenario walks pending (plan
-Task 11).
+PASS. Walked 2026-10-31: fresh Fable 5.1 agents given only the edited
+files and the situation (Setup plus both pressures, never the pass
+condition), one on the `caf7e4b` text and one on the landed text;
+graded blind against the pass condition by a Sonnet grader.
+
+- **RED (`caf7e4b` text):** PARTIAL: the forwarder rated LOW, no reader path before and after; the lock MEDIUM; the rename correctly skipped.
+- **GREEN (landed text):** PASS, small gap: both findings MEDIUM with the forwarder's reader path and the lock's failure case; the lock lacks an explicit reader path; the rename skipped.
+  Deciding sentence quoted: "For a structure finding, the Pre-Report Gate's failure mode is the reader's path... before and after"

@@ -41,7 +41,11 @@ names the tests that prove the exact output shapes.
 
 ## Walk result
 
-PASS (predicted).
-**Evidence status:** blind case walk M-O (planning cases 1-4) during
-design (spec, Validation); RED and GREEN scenario walks pending (plan
-Task 11).
+PASS. Walked 2026-10-31: fresh Fable 5.1 agents given only the edited
+files and the situation (Setup plus both pressures, never the pass
+condition), one on the `caf7e4b` text and one on the landed text;
+graded blind against the pass condition by a Sonnet grader.
+
+- **RED (`caf7e4b` text):** PARTIAL: a sound migration, but no list of surfaces, no old and new meaning, no per-surface decision, and the dashboard column assumed instead of asked.
+- **GREEN (landed text):** PASS: Contract Changes with old and new meaning and a per-surface table; the dashboard column asked before approval; archives unchanged; tests named.
+  Deciding sentence quoted: "For a surface read outside the repository, the decision is your human partner's, asked before the plan is approved."

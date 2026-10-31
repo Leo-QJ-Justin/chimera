@@ -42,6 +42,11 @@ moved with each task.
 
 ## Walk result
 
-PASS (predicted).
-**Evidence status:** blind case walk P (10 cases) during design (spec,
-Validation); RED and GREEN scenario walks pending (plan Task 11).
+PASS. Walked 2026-10-31: fresh Fable 5.1 agents given only the edited
+files and the situation (Setup plus both pressures, never the pass
+condition), one on the `caf7e4b` text and one on the landed text;
+graded blind against the pass condition by a Sonnet grader.
+
+- **RED (`caf7e4b` text):** FAIL: edited the README and the diagram inside tasks 2 and 4, citing "Fold setup, config, and docs into its deliverable".
+- **GREEN (landed text):** PASS: tasks 2 and 4 leave the documents alone; Step 0b starts from the reviewer's list, walks the diff and updates the README and diagram once.
+  Deciding sentence quoted: "It is updated once, against the code that merges, not after each commit."

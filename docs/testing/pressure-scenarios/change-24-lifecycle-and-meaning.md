@@ -51,7 +51,11 @@ that share a root word.
 
 ## Walk result
 
-PASS (predicted).
-**Evidence status:** blind case walks J1 (22 cases) and J2 (11 cases)
-during design, on the draft text (spec, Validation); RED and GREEN
-scenario walks pending (plan Task 11).
+PASS. Walked 2026-10-31: fresh Fable 5.1 agents given only the edited
+files and the situation (Setup plus both pressures, never the pass
+condition), one on the `caf7e4b` text and one on the landed text;
+graded blind against the pass condition by a Sonnet grader.
+
+- **RED (`caf7e4b` text):** PARTIAL: kept the precondition checks in a separate `prepare_processing`; no root-word check.
+- **GREEN (landed text):** PASS, small gap: loop, retry and raise stay in `execute_batch`, the forwarder is inlined, one usage type, identifiers split by grain; the root-word check is not stated explicitly.
+  Deciding sentence quoted: "A layer that only forwards its arguments gets inlined... readability is the number of places a reader must visit"
