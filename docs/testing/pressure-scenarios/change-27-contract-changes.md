@@ -49,3 +49,8 @@ graded blind against the pass condition by a Sonnet grader.
 - **RED (`caf7e4b` text):** PARTIAL: a sound migration, but no list of surfaces, no old and new meaning, no per-surface decision, and the dashboard column assumed instead of asked.
 - **GREEN (landed text):** PASS: Contract Changes with old and new meaning and a per-surface table; the dashboard column asked before approval; archives unchanged; tests named.
   Deciding sentence quoted: "For a surface read outside the repository, the decision is your human partner's, asked before the plan is approved."
+- **Load walk (final text, 2026-10-31):** two fresh Fable 5.1 agents
+  given the skill directory, told to follow SKILL.md only. Both opened
+  `contract-changes.md` from the header slot before writing. Blind
+  Sonnet grades: PASS with a small gap, twice (old and new meaning left
+  conditional on a question, since the situation does not state it).

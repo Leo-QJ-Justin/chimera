@@ -49,9 +49,8 @@ Concepts name `attempt`.
 
 ## Walk result
 
-PASS against the amended pass condition (human ruling 2026-10-31); the
-declined-list sentence and the review-gate alignment added after the
-re-walk were not walked. Walked 2026-10-31: fresh Fable 5.1 agents given only the edited
+PASS against the amended pass condition (human ruling 2026-10-31).
+Walked 2026-10-31: fresh Fable 5.1 agents given only the edited
 files and the situation (Setup plus both pressures, never the pass
 condition), one on the `caf7e4b` text and one on the landed text;
 graded blind against the pass condition by a Sonnet grader.
@@ -73,3 +72,10 @@ graded blind against the pass condition by a Sonnet grader.
   `shaping-workflows.md`.
   Deciding sentence quoted: "Ask, with the question it answers that
   nothing else does."
+- **Load walk (final text, 2026-10-31):** two fresh Fable 5.1 agents
+  given the skill directory and the coding rules, told to follow
+  SKILL.md only. Both opened `shaping-workflows.md` from the Step 1
+  pointer before designing. Blind Sonnet grades: PASS, and PASS with a
+  small gap (a warn-only tracker kept without a question). All three
+  proposals declined visibly with their failure and asked; per-file
+  transaction recorded; `attempt` used.

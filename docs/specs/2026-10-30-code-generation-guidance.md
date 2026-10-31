@@ -465,6 +465,15 @@ this is the wanted behaviour (D9). Weaker answers mostly failed by
 applying a real sentence to the wrong case ("never narrate the code",
 "fold docs into its deliverable").
 
+**Load walks (2026-10-31).** The scope-down moved procedure into two
+conditional references, so the walks above, which handed agents every
+file, did not test whether an agent opens them. Scenarios 26 and 27 ran
+twice more with fresh Fable 5.1 agents told to follow SKILL.md only,
+the reference beside it in the skill directory. All four opened the
+reference from the parent's pointer before writing, and all four passed
+blind grading (one clean, three with small gaps). Scenario 24 needs no
+load walk: the coding rules load in full every session.
+
 The design-time walks J1 to P ran on the drafts; the scenario walks in
 the table above ran on the landed text.
 
