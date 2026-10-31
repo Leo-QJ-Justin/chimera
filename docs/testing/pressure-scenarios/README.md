@@ -60,3 +60,4 @@ rejected genesis phase.
 | `change-22` | **v1.10 H** — the mutation check (experiment) | code-reviewer |
 | `change-23` | **bootstrap** — the routing surface is keyword-matched | using-chimera, budget checker, session-start test |
 | `change-24` | **v1.12 J** — lifecycle owners, one home per meaning, names by grain | coding-style rule |
+| `change-25` | **v1.12 K** — stage headings, shared vocabulary in docs, diagrams that show scope | documentation rule |
