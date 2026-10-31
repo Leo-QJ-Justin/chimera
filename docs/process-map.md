@@ -3,7 +3,7 @@
 > The current shape of the whole loop. Updated in the same commit as
 > any change that alters a flow. (Ch. N) marks the v2 change that
 > introduced an element; (v1.10 X) marks the v1.10 improvement, A to I,
-> that introduced one; a bare (v1.10) marks the same release's context-
+> that introduced one, and (v1.12 X) the v1.12 change, J to Q; a bare (v1.10) marks the same release's context-
 > budget pass, which changed what loads rather than what the loop does.
 
 ## 1. Project genesis — /design-project
@@ -70,6 +70,10 @@ designing-tasks:
     produced one unit first and ruled on (v1.10 A)
   spec carries: Decisions section (Ch. 1) + flow sketch against the
     depth budget (Ch. 6)
+  flow sketch answers grain, lifecycle owner, commit scope and
+    failure policy before helpers; existing vocabulary read first;
+    each safeguard and each added mechanism is ASKED with its
+    failure case; shared root words keep one meaning (v1.12 L)
   interfaces state the FORM of each value, not only its type;
     every aggregate ships the instances behind it (v1.10 C)
   STE register; notation defined at first use (Ch. 3)

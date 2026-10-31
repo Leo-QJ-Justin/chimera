@@ -24,12 +24,24 @@ You MUST create a todo for each item and complete them in order:
      carries W" is a claim. Check pinned data and cite supporting instances
      or the counterexample. Verify external facts against their authority
      before making a ruling.
+   - **Read the existing vocabulary.** Before proposing a name, model or
+     status, find the term and representation already used for the
+     concept: the system design's Concepts table for names the design
+     introduced, the PRD Terms table for domain terms, then the code,
+     storage and config around the changed boundary. Note which values are authoritative and which are
+     projections. A new term or type names its difference in values,
+     identity, lifetime, authority, behavior or guarantee; otherwise the
+     design uses the existing one.
 2. **Determine mode** — confirm build | exploration (set at /start-task);
    it decides what Step 4 produces.
 3. **Ask clarifying questions** — one at a time, one per message; prefer
    multiple choice; focus on purpose, constraints, success criteria.
 4. **Propose 2-3 approaches** — with trade-offs; lead with your
-   recommendation and reasoning. YAGNI ruthlessly.
+   recommendation and reasoning. YAGNI ruthlessly: the recommendation
+   starts from the simplest model that meets the stated requirements -
+   a sequential loop, plain values, one representation per concept -
+   and every mechanism beyond it names the requirement or failure that
+   forced it.
 5. **Present the design** — use sections scaled to complexity; confirm each.
    Present rules per *Approve Against Cases, Not Prose*.
 6. **Write the design doc** — `docs/specs/YYYY-MM-DD-<topic>.md`, commit it.
@@ -42,6 +54,13 @@ You MUST create a todo for each item and complete them in order:
      happen", "X addresses no unit", or "X is never emitted" names its
      validator or test. Without enforcement, enforce it or move it to
      Decisions with a false-making trigger. Fix inline; no re-review.
+   - **Vocabulary check:** every new term, model and status names its
+     difference from the existing one, and every identifier states its
+     grain. A class that cannot be told apart from an existing one in
+     plain words is a redundancy to resolve before anything consumes it.
+     List the names that share a root word (run, source, attempt,
+     version, candidate); each root keeps one meaning, or each name
+     carries a qualifier that tells the meanings apart.
 8. **User review gate** — "Spec written and committed to `<path>`. Please
    review before we write the implementation plan." Wait. Make requested
    changes.
@@ -60,12 +79,49 @@ You MUST create a todo for each item and complete them in order:
   state each value's one representation, two or three inputs mapping to it,
   and its source rule. `str` is a type; "lowercase ISO-639-1, from the
   request header" is a form. This binds fixtures, expected output, config,
-  stored columns, and labelled data.
+  stored columns, and labelled data. For each new or reshaped model, say
+  whether it holds new values, plays a lifecycle role over existing
+  values, adds identity, collects items, or is an internal working
+  result. Only new values earn a new schema; a guarantee a caller relies
+  on earns a type that wraps or narrows the shared one.
 - Error handling and testing approach (per chimera:test-driven-development)
-- Flow sketch (required when the task adds or reshapes modules): a short
-  diagram tracing one input through named functions and files. If a call
-  exceeds the project's depth budget, justify every hop or flatten it. The
-  default is two files per call.
+- Flow sketch (required when the task adds or reshapes modules or a
+  workflow): a short diagram tracing one input through named functions
+  and files. Before proposing helpers, the sketch answers, omitting what
+  does not apply:
+  - the entities and their lifetimes, and each identifier's grain: one
+    per ___, changes when ___;
+  - which function owns each lifecycle and the loop over each repeated
+    unit of work;
+  - what commits together, and what survives a failure;
+  - which errors stop one item, the whole invocation, or neither.
+  For a task that writes persistent state, it also names each table's
+  row grain, who inserts and who updates it, and the transaction
+  boundaries, and it separates source evidence, working state and
+  decision history. A row that records an unsaved item's rejection is
+  not redundant because no working row exists.
+  If a call exceeds the project's depth budget, justify every hop or
+  flatten it. The default is two files per call: crossing it calls for a
+  justification, it is not a target. A hop is justified by behavior it
+  owns, a transaction or invariant, or a second caller - never by
+  shortening its caller.
+- Safeguards: the simple model carries none by default. A safeguard -
+  lock, transaction, retry, audit, validation - enters by the coding
+  rules' entry condition: its failure was observed, or the current
+  deployment allows it and its damage would go unnoticed or cannot be
+  undone. For each one the task adds, keeps or removes, name that
+  failure, the deployment assumption it relies on, and its owning
+  boundary. Reuse an existing mechanism that already gives the
+  guarantee. Concurrency and partial failure are separate failures: any
+  process can stop mid-write, so a single writer still needs atomic
+  writes where a half-finished write corrupts state. An external writer
+  to the same storage is a deployment fact: say whether its writes can
+  corrupt this task's rows and which constraint or audit detects it. An
+  audit of internally built state names the defect it detects, its
+  scope, and whether unrelated corruption blocks new work. Where the
+  task changes scope or deployment assumptions, list the mechanisms that
+  relied on the old ones; each is removed with its tests and claims, or
+  the spec says why it stays.
 - Decisions: every judgment call the spec makes, listed as *decision /
   rejected alternative / trigger to revisit / supersedes*. *Supersedes*
   names what it replaces or "none"; Step 0b consumes it.
@@ -102,6 +158,12 @@ item 3) before the spec is written, never only recorded:
   the sample and name one concrete wrong input. "A wrong case found in
   review" is not a trigger. The entry is incomplete without that case.
 - Any renegotiation of a requirement's stated scope.
+- Removing a safeguard, or accepting less runtime detection than the
+  code has now.
+- Adding a mechanism beyond the simplest model - a lock, retry, audit,
+  cache, queue, extra table or extra layer. Present it with the failure
+  it prevents and the simpler design it replaces. A mechanism the model
+  proposes is still the human's call.
 
 Litmus: if a reviewer could plausibly say "this cleverness does not
 belong in a correctness path," the human decides at design time.
@@ -123,6 +185,10 @@ A rule described only in words is not reviewable. Before writing the spec:
 
 Each unit has one purpose and a defined interface: behavior, use, and
 dependencies. Internals must change without breaking consumers.
+Isolation serves an owned invariant, a second production caller, or
+ownership; a test is not a second caller. It is not a reason to split
+one workflow's steps across modules: tightly coupled lifecycle steps
+stay readable together in their owner.
 
 ## Common Rationalizations
 
@@ -135,6 +201,11 @@ dependencies. Internals must change without breaking consumers.
 | "The Decisions section records it, that's enough" | Recording is not consent. A heuristic in a correctness path is asked as a question, not filed. |
 | "The spec describes the rule clearly" | A rule is understood through its cases. Show three real inputs traced to their outputs. |
 | "It's the same judgment 18 times, just do them all" | Then one unit costs nothing and surfaces every choice before it is applied 18 times. |
+| "Smaller functions are easier to read" | Readability is the places a reader visits. A helper that only forwards adds a place. |
+| "It's a new stage, so it gets a new model" | A stage is a role over the same values. A new type needs a guarantee a caller relies on. |
+| "We run a single writer, so no transaction" | One writer removes concurrency, not partial failure. |
+| "We might scale out later, so add the lock now" | Add it when the deployment changes. A lock for a deployment that does not exist is a mechanism with no failure. |
+| "Tests pass, so the audit can go" | Tests check the code you ran; an audit checks the state you wrote. Name what detects the failure now, or ask. |
 
 ## Terminal State
 
