@@ -69,7 +69,9 @@ guarantee.
   and claims, or the spec says why it stays.
 
 Adding or removing any of these is the human's call (SKILL.md,
-*Decisions That Are the Human's Call*).
+*Decisions That Are the Human's Call*). A proposed mechanism the design
+does not adopt is listed as declined, with the failure it would
+prevent, so the human can overrule it.
 
 ## Vocabulary check (Step 7)
 
@@ -88,3 +90,4 @@ or each name carries a qualifier that tells the meanings apart.
 | "It's a new stage, so it gets a new model" | A stage is a role over the same values. A new type needs a guarantee a caller relies on. |
 | "We run a single writer, so no transaction" | One writer removes concurrency, not partial failure. |
 | "Tests pass, so the audit can go" | Tests check the code you ran; an audit checks the state you wrote. Name what detects the failure now, or ask. |
+| "The extra table just keeps history" | A table the design adds is a mechanism like any other. Ask, with the question it answers that nothing else does. |
