@@ -102,9 +102,12 @@ finishing-a-branch:
     deviations list framed as questions (Ch. 5); it proves
     new-behavior coverage by an executed mutation on a scratch
     copy — nothing moved = inconclusive (v1.10 H)
-  Step 0b every Decisions entry marked task-local or written into
-    its living document; a convention change gives every artifact
-    holding the old answer a disposition (v1.10 D)
+  Step 0b documents the diff made stale are updated once, from the
+    reviewer's stale-document list plus a walk of the diff; tasks
+    leave them alone (v1.12 P); then every Decisions entry marked
+    task-local or written into its living document; a convention
+    change gives every artifact holding the old answer a
+    disposition (v1.10 D)
   Step 1  green suite → menu (merge / PR / keep)
 
 ## 3. Exploration-mode task — /start-task
@@ -141,7 +144,8 @@ Small behavior change to already-merged work
      (Ch. 4), routed from
      using-chimera: no spec, no plan; tests move with the change;
      every ARTIFACT encoding the amended behavior moves in the same
-     commit — docs, fixtures, labelled data, tests, prompts (v1.10 D)
+     commit — docs, fixtures, labelled data, tests, prompts (v1.10 D);
+     with no branch, that one commit is its Step 0b (v1.12 P)
 
 Part of a task moves to a later row
    → Split path in finishing-a-branch/post-loop-paths.md: a named

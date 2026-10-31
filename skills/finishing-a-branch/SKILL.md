@@ -33,14 +33,28 @@ stopping rule, and decision line.
 Verify findings before acting. State the fix or counter-evidence; no blind
 implementation or performative agreement.
 
-## Step 0b: Fold Decisions Into the Living Documents
+## Step 0b: Bring the Living Documents Current
 
-After review fixes, walk the spec's Decisions before the suite so it covers
-the tree that merges.
+After review fixes, before the suite so it covers the tree that merges,
+do two walks.
 
-Mark each entry **task-local**, or rewrite the current statement and reason
-in its living document (system design, TRD, data model, CLAUDE.md, prompt
-contract). Living documents carry no amendment chains. A convention change
+**Documents the diff made stale (build mode).** Walk `git diff
+BASE..HEAD` and list every document outside the code that describes
+changed behavior: overview, README, system design, diagrams, command
+examples, config reference. Start from the reviewer's stale-document
+list; it is a starting point, not a bound. Update each against the code
+that merges, or state in your Step 0b report why it is still true. This
+is the one place documents are updated; earlier tasks leave them alone,
+so a later task's change is not written twice. Exploration changes no
+shipped behavior; a finding that changes a document's claim reaches it
+through its Decisions entry. A name the branch introduced gets a row in
+the system design's Concepts table; a new domain term gets a row in the
+PRD Terms table.
+
+**Decisions.** Walk the spec's Decisions. Mark each entry
+**task-local**, or rewrite the current statement and reason in its
+living document (system design, TRD, data model, README, CLAUDE.md,
+prompt contract). Living documents carry no amendment chains. A convention change
 also gives every artifact holding the old answer a disposition
 ([post-loop-paths.md](post-loop-paths.md)). Present no menu until each
 decision has a home; a home that needs your human partner's answer is
@@ -170,4 +184,4 @@ worktree. Use the Step 2 values captured before `cd`.
 | "The merged-result failure is probably flaky" | A failing merged result stops everything. Branch and worktree stay put while you investigate. |
 | "The base branch is obviously main" | Confirm the fork point or ask. Wrong-base merges are expensive to undo. |
 | "The notebook should ship with the pipeline" | Experiment code is archived, not merged as production. Promotion is a new build-mode task. |
-| "Every decision here is task-local" | Then Step 0b costs 30 seconds. Say it per entry; a blanket answer is the one that leaves fixtures holding a superseded convention. |
+| "Every decision here is task-local" | Then the Decisions walk costs 30 seconds; the document walk still runs over the diff. Say it per entry; a blanket answer is the one that leaves fixtures holding a superseded convention. |

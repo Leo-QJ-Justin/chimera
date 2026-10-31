@@ -65,3 +65,4 @@ rejected genesis phase.
 | `change-27` | **v1.12 M** — plans map every surface a rename reaches | writing-plans |
 | `change-28` | **v1.12 N** — verify contracts at their consumers, name the limits of the evidence | verifying-before-done, writing-good-tests |
 | `change-29` | **v1.12 O** — the reviewer inspects structure and vocabulary | code-reviewer |
+| `change-30` | **v1.12 P** — living documents are made current once, at Step 0b | finishing-a-branch, documentation rule, writing-plans, code-reviewer |

@@ -40,8 +40,10 @@ For post-merge scope corrections: a small behavior change to
 already-integrated work, requested after the loop closed. No spec, no
 plan. Requirements: (a) tests move with the change; (b) every artifact
 that encodes the amended behavior moves in the same commit — the living
-documents (spec, PRD, system design, TRD), and also fixtures, labelled
-data, tests, prompts and generated configuration; a requirement label
+documents (spec, PRD, system design, TRD), README, overview, diagrams
+and command examples, and also fixtures, labelled data, tests, prompts
+and generated configuration; the lists are examples, not bounds. With no
+branch, the amendment's one commit is its Step 0b. A requirement label
 that no longer matches shipped behavior is stale, and so is a fixture.
 Micro-branch optional; full test suite before the merge or commit, as
 always.
@@ -65,7 +67,8 @@ the tree at the split, and every merge since has moved it.
 A decision that changes an established convention — the form or source
 of a value, an accepted rule — names every artifact that encodes the
 previous answer: fixtures, labelled data, tests, prompts, generated
-configuration. Each gets one of two dispositions:
+configuration, and documents such as the README - the list is examples,
+not bounds. Each gets one of two dispositions:
 
 - **moves in this branch** — the artifact is corrected here, in the
   same commit as the decision;
