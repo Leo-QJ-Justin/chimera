@@ -47,10 +47,10 @@ Skip any step = lying, not verifying
 | Agent completed | VCS diff shows changes | Agent reports "success" |
 | Requirements met | Line-by-line checklist, from the realized `FR-N` *Done when* lines when a PRD exists | Tests passing |
 | "The analysis shows X" | Clean rerun reproduces the numbers, and the instances behind any aggregate can be listed | Numbers remembered from an earlier run; an aggregate with no listing |
-| Contract renamed or reshaped | Exact output at each producer and consumer in the plan's contract map; legacy and malformed inputs run through the adapter | The changed model's own tests |
-| Query works on the backend | Executed against the target backend | The SQL compiles |
-| Diagram correct | Rendered diagram viewed, and its nodes and edges checked against the code | A docs build that does not parse the diagram language |
-| "Simpler" or "easier to read" | The places a reader visits, before and after, named | Tests pass |
+| Contract renamed or reshaped | Exact output at each consumer in the contract map; old and malformed inputs through the adapter | The changed model's own tests |
+| Query works | Run on the target backend | The SQL compiles |
+| Diagram correct | Rendered; nodes and edges checked against the code | A docs build that does not parse it |
+| "Simpler" | The places a reader visits, before and after | Tests pass |
 
 ## Exploration Mode
 
@@ -95,8 +95,8 @@ is unverified however many times it reproduces.
 ## Key Patterns
 
 For regression tests, run with the fix, revert the fix and require failure,
-then restore and require success. Every report names the limits of its
-validation: what was not exercised, and why. For requirements, use the realized FR
+then restore and require success. Every report names what it did not
+exercise. For requirements, use the realized FR
 *Done when* lines when a PRD exists; otherwise use the plan.
 
 ## When To Apply

@@ -2,9 +2,11 @@
 
 **Absorbs:** v1.12 spec Change L; field events E1, E3, E4, E6, E9;
 Decisions D5 and D9.
-**Edited surfaces:** `skills/designing-tasks/SKILL.md` (Step 1, Step 4,
-Step 7, Interfaces, Flow sketch, new Safeguards element, Decisions That
-Are the Human's Call, Design for Isolation, Common Rationalizations).
+**Edited surfaces:** `skills/designing-tasks/SKILL.md` (Step 1 pointer,
+Step 4, Step 7, Flow sketch, Safeguards element, Decisions That Are the
+Human's Call) and the conditional reference
+`skills/designing-tasks/shaping-workflows.md` (vocabulary, model kinds,
+flow-sketch questions, safeguards, vocabulary check, rationalizations).
 **Failure form:** omitted element and a decision recorded instead of
 asked → required template slots and a human-call entry.
 

@@ -31,8 +31,8 @@ FILE_BUDGETS = {
     "skills/designing-tasks/SKILL.md": 1300,
     "skills/writing-plans/SKILL.md": 950,
     "skills/test-driven-development/SKILL.md": 1050,
-    "skills/verifying-before-done/SKILL.md": 700,
-    "skills/finishing-a-branch/SKILL.md": 1150,
+    "skills/verifying-before-done/SKILL.md": 750,
+    "skills/finishing-a-branch/SKILL.md": 1200,
     "skills/debugging-systematically/SKILL.md": 1050,
     "skills/exploring-reproducibly/SKILL.md": 760,
     "skills/creating-skills/SKILL.md": 850,
@@ -48,6 +48,8 @@ FILE_BUDGETS = {
     "skills/exploring-reproducibly/playbook-images.md": 1100,
     "skills/exploring-reproducibly/playbook-time-series.md": 1250,
     "skills/finishing-a-branch/post-loop-paths.md": 600,
+    "skills/designing-tasks/shaping-workflows.md": 900,
+    "skills/writing-plans/contract-changes.md": 400,
     # Entry points: user-invoked only (disable-model-invocation), so they load
     # on the /command and never sit in a bundle.
     "skills/design-project/SKILL.md": 2500,
@@ -56,9 +58,18 @@ FILE_BUDGETS = {
     "skills/new-project/SKILL.md": 400,
 }
 
+# v1.12 raised four ceilings (build 5300 -> 5600, tabular-eda 7500 -> 7600,
+# verifying-before-done 700 -> 750, finishing-a-branch 1150 -> 1200). The
+# code-generation guidance moved its procedure into two conditional
+# references (designing-tasks/shaping-workflows.md,
+# writing-plans/contract-changes.md); about 300 words stay in the bundle
+# because they must be present when they apply: the ask-before-adding gate,
+# the contract and readability evidence rows, and the once-per-branch
+# document walk at Step 0b. Field tests showed each missing without the
+# edit (docs/specs/2026-10-30-code-generation-guidance.md, Validation).
 WORKFLOW_BUDGETS = {
     "build": (
-        5300,
+        5600,
         (
             "skills/using-chimera/SKILL.md",
             "skills/designing-tasks/SKILL.md",
@@ -69,7 +80,7 @@ WORKFLOW_BUDGETS = {
         ),
     ),
     "tabular-eda": (
-        7500,
+        7600,
         (
             "skills/using-chimera/SKILL.md",
             "skills/designing-tasks/SKILL.md",

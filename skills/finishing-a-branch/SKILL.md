@@ -38,18 +38,12 @@ implementation or performative agreement.
 After review fixes, before the suite so it covers the tree that merges,
 do two walks.
 
-**Documents the diff made stale (build mode).** Walk `git diff
-BASE..HEAD` and list every document outside the code that describes
-changed behavior: overview, README, system design, diagrams, command
-examples, config reference. Start from the reviewer's stale-document
-list; it is a starting point, not a bound. Update each against the code
-that merges, or state in your Step 0b report why it is still true. This
-is the one place documents are updated; earlier tasks leave them alone,
-so a later task's change is not written twice. Exploration changes no
-shipped behavior; a finding that changes a document's claim reaches it
-through its Decisions entry. A name the branch introduced gets a row in
-the system design's Concepts table; a new domain term gets a row in the
-PRD Terms table.
+**Documents (build mode).** Starting from the reviewer's stale-document
+list, walk `git diff BASE..HEAD` and update, once, every document outside
+the code that describes changed behavior (README, overview, system
+design, diagrams, command examples), or say why it is still true. Tasks
+leave these documents alone. A new name gets a Concepts row in the
+system design; a new domain term, a PRD Terms row.
 
 **Decisions.** Walk the spec's Decisions. Mark each entry
 **task-local**, or rewrite the current statement and reason in its

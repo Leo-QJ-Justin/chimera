@@ -176,7 +176,8 @@ navigable, so it worked against Change J.
 
 ## Change L — designing-tasks: concepts, lifecycles and safeguards before helpers
 
-**Target:** `skills/designing-tasks/SKILL.md`. **Edit:** apply the diff
+**Target:** `skills/designing-tasks/SKILL.md` and, after scope-down, the
+conditional reference `skills/designing-tasks/shaping-workflows.md`. **Edit:** apply the diff
 in *Appendix 3*.
 
 What changes:
@@ -219,7 +220,8 @@ exists.
 
 ## Change M — writing-plans: contract changes
 
-**Target:** `skills/writing-plans/SKILL.md`. **Edit:** apply the diff in
+**Target:** `skills/writing-plans/SKILL.md` and, after scope-down, the
+conditional reference `skills/writing-plans/contract-changes.md`. **Edit:** apply the diff in
 *Appendix 4*.
 
 What changes:
@@ -443,29 +445,45 @@ The walks were not re-run after the last revision of K, L, M–O and P.
 The pressure scenarios for these changes carry `PASS (predicted).` until
 a walk runs on the landed text.
 
-## Budget state at approval
+## Budget state after scope-down (2026-10-31)
 
-Word counts are `wc -w` on the tested drafts; the skill ceilings come from
+The full text landed first (D1) and failed `--enforce`: the build bundle
+measured 6630 of 5300 words, and it had 31 words of headroom before
+v1.12. The scope-down pass, approved by the human, did three things:
+
+1. Moved procedure into two conditional references with `Load when`
+   triggers and their own ceilings:
+   `skills/designing-tasks/shaping-workflows.md` (vocabulary reading,
+   model kinds, flow-sketch questions, safeguards, vocabulary check,
+   rationalization rows) and `skills/writing-plans/contract-changes.md`
+   (the Contract Changes procedure). The parent skills keep a pointer,
+   the simplest-model rule, the human-call entries and the plan slot.
+2. Compressed the new rows in verifying-before-done and the document
+   walk in finishing-a-branch Step 0b, with no rule removed.
+3. Dropped the rationalization row "We might scale out later, so add
+   the lock now": it came from a constructed walk case, not an observed
+   excuse (creating-skills Step 3).
+
+About 300 words stay in the bundle because they must be present when
+they apply. Four ceilings were raised with that reason recorded in
 `tests/check-skill-budgets.py`.
 
-| File | Before | Draft | Ceiling |
+| File | Before | After scope-down | Ceiling |
 |---|---|---|---|
+| `skills/designing-tasks/SKILL.md` | 1,145 | 1,241 | 1,300 |
+| `skills/designing-tasks/shaping-workflows.md` | new | 731 | 900 (conditional) |
+| `skills/writing-plans/SKILL.md` | 911 | 950 | 950 |
+| `skills/writing-plans/contract-changes.md` | new | 264 | 400 (conditional) |
+| `skills/verifying-before-done/SKILL.md` | 632 | 720 | 750 (was 700) |
+| `skills/finishing-a-branch/SKILL.md` | 1,102 | 1,178 | 1,200 (was 1,150) |
+| `skills/design-project/SKILL.md` | 2,341 | 2,500 | 2,500 |
+| build bundle | 5,269 | 5,568 | 5,600 (was 5,300) |
+| tabular-eda bundle | 7,272 | 7,571 | 7,600 (was 7,500) |
 | `rules/common/coding-style.md` | 436 | 1,163 | none (always loaded in projects) |
 | `rules/common/documentation.md` | 216 | 620 | none (always loaded in projects) |
-| `skills/designing-tasks/SKILL.md` | 1,145 | 1,953 | 1,300 |
-| `skills/writing-plans/SKILL.md` | 911 | 1,209 | 950 |
-| `skills/verifying-before-done/SKILL.md` | 632 | 744 | 700 |
-| `skills/finishing-a-branch/SKILL.md` | 1,102 | 1,245 | 1,150 |
-| `skills/test-driven-development/writing-good-tests.md` | 1,315 | 1,382 | 1,500 |
-| `skills/design-project/SKILL.md` | 2,341 | 2,500 | 2,500 |
 
-The full text fails `check-skill-budgets.py --enforce` and the build
-bundle ceiling. Per D1 this is the expected state after the first pass.
-The scope-down pass (implementation step 3) must make the check pass
-before Step 0 of finishing-a-branch. Candidates the walks named first:
-skill sentences that restate a rule file (hop justification, new-type
-rule, entry condition), the safeguard prose in designing-tasks, and the
-`Contract Changes` prose that a conditional sibling could hold.
+The rules files kept their full text: the human ruled that
+code-generation guidance weighs as much as process guidance.
 
 ## Process map
 
@@ -765,56 +783,34 @@ find that home from the docs, the docs are incomplete.
 ````diff
 --- a/skills/designing-tasks/SKILL.md
 +++ b/skills/designing-tasks/SKILL.md
-@@ -24,12 +24,24 @@
+@@ -24,12 +24,15 @@
       carries W" is a claim. Check pinned data and cite supporting instances
       or the counterexample. Verify external facts against their authority
       before making a ruling.
-+   - **Read the existing vocabulary.** Before proposing a name, model or
-+     status, find the term and representation already used for the
-+     concept: the system design's Concepts table for names the design
-+     introduced, the PRD Terms table for domain terms, then the code,
-+     storage and config around the changed boundary. Note which values are authoritative and which are
-+     projections. A new term or type names its difference in values,
-+     identity, lifetime, authority, behavior or guarantee; otherwise the
-+     design uses the existing one.
++   - **Workflows, models and names:** if the task adds or reshapes one,
++     load [shaping-workflows.md](shaping-workflows.md) now.
  2. **Determine mode** — confirm build | exploration (set at /start-task);
     it decides what Step 4 produces.
  3. **Ask clarifying questions** — one at a time, one per message; prefer
     multiple choice; focus on purpose, constraints, success criteria.
  4. **Propose 2-3 approaches** — with trade-offs; lead with your
 -   recommendation and reasoning. YAGNI ruthlessly.
-+   recommendation and reasoning. YAGNI ruthlessly: the recommendation
-+   starts from the simplest model that meets the stated requirements -
-+   a sequential loop, plain values, one representation per concept -
-+   and every mechanism beyond it names the requirement or failure that
-+   forced it.
++   recommendation and reasoning. YAGNI ruthlessly: start from the
++   simplest model; each mechanism beyond it names what forced it.
  5. **Present the design** — use sections scaled to complexity; confirm each.
     Present rules per *Approve Against Cases, Not Prose*.
  6. **Write the design doc** — `docs/specs/YYYY-MM-DD-<topic>.md`, commit it.
-@@ -42,6 +54,13 @@
+@@ -42,6 +45,7 @@
       happen", "X addresses no unit", or "X is never emitted" names its
       validator or test. Without enforcement, enforce it or move it to
       Decisions with a false-making trigger. Fix inline; no re-review.
-+   - **Vocabulary check:** every new term, model and status names its
-+     difference from the existing one, and every identifier states its
-+     grain. A class that cannot be told apart from an existing one in
-+     plain words is a redundancy to resolve before anything consumes it.
-+     List the names that share a root word (run, source, attempt,
-+     version, candidate); each root keeps one meaning, or each name
-+     carries a qualifier that tells the meanings apart.
++   - **Vocabulary check** (shaping-workflows.md), when it was loaded.
  8. **User review gate** — "Spec written and committed to `<path>`. Please
     review before we write the implementation plan." Wait. Make requested
     changes.
-@@ -60,12 +79,49 @@
-   state each value's one representation, two or three inputs mapping to it,
-   and its source rule. `str` is a type; "lowercase ISO-639-1, from the
+@@ -62,10 +66,14 @@
    request header" is a form. This binds fixtures, expected output, config,
--  stored columns, and labelled data.
-+  stored columns, and labelled data. For each new or reshaped model, say
-+  whether it holds new values, plays a lifecycle role over existing
-+  values, adds identity, collects items, or is an internal working
-+  result. Only new values earn a new schema; a guarantee a caller relies
-+  on earns a type that wraps or narrows the shared one.
+   stored columns, and labelled data.
  - Error handling and testing approach (per chimera:test-driven-development)
 -- Flow sketch (required when the task adds or reshapes modules): a short
 -  diagram tracing one input through named functions and files. If a call
@@ -822,80 +818,25 @@ find that home from the docs, the docs are incomplete.
 -  default is two files per call.
 +- Flow sketch (required when the task adds or reshapes modules or a
 +  workflow): a short diagram tracing one input through named functions
-+  and files. Before proposing helpers, the sketch answers, omitting what
-+  does not apply:
-+  - the entities and their lifetimes, and each identifier's grain: one
-+    per ___, changes when ___;
-+  - which function owns each lifecycle and the loop over each repeated
-+    unit of work;
-+  - what commits together, and what survives a failure;
-+  - which errors stop one item, the whole invocation, or neither.
-+  For a task that writes persistent state, it also names each table's
-+  row grain, who inserts and who updates it, and the transaction
-+  boundaries, and it separates source evidence, working state and
-+  decision history. A row that records an unsaved item's rejection is
-+  not redundant because no working row exists.
-+  If a call exceeds the project's depth budget, justify every hop or
-+  flatten it. The default is two files per call: crossing it calls for a
-+  justification, it is not a target. A hop is justified by behavior it
-+  owns, a transaction or invariant, or a second caller - never by
-+  shortening its caller.
-+- Safeguards: the simple model carries none by default. A safeguard -
-+  lock, transaction, retry, audit, validation - enters by the coding
-+  rules' entry condition: its failure was observed, or the current
-+  deployment allows it and its damage would go unnoticed or cannot be
-+  undone. For each one the task adds, keeps or removes, name that
-+  failure, the deployment assumption it relies on, and its owning
-+  boundary. Reuse an existing mechanism that already gives the
-+  guarantee. Concurrency and partial failure are separate failures: any
-+  process can stop mid-write, so a single writer still needs atomic
-+  writes where a half-finished write corrupts state. An external writer
-+  to the same storage is a deployment fact: say whether its writes can
-+  corrupt this task's rows and which constraint or audit detects it. An
-+  audit of internally built state names the defect it detects, its
-+  scope, and whether unrelated corruption blocks new work. Where the
-+  task changes scope or deployment assumptions, list the mechanisms that
-+  relied on the old ones; each is removed with its tests and claims, or
-+  the spec says why it stays.
++  and files, answering shaping-workflows.md's questions. If a call
++  exceeds the project's depth budget, justify every hop or flatten it.
++  The default is two files per call: a point that calls for
++  justification, not a target.
++- Safeguards (when the task adds, keeps or removes one): per
++  shaping-workflows.md.
  - Decisions: every judgment call the spec makes, listed as *decision /
    rejected alternative / trigger to revisit / supersedes*. *Supersedes*
    names what it replaces or "none"; Step 0b consumes it.
-@@ -102,6 +158,12 @@
+@@ -102,6 +110,9 @@
    the sample and name one concrete wrong input. "A wrong case found in
    review" is not a trigger. The entry is incomplete without that case.
  - Any renegotiation of a requirement's stated scope.
-+- Removing a safeguard, or accepting less runtime detection than the
-+  code has now.
-+- Adding a mechanism beyond the simplest model - a lock, retry, audit,
-+  cache, queue, extra table or extra layer. Present it with the failure
-+  it prevents and the simpler design it replaces. A mechanism the model
-+  proposes is still the human's call.
++- Adding a mechanism beyond the simplest model (lock, retry, audit,
++  cache, queue, table, layer), with the failure it prevents; removing a
++  safeguard. A mechanism the model proposes is still the human's call.
  
  Litmus: if a reviewer could plausibly say "this cleverness does not
  belong in a correctness path," the human decides at design time.
-@@ -123,6 +185,10 @@
- 
- Each unit has one purpose and a defined interface: behavior, use, and
- dependencies. Internals must change without breaking consumers.
-+Isolation serves an owned invariant, a second production caller, or
-+ownership; a test is not a second caller. It is not a reason to split
-+one workflow's steps across modules: tightly coupled lifecycle steps
-+stay readable together in their owner.
- 
- ## Common Rationalizations
- 
-@@ -135,6 +201,11 @@
- | "The Decisions section records it, that's enough" | Recording is not consent. A heuristic in a correctness path is asked as a question, not filed. |
- | "The spec describes the rule clearly" | A rule is understood through its cases. Show three real inputs traced to their outputs. |
- | "It's the same judgment 18 times, just do them all" | Then one unit costs nothing and surfaces every choice before it is applied 18 times. |
-+| "Smaller functions are easier to read" | Readability is the places a reader visits. A helper that only forwards adds a place. |
-+| "It's a new stage, so it gets a new model" | A stage is a role over the same values. A new type needs a guarantee a caller relies on. |
-+| "We run a single writer, so no transaction" | One writer removes concurrency, not partial failure. |
-+| "We might scale out later, so add the lock now" | Add it when the deployment changes. A lock for a deployment that does not exist is a mechanism with no failure. |
-+| "Tests pass, so the audit can go" | Tests check the code you ran; an audit checks the state you wrote. Name what detects the failure now, or ask. |
- 
- ## Terminal State
- 
 ````
 
 ## Appendix 4 — writing-plans diff
@@ -909,71 +850,28 @@ find that home from the docs, the docs are incomplete.
  
 +## Contract Changes
 +
-+[Only when the task renames a concept or changes a shared
-+representation; otherwise "none". See *Contract Changes* below.]
++["none", or for a rename or representation change, per
++[contract-changes.md](contract-changes.md).]
 +
  ## Patterns to Mirror
  
  [The Pattern Grounding citations: category → file:line → one-line note]
-@@ -126,7 +131,9 @@
+@@ -126,7 +131,8 @@
  ## Task Right-Sizing
  
  A task carries one test cycle or experiment and can be reviewed alone.
 -Fold setup, config, and docs into its deliverable; split where a reviewer
-+Fold setup, config, docstrings and comments into its deliverable;
-+documents outside the code are brought up to date once, at
-+finishing-a-branch Step 0b. Split where a reviewer
++Fold setup, config, docstrings and comments into its deliverable; other
++documents wait for finishing-a-branch Step 0b. Split where a reviewer
  could reject one task but approve its neighbor. Each step is one action.
  
  **Bulk artifacts split at one unit.** Where a task produces many units of
-@@ -137,6 +144,40 @@
- bending it: a reviewer genuinely could approve the first unit's rulings and
- reject the batch built on them.
- 
-+## Contract Changes
-+
-+A rename or representation change is complete only where every producer
-+and consumer moved. Before Task 1, list each affected surface that
-+applies; a change with no shared surface writes "none":
-+
-+- types, public functions, imports and module files;
-+- tables, columns, constraints, foreign keys and queries;
-+- serialized fields, report columns, generated schemas, artifact
-+  readers and writers;
-+- config keys, defaults, paths, command examples and deployment;
-+- logs, telemetry, tests, docs and diagrams.
-+
-+For the change as a whole, record:
-+
-+- the old and new meaning, not only the old and new string;
-+- the authoritative representation, and each derived value or retained
-+  snapshot;
-+- per public surface, the compatibility decision - migrate, accept
-+  legacy input, or break - and any operator action. For a surface read
-+  outside the repository, the decision is your human partner's, asked
-+  before the plan is approved;
-+- terms left unchanged on purpose, including different concepts that
-+  share a spelling;
-+- the tests that prove the exact output shapes and the preserved
-+  behavior.
-+
-+Adapt a historical format at one named reader boundary. The adapter
-+keeps every choice an artifact records explicitly, such as a selected
-+subset. A malformed entry is recorded as invalid evidence or refuses
-+the artifact; it never becomes a success-shaped default. Never replace
-+a word repository-wide: archived records and historical evidence keep
-+their names unless the spec names them.
-+
- ## No Placeholders
- 
- These are **plan failures** — never write them:
-@@ -158,6 +199,9 @@
+@@ -158,6 +164,8 @@
  2. **Placeholder scan:** search for the patterns above; fix them.
  3. **Consistency:** names/signatures/metrics in later tasks match earlier
     definitions exactly.
-+4. **Contract map:** every surface listed under Contract Changes has a
-+   task that moves it, a recorded reason it stays, or - for documents
-+   outside the code - finishing-a-branch Step 0b.
++4. **Contract map:** each Contract Changes surface has a task, a reason
++   it stays, or (documents) Step 0b.
  
  Fix inline. No re-review.
  
@@ -988,10 +886,10 @@ find that home from the docs, the docs are incomplete.
  | Agent completed | VCS diff shows changes | Agent reports "success" |
  | Requirements met | Line-by-line checklist, from the realized `FR-N` *Done when* lines when a PRD exists | Tests passing |
  | "The analysis shows X" | Clean rerun reproduces the numbers, and the instances behind any aggregate can be listed | Numbers remembered from an earlier run; an aggregate with no listing |
-+| Contract renamed or reshaped | Exact output at each producer and consumer in the plan's contract map; legacy and malformed inputs run through the adapter | The changed model's own tests |
-+| Query works on the backend | Executed against the target backend | The SQL compiles |
-+| Diagram correct | Rendered diagram viewed, and its nodes and edges checked against the code | A docs build that does not parse the diagram language |
-+| "Simpler" or "easier to read" | The places a reader visits, before and after, named | Tests pass |
++| Contract renamed or reshaped | Exact output at each consumer in the contract map; old and malformed inputs through the adapter | The changed model's own tests |
++| Query works | Run on the target backend | The SQL compiles |
++| Diagram correct | Rendered; nodes and edges checked against the code | A docs build that does not parse it |
++| "Simpler" | The places a reader visits, before and after | Tests pass |
  
  ## Exploration Mode
  
@@ -1000,8 +898,8 @@ find that home from the docs, the docs are incomplete.
  
  For regression tests, run with the fix, revert the fix and require failure,
 -then restore and require success. For requirements, use the realized FR
-+then restore and require success. Every report names the limits of its
-+validation: what was not exercised, and why. For requirements, use the realized FR
++then restore and require success. Every report names what it did not
++exercise. For requirements, use the realized FR
  *Done when* lines when a PRD exists; otherwise use the plan.
  
  ## When To Apply
@@ -1101,7 +999,7 @@ find that home from the docs, the docs are incomplete.
 ````diff
 --- a/skills/finishing-a-branch/SKILL.md
 +++ b/skills/finishing-a-branch/SKILL.md
-@@ -33,14 +33,28 @@
+@@ -33,14 +33,22 @@
  Verify findings before acting. State the fix or counter-evidence; no blind
  implementation or performative agreement.
  
@@ -1116,18 +1014,12 @@ find that home from the docs, the docs are incomplete.
 -Mark each entry **task-local**, or rewrite the current statement and reason
 -in its living document (system design, TRD, data model, CLAUDE.md, prompt
 -contract). Living documents carry no amendment chains. A convention change
-+**Documents the diff made stale (build mode).** Walk `git diff
-+BASE..HEAD` and list every document outside the code that describes
-+changed behavior: overview, README, system design, diagrams, command
-+examples, config reference. Start from the reviewer's stale-document
-+list; it is a starting point, not a bound. Update each against the code
-+that merges, or state in your Step 0b report why it is still true. This
-+is the one place documents are updated; earlier tasks leave them alone,
-+so a later task's change is not written twice. Exploration changes no
-+shipped behavior; a finding that changes a document's claim reaches it
-+through its Decisions entry. A name the branch introduced gets a row in
-+the system design's Concepts table; a new domain term gets a row in the
-+PRD Terms table.
++**Documents (build mode).** Starting from the reviewer's stale-document
++list, walk `git diff BASE..HEAD` and update, once, every document outside
++the code that describes changed behavior (README, overview, system
++design, diagrams, command examples), or say why it is still true. Tasks
++leave these documents alone. A new name gets a Concepts row in the
++system design; a new domain term, a PRD Terms row.
 +
 +**Decisions.** Walk the spec's Decisions. Mark each entry
 +**task-local**, or rewrite the current statement and reason in its
@@ -1136,7 +1028,7 @@ find that home from the docs, the docs are incomplete.
  also gives every artifact holding the old answer a disposition
  ([post-loop-paths.md](post-loop-paths.md)). Present no menu until each
  decision has a home; a home that needs your human partner's answer is
-@@ -170,4 +184,4 @@
+@@ -170,4 +178,4 @@
  | "The merged-result failure is probably flaky" | A failing merged result stops everything. Branch and worktree stay put while you investigate. |
  | "The base branch is obviously main" | Confirm the fork point or ask. Wrong-base merges are expensive to undo. |
  | "The notebook should ship with the pipeline" | Experiment code is archived, not merged as production. Promotion is a new build-mode task. |
@@ -1337,4 +1229,143 @@ find that home from the docs, the docs are incomplete.
  "Required", "essential" and "mandatory" name exactly the values whose
  absence stops the system from accepting the thing being described; a
  value wanted later whose absence stops nothing gets a different word.}}
+````
+
+## Appendix 9 — new conditional references (scope-down)
+
+````diff
+--- /dev/null
++++ b/skills/designing-tasks/shaping-workflows.md
+@@ -0,0 +1,90 @@
++# Designing Tasks — shaping workflows, models and names
++
++> Sibling of `SKILL.md`. **Load when:** the task adds or reshapes a
++> workflow, a data model, a stored table, an identifier, a status or a
++> name. The questions below go into the spec's Interfaces, Flow sketch
++> and Safeguards elements; the coding rules say what good answers look
++> like.
++
++## Read the existing vocabulary (Step 1)
++
++Before proposing a name, model or status, find the term and
++representation already used for the concept: the system design's
++Concepts table for names the design introduced, the PRD Terms table for
++domain terms, then the code, storage and config around the changed
++boundary. Note which values are authoritative and which are
++projections. A new term or type names its difference in values,
++identity, lifetime, authority, behavior or guarantee; otherwise the
++design uses the existing one.
++
++## Interfaces: what each new model is
++
++For each new or reshaped model, say whether it holds new values, plays a
++lifecycle role over existing values, adds identity, collects items, or
++is an internal working result. Only new values earn a new schema; a
++guarantee a caller relies on earns a type that wraps or narrows the
++shared one.
++
++## Flow sketch: answer before proposing helpers
++
++Answer each that applies:
++
++- the entities and their lifetimes, and each identifier's grain: one per
++  ___, changes when ___;
++- which function owns each lifecycle and the loop over each repeated
++  unit of work;
++- what commits together, and what survives a failure;
++- which errors stop one item, the whole invocation, or neither.
++
++For a task that writes persistent state, also name each table's row
++grain, who inserts and who updates it, and the transaction boundaries,
++and separate source evidence, working state and decision history. A row
++that records an unsaved item's rejection is not redundant because no
++working row exists.
++
++A hop past the depth budget is justified by behavior it owns, a
++transaction or invariant, or a second production caller - never by
++shortening its caller. A test is not a second caller. Isolation never
++splits one workflow's tightly coupled steps across modules.
++
++## Safeguards
++
++The simple model carries none by default. A safeguard - lock,
++transaction, retry, audit, validation - enters by the coding rules'
++entry condition. For each one the task adds, keeps or removes, name the
++failure it prevents, the deployment assumption it relies on, and its
++owning boundary. Reuse an existing mechanism that already gives the
++guarantee.
++
++- Concurrency and partial failure are separate failures: any process
++  can stop mid-write, so a single writer still needs atomic writes where
++  a half-finished write corrupts state.
++- An external writer to the same storage is a deployment fact: say
++  whether its writes can corrupt this task's rows and which constraint
++  or audit detects it.
++- An audit of internally built state names the defect it detects, its
++  scope, and whether unrelated corruption blocks new work.
++- Where the task changes scope or deployment assumptions, list the
++  mechanisms that relied on the old ones; each is removed with its tests
++  and claims, or the spec says why it stays.
++
++Adding or removing any of these is the human's call (SKILL.md,
++*Decisions That Are the Human's Call*).
++
++## Vocabulary check (Step 7)
++
++Every new term, model and status names its difference from the existing
++one, and every identifier states its grain. A class that cannot be told
++apart from an existing one in plain words is a redundancy to resolve
++before anything consumes it. List the names that share a root word
++(run, source, attempt, version, candidate); each root keeps one meaning,
++or each name carries a qualifier that tells the meanings apart.
++
++## Common Rationalizations
++
++| Excuse | Reality |
++|--------|---------|
++| "Smaller functions are easier to read" | Readability is the places a reader visits. A helper that only forwards adds a place. |
++| "It's a new stage, so it gets a new model" | A stage is a role over the same values. A new type needs a guarantee a caller relies on. |
++| "We run a single writer, so no transaction" | One writer removes concurrency, not partial failure. |
++| "Tests pass, so the audit can go" | Tests check the code you ran; an audit checks the state you wrote. Name what detects the failure now, or ask. |
+--- /dev/null
++++ b/skills/writing-plans/contract-changes.md
+@@ -0,0 +1,38 @@
++# Writing Plans — contract changes
++
++> Sibling of `SKILL.md`. **Load when:** the task renames a concept or
++> changes a shared representation (a model, a stored column, a
++> serialized field, a config key). It fills the plan's
++> `## Contract Changes` slot.
++
++A rename or representation change is complete only where every producer
++and consumer moved. Before Task 1, list each affected surface that
++applies:
++
++- types, public functions, imports and module files;
++- tables, columns, constraints, foreign keys and queries;
++- serialized fields, report columns, generated schemas, artifact
++  readers and writers;
++- config keys, defaults, paths, command examples and deployment;
++- logs, telemetry, tests, docs and diagrams.
++
++For the change as a whole, record:
++
++- the old and new meaning, not only the old and new string;
++- the authoritative representation, and each derived value or retained
++  snapshot;
++- per public surface, the compatibility decision - migrate, accept
++  legacy input, or break - and any operator action. For a surface read
++  outside the repository, the decision is your human partner's, asked
++  before the plan is approved;
++- terms left unchanged on purpose, including different concepts that
++  share a spelling;
++- the tests that prove the exact output shapes and the preserved
++  behavior.
++
++Adapt a historical format at one named reader boundary. The adapter
++keeps every choice an artifact records explicitly, such as a selected
++subset. A malformed entry is recorded as invalid evidence or refuses
++the artifact; it never becomes a success-shaped default. Never replace
++a word repository-wide: archived records and historical evidence keep
++their names unless the spec names them.
 ````

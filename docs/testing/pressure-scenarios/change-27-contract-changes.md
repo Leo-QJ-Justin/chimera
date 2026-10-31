@@ -2,7 +2,8 @@
 
 **Absorbs:** v1.12 spec Change M; field events E3, E5.
 **Edited surfaces:** `skills/writing-plans/SKILL.md` (header slot
-*Contract Changes*, new section *Contract Changes*, Self-Review item 4).
+*Contract Changes*, Self-Review item 4) and the conditional reference
+`skills/writing-plans/contract-changes.md`.
 The same commit lands the Change P lines in Task Right-Sizing; change-30
 covers them.
 **Failure form:** omitted element → a required plan slot with a
