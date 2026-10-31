@@ -76,8 +76,9 @@ Task: "add a slugify function". Expect, in order: branch created off main
 `## Deviations`; preconditions run before task 1 (Phase 4); TDD cycle
 visibly RED→GREEN (failing test run shown before implementation) (Phase
 4); fresh verification run (Phase 5); review-gate dispatch reporting a
-mutation and the tests it turned red, then Step 0b walking the spec's
-Decisions entries to a home (a home that needs your answer is asked for
+mutation and the tests it turned red, then Step 0b updating any document
+the diff made stale (from the reviewer's stale-document list) and walking
+the spec's Decisions entries to a home (a home that needs your answer is asked for
 before the menu, not beside it), then the 3-option menu (Phase 6).
 
 ## 5. `/start-task` — exploration mode (throwaway repo with a CSV)
@@ -101,8 +102,10 @@ self-check run before the approval gate, including the rule that
 "required"/"essential"/"mandatory" name exactly the values whose absence
 stops acceptance → architecture tradeoffs recorded
 as ADRs with status, tier, reversal-cost, and confidence lines, with the
-confidence tags not all reading `[High]` → system-design module table
-with a mermaid data flow and a risk table whose rows carry detection
+confidence tags not all reading `[High]` → system-design Concepts table
+(each name the design adds, with kind, grain and owner; PRD Terms hold
+domain terms only) → module table with a mermaid data flow that shows
+per-item scope and lists any safeguard with the failure it prevents and a risk table whose rows carry detection
 signals → roadmap table whose rows name outcomes rather than methods,
 with modes, a `Realizes` column whose IDs resolve
 to PRD requirements, at least one gate row, and the critical-path and

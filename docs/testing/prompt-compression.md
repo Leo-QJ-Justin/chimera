@@ -125,6 +125,32 @@ oversight: v1.10 improvement H puts an *executed* mutation check in the
 `code-reviewer` agent, which runs at every build review and produces
 evidence rather than an author's recollection.
 
+## v1.12: code-generation guidance (2026-10-31)
+
+v1.12 landed its full text first and measured the build bundle at 6,630
+words against 5,300, which had 31 words of headroom. The scope-down moved
+procedure into two conditional references and compressed the rest; about
+300 words stay in the bundle because they must be present when they
+apply. Four ceilings were raised on that basis
+(`docs/specs/2026-10-30-code-generation-guidance.md`, *Budget state after
+scope-down*).
+
+| File or bundle | v1.11 | v1.12 | Ceiling |
+|---|---:|---:|---:|
+| `designing-tasks` | 1,145 | 1,241 | 1,300 |
+| `designing-tasks/shaping-workflows.md` (conditional) | - | 785 | 900 |
+| `writing-plans` | 911 | 950 | 950 |
+| `writing-plans/contract-changes.md` (conditional) | - | 264 | 400 |
+| `verifying-before-done` | 632 | 720 | 750 (was 700) |
+| `finishing-a-branch` | 1,102 | 1,178 | 1,200 (was 1,150) |
+| `design-project` (entry point) | 2,341 | 2,500 | 2,500 |
+| Ordinary build | 5,269 | 5,568 | 5,600 (was 5,300) |
+| Tabular EDA | 7,272 | 7,571 | 7,600 (was 7,500) |
+
+The rules files are not budgeted here but load every session in a
+project: `rules/common/coding-style.md` 436 to 1,163 words,
+`rules/common/documentation.md` 216 to 620.
+
 ## Enforcement
 
 ```bash

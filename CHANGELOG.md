@@ -4,6 +4,72 @@ All notable changes to chimera are documented here. Format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versioning
 follows [SemVer](https://semver.org/).
 
+## [1.12.0] - 2026-10-31
+
+Code-generation guidance: generated code expresses its real workflow,
+uses one coherent vocabulary, and carries only mechanisms its current
+requirements justify. From refactoring rounds on one field project run
+under chimera; spec: `docs/specs/2026-10-30-code-generation-guidance.md`.
+Four principles: readability is the places a reader visits; one concept,
+one name, one home; start from the simplest model and let a safeguard
+earn its place; documents outside the code are made current once, at
+the finish.
+
+No new skill, no new command, no new mandatory phase. Two conditional
+references carry the procedure.
+
+### Changed
+- **Coding rules** (J): lifecycle owners keep setup, loop and completion
+  visible; one rent rule per layer; *One home per meaning* (one
+  authoritative representation, store once, derive the rest); *Name by
+  meaning and grain* (identifier grain, separate statuses, one meaning
+  per root word, public renames are compatibility decisions); safeguards
+  enter only for an observed failure or a silent or irreversible one the
+  deployment allows.
+- **Documentation rules** (K, P): stage headings for multi-stage
+  workflows; documents use the code's names and state what one row
+  means; diagrams show repetition scope, containment and sequential or
+  parallel work; documents outside the code are updated once, at Step
+  0b.
+- **designing-tasks** (L): reads the existing vocabulary first; the flow
+  sketch answers grain, lifecycle owner, commit scope and failure policy
+  before helpers; adding a mechanism beyond the simplest model is the
+  human's call, and a declined proposal is listed visibly. Procedure in
+  the new conditional `shaping-workflows.md`.
+- **writing-plans** (M): a `## Contract Changes` slot maps every surface
+  a rename or representation change reaches, with a compatibility
+  decision per public surface. Procedure in the new conditional
+  `contract-changes.md`.
+- **verifying-before-done, writing-good-tests** (N): evidence rows for a
+  renamed contract, a backend query, a rendered diagram and a
+  readability claim; reports name what they did not exercise; placement
+  tests only for a written architecture rule.
+- **code-reviewer** (O, P): a structure-and-vocabulary rubric whose
+  failure mode is the reader's path; stale documents listed for Step 0b,
+  not reported as findings.
+- **finishing-a-branch** (P): Step 0b walks the diff for stale documents
+  before the Decisions walk.
+- **Genesis** (Q): the system design owns the solution vocabulary in a
+  new Concepts table (identifiers with grain, separate statuses, shapes
+  and tables with one owner, no shared root word in two senses); PRD
+  Terms hold domain terms only; edge modules; the data flow shows
+  per-item scope, commits and safeguards, and lists added mechanisms for
+  the owner.
+- Budgets: build bundle 5,300 to 5,600, tabular-eda 7,500 to 7,600,
+  verifying-before-done 700 to 750, finishing-a-branch 1,150 to 1,200;
+  reason recorded in `tests/check-skill-budgets.py` and
+  `docs/testing/prompt-compression.md`.
+
+### Added
+- Pressure scenarios `change-24` to `change-31`, each walked on the old
+  and the new text and graded blind.
+- `docs/testing/genesis-vocabulary/`: a scored harness for how genesis
+  settles vocabulary and boundaries.
+
+### Deferred
+- A code-skeleton one-shot test (stage 2 of the source-project test),
+  until a genesis change scores clearly ahead on its design stage.
+
 ## [1.11.0] - 2026-09-19
 
 Chimera loads in GitHub Copilot (VS Code Copilot Chat and Copilot CLI)

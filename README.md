@@ -77,7 +77,8 @@ acceptance criteria. Spike code is never merged.
   nudge on source edits on main (never blocks; `CHIMERA_SILENCE_NUDGE=1`
   to mute; filters on tool name itself where the host ignores matchers)
 - **5 templates** — `CLAUDE.user.md`, `CLAUDE.project.md`, `prd-app.md`,
-  `prd-ml.md`, `system-design.md` (modules and contracts, plus an AI
+  `prd-ml.md`, `system-design.md` (a Concepts table of the names the
+  design adds, modules and contracts, plus an AI
   properties section — memory, evaluation, cost — for systems with a
   model component)
 - **1 rules pack** — `rules/common/` + `rules/python/`, copied into each
@@ -158,7 +159,10 @@ for the manual end-to-end matrix;
 [docs/testing/pressure-scenarios/](docs/testing/pressure-scenarios/) for
 the per-change failure scenarios skill edits are walked against before
 landing — or, where a walk has not yet run, carrying an explicit
-`PASS (predicted).` verdict that says so.
+`PASS (predicted).` verdict that says so;
+[docs/testing/genesis-vocabulary/](docs/testing/genesis-vocabulary/) for
+the scored test of how `/design-project` settles vocabulary and
+boundaries, re-run after any change to genesis or its templates.
 
 What a skill costs to load is a first-class constraint: the ordinary build
 path is budgeted as a whole, and heavy references load only when their
@@ -169,7 +173,7 @@ trigger fires. Measurements, ceilings and their basis:
 
 Deferred items carry their promotion criterion in the release that deferred
 them, so the roadmap is the current CHANGELOG's `Deferred` section rather
-than a separate list. As of v1.10.0:
+than a separate list. As of v1.12.0:
 
 - **A `writing-technical-documentation` skill** — when a second
   documentation task on a materially different toolchain converges on the
@@ -182,6 +186,10 @@ than a separate list. As of v1.10.0:
 - **A RED-gate TDD hook** (PreToolUse block on source edits without an
   observed failing test) — still unbuilt; it would exceed what either
   reference harness enforces.
+- **A code-skeleton one-shot test** — Stage 2 of the v1.12 source-project
+  test (a generated code skeleton compared with the shipped code) runs when
+  a genesis change scores clearly ahead of the current genesis on its
+  design stage.
 - **Further language rules packs** — `common/` and `python/` ship today;
   more when a project needs one.
 
