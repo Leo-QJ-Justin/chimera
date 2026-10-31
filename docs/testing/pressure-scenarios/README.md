@@ -20,6 +20,9 @@ this directory instead of to a spec.
 
 ## Index
 
+`change-24` to `change-31` are keyed to the **v1.12 changes**, J to Q
+(`docs/specs/2026-10-30-code-generation-guidance.md`).
+
 `change-01` to `change-13` are keyed to the **v2 spec's** change
 numbers (`docs/specs/2026-09-01-v2-improvements.md`). There is no
 `change-10`: that change created this directory.
@@ -56,3 +59,4 @@ rejected genesis phase.
 | `change-21` | **v1.10 D** — decisions get a home | finishing-a-branch, designing-tasks |
 | `change-22` | **v1.10 H** — the mutation check (experiment) | code-reviewer |
 | `change-23` | **bootstrap** — the routing surface is keyword-matched | using-chimera, budget checker, session-start test |
+| `change-24` | **v1.12 J** — lifecycle owners, one home per meaning, names by grain | coding-style rule |
