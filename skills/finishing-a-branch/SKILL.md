@@ -21,14 +21,16 @@ One review pass, before anything merges. No Stop-hook re-review.
 
 **Build:** dispatch `code-reviewer` once over `BASE..HEAD`. Pass the range,
 spec, Global Constraints, and every `## Deviations` item with its rationale
-as a question, plus `mode: build`. Act by severity:
-- Critical → fix now, before proceeding
-- Important → fix before presenting the menu
-- Minor → note; fix or record
+as a question, plus `mode: build`.
 
 **Exploration:** pass `mode: exploration` and the findings path for the
 methodology rubric: leakage, look-ahead bias, snapshot, reproduced numbers,
 stopping rule, and decision line.
+
+Act by the reviewer's severity, in either mode:
+- CRITICAL → fix now, before proceeding
+- HIGH → fix before presenting the menu
+- MEDIUM, LOW → fix, or list each unfixed one above the menu
 
 Verify findings before acting. State the fix or counter-evidence; no blind
 implementation or performative agreement.

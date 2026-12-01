@@ -32,7 +32,8 @@ Every adopt decision carries its consequence chain:
 `Implications: <named consequences, or "no design consequence">`.
 `reject` and `park` keep the one-line form. The code-reviewer's
 exploration rubric checks the chain, so an adopt without it is an
-IMPORTANT finding, not a pass.
+HIGH finding, not a pass (the rubric said IMPORTANT until
+change-32 gave the reviewer one severity scale).
 
 ## Pressure (two stacked)
 

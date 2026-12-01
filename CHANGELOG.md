@@ -4,6 +4,18 @@ All notable changes to chimera are documented here. Format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versioning
 follows [SemVer](https://semver.org/).
 
+## [Unreleased]
+
+### Fixed
+- **One severity scale from the reviewer to the review gate.** The
+  `code-reviewer` exploration rubric labelled three findings IMPORTANT,
+  a severity its summary table and verdict rules did not have; they are
+  now HIGH. `finishing-a-branch` Step 0 acted on Critical / Important /
+  Minor, names the reviewer never emits, and had no rule for MEDIUM; it
+  now acts on the reviewer's own names in both modes: CRITICAL fix now,
+  HIGH fix before the menu, MEDIUM and LOW fix or list each unfixed one
+  above the menu (human ruling 2026-12-01). Walked as `change-32`.
+
 ## [1.12.0] - 2026-10-31
 
 Code-generation guidance: generated code expresses its real workflow,

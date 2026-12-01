@@ -180,11 +180,11 @@ notebooks/scripts in the range.
   headline number from the actual output; findings must match.
 - **Train/test contamination (CRITICAL):** test data touched during
   fitting, feature selection, or hyperparameter tuning.
-- **Unpinned data (IMPORTANT):** no named snapshot/fingerprint in the
+- **Unpinned data (HIGH):** no named snapshot/fingerprint in the
   findings header; seeds unset where stochasticity exists.
-- **Stopping rule (IMPORTANT):** experiments ran past the plan's stopping
+- **Stopping rule (HIGH):** experiments ran past the plan's stopping
   rule without a recorded plan edit.
-- **Decision line (IMPORTANT):** findings doc must end with
+- **Decision line (HIGH):** findings doc must end with
   `Decision: <adopt|reject|park> because <numbers>`; an adopt decision
   must also carry `Constraint:` and `Implications:` lines (or an
   explicit "no design consequence").
