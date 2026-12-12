@@ -1,0 +1,25 @@
+# Working state and reproducible output
+plans/
+outputs/
+.worktrees/
+
+# Data: raw is kept as received, outside git (or in DVC)
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+
+# Secrets
+.env
+
+# Python
+.venv/
+__pycache__/
+*.egg-info/
+
+# Node
+node_modules/
+dist/
+
+# Docs build
+docs/_build/

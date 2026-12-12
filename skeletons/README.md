@@ -10,6 +10,7 @@ Design provenance: `docs/specs/2026-07-30-pipeline-skeletons-design.md`
 | Scaffold | Path | When |
 |----------|------|------|
 | ML Pipelines | `ml-pipelines/` | Any ML/data project: four config-driven pipelines (data, training, inference, evaluation) with pluggable trainers. Self-contained — ships its own `core/` utils package and tests |
+| Repo Template | `repo-template/` | Any project: the folder layout itself. Core folders plus opt-in modules (`agent`, `ml`, `web`, `deploy`, `sphinx`), a layout check that fails on folders outside the layout, and deny rules for a coding agent. Pairs with `ml-pipelines` for ML work. Design: `docs/specs/2026-12-12-repo-template-design.md` |
 | AI Application | *(future task)* | Product/app projects; will pair with the ML scaffold for hybrid projects |
 
 ## The ML Pipelines scaffold in one paragraph
@@ -113,3 +114,17 @@ is the unbiased answer — Varma & Simon 2006).
 - Google-style docstrings; comments state the reason, not the action.
 - Generated artifacts (`data/processed/`, `outputs/`, `logs/`,
   `mlflow.db`) are gitignored and disposable.
+
+## The Repo Template in one paragraph
+
+Each file belongs to one folder, chosen by its lifecycle: `project/` holds committed records
+(`STATUS.md`, requirements, design, roadmap, `specs/`, `adr/`, `findings/`), `src/` and `tests/`
+hold the product, and `plans/` and `outputs/` hold gitignored working state and reproducible
+output. Modules add folders only when a project needs them: `context/` and `evals/` for agentic
+products, `data/`, `notebooks/` and `evals/` for ML, `frontend/`, `infra/`, and `docs/` for a
+published Sphinx site that holds no records. `scripts/check_layout.py` runs at commit and fails
+on any folder outside core plus the enabled modules, naming the folder the file most likely
+belongs in. `.claude/settings.json` denies `--no-verify`, `git push` and reads of
+`evals/heldout/`. To adopt: copy the folder, delete unused modules, set
+`[tool.check_layout] modules`, and fill the `{{...}}` placeholders.
+
