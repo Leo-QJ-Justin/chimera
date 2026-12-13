@@ -1,6 +1,7 @@
 """Tests for scripts/check_layout.py: the folder layout is a closed set."""
 
 import importlib.util
+import subprocess
 from pathlib import Path
 
 import pytest
@@ -107,3 +108,18 @@ def test_each_bad_folder_reported_once():
 def test_shared_module_folder_names_every_module_that_owns_it():
     errors = check([*CORE_PATHS, "evals/dev/cases.json"], modules=[])
     assert "'agent' or 'ml'" in errors[0]
+
+
+def test_main_reads_modules_and_lists_untracked_files(tmp_path, monkeypatch, capsys):
+    (tmp_path / "pyproject.toml").write_text('[tool.check_layout]\nmodules = ["ml"]\n')
+    for folder in ("src", "data", "scratch"):
+        (tmp_path / folder).mkdir()
+        (tmp_path / folder / "file.txt").write_text("x")
+    subprocess.run(["git", "init", "-q"], cwd=tmp_path, check=True)
+    subprocess.run(["git", "add", "pyproject.toml", "src"], cwd=tmp_path, check=True)
+    monkeypatch.chdir(tmp_path)
+
+    assert check_layout.main() == 1
+    errors = capsys.readouterr().err.splitlines()
+    assert len(errors) == 1
+    assert errors[0].startswith("scratch/: not a layout folder")

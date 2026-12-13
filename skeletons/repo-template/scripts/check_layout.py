@@ -37,7 +37,7 @@ ROOT_MARKDOWN = {
 # Folder names that keep reappearing, and the bucket each one belongs in.
 DRIFT_HINTS = {
     "reports": "project/findings/",
-    "research": "project/findings/ (general knowledge: Atlas)",
+    "research": "project/findings/",
     "studies": "project/findings/",
     "journal": "project/findings/",
     "knowledge": "project/findings/, or context/ if the product agent reads it at runtime",
@@ -55,6 +55,15 @@ RECORD_NAMES = {"specs", "adr", "findings", "plans", "STATUS.md", "roadmap.md"}
 
 
 def check(paths: list[str], modules: list[str]) -> list[str]:
+    """Return one error per misplaced path; an empty list means the layout passes.
+
+    Args:
+        paths: repo-relative file paths, as git lists them.
+        modules: enabled module names from `[tool.check_layout] modules`.
+
+    Raises:
+        ValueError: a module name is unknown; the message lists the valid names.
+    """
     unknown = set(modules) - MODULE_FOLDERS.keys()
     if unknown:
         raise ValueError(
@@ -113,6 +122,7 @@ def check(paths: list[str], modules: list[str]) -> list[str]:
 
 
 def main() -> int:
+    """Check every tracked and untracked, not ignored, file; return the exit code."""
     root = Path(
         subprocess.run(
             ["git", "rev-parse", "--show-toplevel"],

@@ -22,10 +22,14 @@ REFUSAL_STATUS = {
 
 
 class ApproveRequest(BaseModel):
+    """Body of an approve request: the item version the approver saw."""
+
     version: int
 
 
 class ItemResponse(BaseModel):
+    """The item as saved."""
+
     id: int
     status: str
     version: int

@@ -49,4 +49,4 @@ create a folder: `scripts/check_layout.py` fails on any folder not listed here.
 - Tests use the `stub_model` fixture, never a real model.
 - Commit through the hooks. Never use `--no-verify`, lower a threshold, disable a rule or exclude a file to get a green run. If a rule looks wrong, stop and ask.
 - Leave `evals/heldout/` unread; it is scored only at the end.
-- Knowledge that outlives this repo goes in the knowledge base (Atlas), not here.
+- Knowledge that outlives this repo goes in {{the team's knowledge base, or delete this rule}}, not here.
