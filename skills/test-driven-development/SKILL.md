@@ -48,6 +48,8 @@ build-mode task. The experiment/spike code is reference material, never the
 implementation. Write the pipeline version test-first; the experiment's
 numbers on the pinned data snapshot are the acceptance criteria (the
 pipeline must reproduce them). Spike code is not merged.
+A process notebook's stage outputs are acceptance criteria in the same way
+(chimera:designing-tasks, step 1b).
 
 ## Red-Green-Refactor
 

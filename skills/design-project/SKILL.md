@@ -55,9 +55,9 @@ the answer.
 ## Phase 1a — DATA-CONTACT SPIKE
 
 When the project consumes an existing corpus or artifact format (files,
-exports, logs, an API's real responses), the PRD is not written until a
-data-contact spike completes. Skip this phase when no such corpus
-exists.
+exports, logs, an API's real responses) or runs against an existing
+system (identity, network path, target engine), the PRD waits for a
+data-contact spike. Skip this phase when neither exists.
 
 1. Pin the sample set.
 2. Locate the priority authority: the business document (reportout,
@@ -234,8 +234,7 @@ over-engineering today and correct at ten times the scale.
 ## Phase 3 — SYSTEM DESIGN
 
 Fill `${CLAUDE_PLUGIN_ROOT}/templates/system-design.md` into
-`docs/system-design.md`: the Concepts table, the module table (module |
-responsibility | inputs | outputs | depends on | boundary), external
+`docs/system-design.md`: the Concepts table, the module table, external
 interfaces, data flow, repo layout, risks, open questions.
 
 Concepts comes first because every later section uses its names. It

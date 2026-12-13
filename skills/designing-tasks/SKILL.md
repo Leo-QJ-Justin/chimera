@@ -9,7 +9,8 @@ Turn a task into an approved design through natural collaborative dialogue.
 
 <HARD-GATE>
 Do not implement, code, or open a notebook before presenting a design and
-receiving approval. This applies to every task.
+receiving approval. A process notebook opens after its brief is approved
+(step 1b).
 </HARD-GATE>
 
 ## Checklist
@@ -26,6 +27,9 @@ You MUST create a todo for each item and complete them in order:
      before making a ruling.
    - **Workflows, models and names:** if the task adds or reshapes one,
      load [shaping-workflows.md](shaping-workflows.md) now.
+   - **Step 1b, process notebook:** if the task depends on an unobserved
+     external system or adds or reshapes a staged process, load
+     [process-notebook.md](process-notebook.md) now.
 2. **Determine mode** — confirm build | exploration (set at /start-task);
    it decides what Step 4 produces.
 3. **Ask clarifying questions** — one at a time, one per message; prefer
@@ -77,6 +81,8 @@ You MUST create a todo for each item and complete them in order:
 - Decisions: every judgment call the spec makes, listed as *decision /
   rejected alternative / trigger to revisit / supersedes*. *Supersedes*
   names what it replaces or "none"; Step 0b consumes it.
+- Evidence (when step 1b ran): notebook, findings, fixtures, and the live
+  checks table.
 
 **Exploration mode — research brief:**
 - Question: what are we trying to learn?

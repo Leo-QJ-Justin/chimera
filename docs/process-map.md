@@ -3,8 +3,10 @@
 > The current shape of the whole loop. Updated in the same commit as
 > any change that alters a flow. (Ch. N) marks the v2 change that
 > introduced an element; (v1.10 X) marks the v1.10 improvement, A to I,
-> that introduced one, and (v1.12 X) the v1.12 change, J to Q; a bare (v1.10) marks the same release's context-
-> budget pass, which changed what loads rather than what the loop does.
+> that introduced one, (v1.12 X) the v1.12 change, J to Q, and (v1.13 X)
+> the v1.13 change, R or S; a bare (v1.10) marks the same release's
+> context-budget pass, which changed what loads rather than what the loop
+> does.
 
 ## 1. Project genesis — /design-project
 
@@ -12,7 +14,8 @@ Phase 0  TYPE             project type; existing repo?; brainstorm/distill
 Phase 1  DISCOVER         brainstorm: problem, users, consumers
    ↓
 Phase 1a DATA-CONTACT SPIKE   (Ch. 2) fires when a real corpus or
-   artifact format exists:
+   artifact format exists, or a system the project runs against
+   (identity, network path, target engine) (v1.13 R):
    pin samples → name the priority authority doc →
    dispatch corpus-profiler (mechanical profile + handoff
    sections; judgment returned as questions) →
@@ -69,6 +72,11 @@ Phase 1: a row naming a parked branch re-validates its notes by
 designing-tasks:
   explore context → re-present FR contents for re-confirmation
     (Ch. 1)
+  step 1b process notebook, when the task depends on an unobserved
+    external system or adds or reshapes a staged process: brief
+    approved → notebook run against the real systems, outputs kept,
+    no project imports → findings + stage-output fixtures; a premise
+    it cannot settle is an open live check (v1.13 R)
   clarifying questions → correctness-path heuristics and scope
     renegotiations are ASKED, never only recorded (Ch. 7); an
     accepted heuristic names an input it gets wrong (v1.10 A)
@@ -85,6 +93,8 @@ designing-tasks:
   interfaces state the FORM of each value, not only its type;
     every aggregate ships the instances behind it (v1.10 C)
   STE register; notation defined at first use (Ch. 3)
+  spec carries Evidence when step 1b ran: notebook, findings,
+    fixtures, live checks table (v1.13 R)
    ↓
 writing-plans:
   plan carries an empty ## Deviations section (Ch. 5)
@@ -93,6 +103,7 @@ writing-plans:
   plan carries ## Contract Changes for a rename or representation
     change: every surface, old and new meaning, compatibility
     decision (v1.12 M)
+  each open live check becomes a ## Preconditions row (v1.13 R)
    ↓
 Phase 4 opens (both modes): preconditions run BEFORE task 1; a
   failure stops the phase — renew / reorder / split (v1.10 E)
@@ -102,6 +113,9 @@ test-driven-development (execution):
     cleanup, artifact tests, or nontrivial expected values (v1.10)
   deviations logged in ## Deviations at the moment they are made
     (Ch. 5)
+  a process notebook's stage outputs are acceptance criteria:
+    equality, replayed recorded response, or metric at least the
+    notebook's (v1.13 R)
    ↓
 verifying-before-done
    ↓

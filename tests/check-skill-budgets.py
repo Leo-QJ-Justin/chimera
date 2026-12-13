@@ -49,6 +49,7 @@ FILE_BUDGETS = {
     "skills/exploring-reproducibly/playbook-time-series.md": 1250,
     "skills/finishing-a-branch/post-loop-paths.md": 600,
     "skills/designing-tasks/shaping-workflows.md": 900,
+    "skills/designing-tasks/process-notebook.md": 900,
     "skills/writing-plans/contract-changes.md": 400,
     # Entry points: user-invoked only (disable-model-invocation), so they load
     # on the /command and never sit in a bundle.
@@ -67,9 +68,18 @@ FILE_BUDGETS = {
 # the contract and readability evidence rows, and the once-per-branch
 # document walk at Step 0b. Field tests showed each missing without the
 # edit (docs/specs/2026-10-30-code-generation-guidance.md, Validation).
+#
+# v1.13 raised two ceilings (build 5600 -> 5650, tabular-eda 7600 -> 7650).
+# Change R puts about 45 words into designing-tasks (the HARD-GATE
+# amendment, the step 1b pointer with its trigger, the Evidence slot) and
+# 15 into test-driven-development (stage outputs as acceptance criteria);
+# the procedure itself loads on demand from
+# designing-tasks/process-notebook.md. The project owner ruled on
+# 2026-12-13 that the approved outcome lands first and a compression pass
+# follows (docs/specs/2026-12-13-process-notebook-and-app-shape.md).
 WORKFLOW_BUDGETS = {
     "build": (
-        5600,
+        5650,
         (
             "skills/using-chimera/SKILL.md",
             "skills/designing-tasks/SKILL.md",
@@ -80,7 +90,7 @@ WORKFLOW_BUDGETS = {
         ),
     ),
     "tabular-eda": (
-        7600,
+        7650,
         (
             "skills/using-chimera/SKILL.md",
             "skills/designing-tasks/SKILL.md",
