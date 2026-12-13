@@ -4,7 +4,18 @@ All notable changes to chimera are documented here. Format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versioning
 follows [SemVer](https://semver.org/).
 
-## [Unreleased]
+## [1.13.0] - 2026-12-13
+
+Process notebooks and application shape. A build task that depends on an
+unobserved external system, or adds or reshapes a staged process, first
+runs that process once against the real systems in a notebook. The spec
+then carries what the notebook observed, and production reproduces its
+stage outputs. Application and hybrid projects get a Use cases section
+in the system design and a tested vertical slice to start from. Spec:
+`docs/specs/2026-12-13-process-notebook-and-app-shape.md`.
+
+No new skill, no new command. Step 1b is conditional and loads its
+procedure on demand.
 
 ### Added
 - **Process notebook before the spec** (v1.13 R). A build task runs a
@@ -57,6 +68,8 @@ follows [SemVer](https://semver.org/).
   the step 1b pointer and the Promotion Rule sentence. This follows an
   owner ruling on 2026-12-13: the outcome lands first, and a compression
   pass follows.
+- **`/new-project`** adds `notebooks/` to any project that needs one,
+  not only ML and hybrid projects.
 
 ### Fixed
 - **One severity scale from the reviewer to the review gate.** The
@@ -67,6 +80,20 @@ follows [SemVer](https://semver.org/).
   now acts on the reviewer's own names in both modes: CRITICAL fix now,
   HIGH fix before the menu, MEDIUM and LOW fix or list each unfixed one
   above the menu (human ruling 2026-12-01). Walked as `change-32`.
+
+### Deferred
+- **Compression pass** on the build and tabular-eda bundles, back under
+  their v1.12 ceilings: the next release.
+- **`/design-project` Phase 5 names `skeletons/app-slice/`** for
+  application and hybrid projects: with the compression pass, which
+  frees the words (the entry point is at 2,499/2,500).
+- **A second Phase 1a walk** on a project with no API input (only a
+  network path and a target engine): when a genesis run is seen skipping
+  the spike for system premises.
+- **A repeat ML/data walk of the Use cases section**: when a genesis run
+  is seen deleting AI properties for a non-language model.
+- The spec's seven deferred candidates (import-boundary contract and
+  others), each with its trigger in the spec's Deferred table.
 
 ## [1.12.0] - 2026-10-31
 

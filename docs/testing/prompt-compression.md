@@ -151,6 +151,23 @@ The rules files are not budgeted here but load every session in a
 project: `rules/common/coding-style.md` 436 to 1,163 words,
 `rules/common/documentation.md` 216 to 620.
 
+## v1.13: process notebooks and application shape (2026-12-13)
+
+v1.13 landed its text first, by owner ruling: the outcome lands first,
+and a compression pass follows. The step 1b procedure is a conditional
+reference; the entry points carry only the trigger and a pointer. Two
+workflow ceilings were raised by 50 words each.
+
+| File or bundle | v1.12 | v1.13 | Ceiling |
+|---|---:|---:|---:|
+| `designing-tasks` | 1,243 | 1,287 | 1,300 |
+| `designing-tasks/process-notebook.md` (conditional) | - | 842 | 900 |
+| `test-driven-development` | 1,021 | 1,036 | 1,050 |
+| `design-project` (entry point) | 2,500 | 2,499 | 2,500 |
+| `new-project` | 325 | 330 | 400 |
+| Ordinary build | 5,582 | 5,641 | 5,650 (was 5,600) |
+| Tabular EDA | 7,585 | 7,629 | 7,650 (was 7,600) |
+
 ## Enforcement
 
 ```bash

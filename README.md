@@ -78,9 +78,15 @@ acceptance criteria. Spike code is never merged.
   to mute; filters on tool name itself where the host ignores matchers)
 - **5 templates** — `CLAUDE.user.md`, `CLAUDE.project.md`, `prd-app.md`,
   `prd-ml.md`, `system-design.md` (a Concepts table of the names the
-  design adds, modules and contracts, plus an AI
+  design adds, modules and contracts, a Use cases table for application
+  and hybrid projects, plus an AI
   properties section — memory, evaluation, cost — for systems with a
   model component)
+- **3 skeletons** — `skeletons/ml-pipelines/` (config-driven ML
+  pipelines), `skeletons/repo-template/` (the folder layout and its
+  check) and `skeletons/app-slice/` (one tested application slice: use
+  case, port, adapters, composition root); see
+  [skeletons/README.md](skeletons/README.md)
 - **1 rules pack** — `rules/common/` + `rules/python/`, copied into each
   project by `/new-project` (see [Rules](#rules))
 
@@ -173,7 +179,7 @@ trigger fires. Measurements, ceilings and their basis:
 
 Deferred items carry their promotion criterion in the release that deferred
 them, so the roadmap is the current CHANGELOG's `Deferred` section rather
-than a separate list. As of v1.12.0:
+than a separate list. As of v1.13.0:
 
 - **A `writing-technical-documentation` skill** — when a second
   documentation task on a materially different toolchain converges on the
@@ -190,6 +196,8 @@ than a separate list. As of v1.12.0:
   test (a generated code skeleton compared with the shipped code) runs when
   a genesis change scores clearly ahead of the current genesis on its
   design stage.
+- **An import-boundary contract** for application projects — when review
+  finds business logic that imports a framework or driver.
 - **Further language rules packs** — `common/` and `python/` ship today;
   more when a project needs one.
 

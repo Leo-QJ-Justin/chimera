@@ -104,7 +104,9 @@ stops acceptance → architecture tradeoffs recorded
 as ADRs with status, tier, reversal-cost, and confidence lines, with the
 confidence tags not all reading `[High]` → system-design Concepts table
 (each name the design adds, with kind, grain and owner; PRD Terms hold
-domain terms only) → module table with a mermaid data flow that shows
+domain terms only) → for an application or hybrid project, a Use cases
+table (actor, action, use case, ports, adapters, delivery edge), deleted
+for ML/data → module table with a mermaid data flow that shows
 per-item scope and lists any safeguard with the failure it prevents and a risk table whose rows carry detection
 signals → roadmap table whose rows name outcomes rather than methods,
 with modes, a `Realizes` column whose IDs resolve
