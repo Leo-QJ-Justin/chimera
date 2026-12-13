@@ -52,7 +52,9 @@ a `run` module cannot both exist.}}
 | {{name}} | {{one clear purpose}} | {{shapes named in Concepts}} | {{shapes named in Concepts}} | {{modules}} | {{deterministic \| probabilistic}} |
 
 {{Each external system - a bucket, a model API, a database - sits behind
-one edge module, and no other module calls it. Alternative
+one edge module, and no other module calls it. In an application, an
+edge module is an adapter; when a use case owns a port for it, the
+adapter implements that port. Alternative
 implementations of one step (two conversion engines) are peer modules
 behind one contract, and one module selects between them.
 
@@ -63,6 +65,33 @@ Every probabilistic module names the output contract that checks it and
 what the system does when the contract breaks — a contract that does not
 fail closed is not a contract. Delete the column when nothing in the
 system is probabilistic.}}
+
+## Use cases
+
+{{Application and hybrid projects fill this section. ML/data projects
+delete it. One row per action that an actor or another system asks the
+application to perform.}}
+
+| Actor | Action | Use-case module | Ports it owns | Adapters | Delivery edge |
+|---|---|---|---|---|---|
+| {{who asks}} | {{verb + object}} | {{use_cases/<action>.py}} | {{port names, or none}} | {{one per port, or the adapter called directly}} | {{route, UI callback or CLI command}} |
+
+{{Fill it this way:
+- The application package's top-level names are `core/`, `use_cases/`,
+  `adapters/` and `main.py`.
+- `core/` holds business rules. It imports no framework, driver or
+  model SDK.
+- A use case owns its ports, in its own vocabulary. An adapter
+  implements a port.
+- Add a port only for a second implementation, a useful fake, or an
+  important test boundary. Otherwise the use case calls the adapter
+  directly, and this section records the event that would justify a
+  port.
+- A delivery edge (a route, a UI callback, a CLI command) parses input,
+  calls one use case, and maps the result.
+- One composition root per process selects and wires the adapters.
+- In a hybrid, the pipeline keeps its stage-named package. The
+  application calls it through use cases.}}
 
 ## External interfaces
 

@@ -58,7 +58,11 @@ Phase 3  SYSTEM DESIGN    preamble states grain / immutability /
                           hold domain terms only; edge modules; data
                           flow shows per-item scope, commits and
                           safeguards; added mechanisms listed for the
-                          owner (v1.12 Q)
+                          owner (v1.12 Q);
+                          Use cases table for application and
+                          hybrid projects: actor, action, use case,
+                          ports, adapters, delivery edge; ML/data
+                          deletes it (v1.13 S)
 Phase 4  ROADMAP          queue of rows; gate rows; Realizes column;
                           a row names its outcome, never its method,
                           and a held proposal is a cited note (v1.10 F)

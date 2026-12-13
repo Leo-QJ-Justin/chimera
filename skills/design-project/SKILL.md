@@ -234,8 +234,9 @@ over-engineering today and correct at ten times the scale.
 ## Phase 3 — SYSTEM DESIGN
 
 Fill `${CLAUDE_PLUGIN_ROOT}/templates/system-design.md` into
-`docs/system-design.md`: the Concepts table, the module table, external
-interfaces, data flow, repo layout, risks, open questions.
+`docs/system-design.md`: the Concepts table, the module table, use
+cases (application and hybrid), external interfaces, data flow, repo
+layout, risks, open questions.
 
 Concepts comes first because every later section uses its names. It
 holds each name the design adds to the PRD's domain terms: identifiers
