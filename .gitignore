@@ -26,3 +26,6 @@ __pycache__/
 .pytest_cache/
 mlruns/
 mlflow.db
+
+# Skeleton lockfiles come from local test runs; an adopting project locks its own
+skeletons/*/uv.lock
