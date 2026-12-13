@@ -26,6 +26,9 @@ this directory instead of to a spec.
 `change-32` is a standalone fix with no spec; its file carries the whole
 record.
 
+`change-33` and `change-34` are keyed to the **v1.13 changes**, R and S
+(`docs/specs/2026-12-13-process-notebook-and-app-shape.md`).
+
 `change-01` to `change-13` are keyed to the **v2 spec's** change
 numbers (`docs/specs/2026-09-01-v2-improvements.md`). There is no
 `change-10`: that change created this directory.
@@ -71,3 +74,4 @@ rejected genesis phase.
 | `change-30` | **v1.12 P** — living documents are made current once, at Step 0b | finishing-a-branch, documentation rule, writing-plans, code-reviewer |
 | `change-31` | **v1.12 Q** — the system design owns the solution vocabulary | design-project, system-design and PRD templates |
 | `change-32` | **fix** — one severity scale from the reviewer to the review gate | code-reviewer, finishing-a-branch |
+| `change-33` | **v1.13 R** — a process notebook before the spec | designing-tasks, test-driven-development, design-project |
