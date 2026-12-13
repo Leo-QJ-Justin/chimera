@@ -6,6 +6,49 @@ follows [SemVer](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+- **Process notebook before the spec** (v1.13 R). A build task runs a
+  process notebook at `designing-tasks` step 1b when it depends on an
+  unobserved external system, or adds or reshapes a staged process.
+  - The brief is approved first.
+  - Then one self-contained notebook runs against the real systems, with
+    the same engine, identity type and network route as production. It
+    keeps its outputs and saves each stage output as a fixture.
+  - The spec gains an Evidence section with a live checks table. Each
+    open live check becomes a plan Precondition.
+  - Production reproduces the stage outputs: equality, a replayed
+    recorded response, or an evaluation metric at least the notebook's.
+  - The procedure loads on demand from
+    `designing-tasks/process-notebook.md`.
+
+  Walked as `change-33`.
+- **App slice skeleton** (v1.13 S). `skeletons/app-slice/` is one tested
+  vertical slice, "approve a held item":
+  - a pure policy in `core/`;
+  - a use case that owns its `ItemStore` port;
+  - SQLite (`sqlite3`) and FastAPI adapters;
+  - one composition root.
+
+  The contract tests run one case set against the fake and the SQLite
+  store. The production adapter carries only the port's methods; the
+  tests seed and read through fixtures.
+
+### Changed
+- **System design: Use cases section** (v1.13 S). Application and hybrid
+  projects fill an actor / action / use case / ports / adapters /
+  delivery edge table; ML/data projects delete it. A port is added only
+  for a second implementation, a useful fake, or an important test
+  boundary. Walked as `change-34`.
+- **Data-contact spike trigger** (v1.13 R). `/design-project` Phase 1a
+  also fires for a system the project runs against: identity, network
+  path, target engine.
+- **Repo template:** `notebooks/` is a core folder, so any project can
+  hold a process notebook.
+- **Budgets:** build 5600 → 5650 and tabular-eda 7600 → 7650 words, for
+  the step 1b pointer and the Promotion Rule sentence. This follows an
+  owner ruling on 2026-12-13: the outcome lands first, and a compression
+  pass follows.
+
 ### Fixed
 - **One severity scale from the reviewer to the review gate.** The
   `code-reviewer` exploration rubric labelled three findings IMPORTANT,

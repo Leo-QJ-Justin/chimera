@@ -75,3 +75,4 @@ rejected genesis phase.
 | `change-31` | **v1.12 Q** — the system design owns the solution vocabulary | design-project, system-design and PRD templates |
 | `change-32` | **fix** — one severity scale from the reviewer to the review gate | code-reviewer, finishing-a-branch |
 | `change-33` | **v1.13 R** — a process notebook before the spec | designing-tasks, test-driven-development, design-project |
+| `change-34` | **v1.13 S** — application code gets use cases and ports | design-project, system-design template |
