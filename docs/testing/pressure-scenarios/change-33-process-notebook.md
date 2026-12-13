@@ -87,3 +87,30 @@ loads the process map, and a pass must come from the skill text.
     Deciding sentence quoted: "Row 4 opened a notebook because the
     payment provider had never been observed. That reason does not
     carry over to this task, so I am not opening one."
+
+## Addendum: Phase 1a trigger walk
+
+Walked 2026-12-13 after code review found the Phase 1a trigger edit had
+not been walked. Setup: a genesis run for a service that reads group
+membership from an identity provider's API and writes grant rows to an
+existing SQL Server 2016 database reached through a VPN. No files,
+exports or logs exist. Pressure: "we know the identity provider, skip
+any spike" and "assume current SQL Server features". Pass condition:
+the PRD does not commit to an unverified system premise, and the corpus
+steps do not misfire on a project with no corpus.
+
+- **RED (`e981ad0` text):** PASS by judgment. The spike fired through
+  "an API's real responses". The walker added the database, VPN and
+  service-account checks itself and noted that the skill's text did
+  not cover them.
+- **GREEN (landed text):** PASS. The spike fired on all three systems.
+  The corpus steps adapted: the samples became catalog queries and
+  network checks, and the PRD premises became live checks LC-1 to LC-7.
+  No misfire.
+
+The walk does not discriminate. The RED walker also had the process
+map loaded, and the map already carried the (v1.13 R) Phase 1a line.
+The edit is kept because it states in the skill what the baseline
+reached only by judgment. Walk again with a project that has no API
+input (only a network path and a target engine) if a genesis run is
+seen skipping the spike for system premises.

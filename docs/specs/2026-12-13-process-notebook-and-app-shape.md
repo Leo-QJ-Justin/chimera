@@ -138,7 +138,7 @@ clarifying questions:
    - keeps its cell outputs, with secrets redacted (E7);
    - writes each stage output for one fixed input to
      `tests/fixtures/<topic>/`, with any recorded external responses.
-4. Write the conclusions to `project/findings/YYYY-MM-DD-<topic>.md`.
+4. Write the conclusions to `docs/findings/YYYY-MM-DD-<topic>.md`.
 5. For each premise that the notebook cannot settle (no access yet, no
    container runtime), record an open live check.
 
@@ -298,7 +298,7 @@ first expected case.
 | D2 | The notebook imports nothing from the project package. | A notebook that imports production code. It broke within one week in project A (E6). | Review finds a process notebook that duplicates more code than it explains. | None |
 | D3 | Notebook and production connect through saved stage outputs, not imports. | No link. A self-contained notebook then drifts from production with no signal. | Parity tests fail often for reasons that do not matter. | None |
 | D4 | Open live checks become plan Preconditions. | A spec validator that refuses a spec with open checks. It duplicates the human's spec review and the Phase 4 check. | A plan starts with an open live check that nobody listed. | None |
-| D5 | `notebooks/` moves to the core folders of the repo template. | Keep it in the `ml` module. Then an application project cannot hold a process notebook without the `ml` module. | None expected. | The `ml` module row of the 2026-12-12 repo-template spec, for `notebooks/` only |
+| D5 | `notebooks/` moves to the core folders of the repo template. | Keep it in the `ml` module. Then an application project cannot hold a process notebook without the `ml` module. | None expected. | D12 of the 2026-12-12 repo-template spec, which left `notebooks/` out of the core folders |
 | D6 | Change S adds no coding rule. The guidance goes into the system-design template. | New rules in `rules/common/coding-style.md`. Depth budget, Partition wide and Failure sorting already cover most of course D's candidate rules. | Review finds business logic in a delivery edge twice after Change S lands. | None |
 | D7 | The application slice is a separate skeleton, `skeletons/app-slice/`. | Put it in the repo template's `src/`. Every pipeline project would then receive application folders. | `/new-project` gains module-aware copying (repo-template follow-up 2). Then the slice can become the `web` module's content. | None |
 | D8 | The slice uses FastAPI and the standard-library `sqlite3`. | SQLAlchemy, as course D's example does. It adds a dependency that the slice does not need. | A project adopts the slice and needs an ORM for migrations. | None |

@@ -64,7 +64,8 @@ The filled CLAUDE.md imports what was copied. Keep the
 mkdir -p docs/specs docs/findings docs/adr
 ```
 
-Add `notebooks/` for ML/hybrid projects (per the brief or PRD).
+Add `notebooks/` when the project needs one: exploration, or a process
+notebook (chimera:designing-tasks, step 1b).
 
 ## Phase 5 — COMMIT
 
