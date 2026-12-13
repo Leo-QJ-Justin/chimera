@@ -11,8 +11,8 @@ Design provenance: `docs/specs/2026-07-30-pipeline-skeletons-design.md`
 |----------|------|------|
 | ML Pipelines | `ml-pipelines/` | Any ML/data project: four config-driven pipelines (data, training, inference, evaluation) with pluggable trainers. Self-contained — ships its own `core/` utils package and tests |
 | Repo Template | `repo-template/` | Any project: the folder layout itself. Core folders plus opt-in modules (`agent`, `ml`, `web`, `deploy`, `sphinx`), a layout check that fails on folders outside the layout, and deny rules for a coding agent. Pairs with `ml-pipelines` for ML work. Design: `docs/specs/2026-12-12-repo-template-design.md` |
-| App Slice | `app-slice/` | Application and hybrid projects, and repo-template projects that enable the `web` module: one tested vertical slice ("approve a held item") with a pure policy in `core/`, a use case that owns its port, SQLite and FastAPI adapters, and one composition root. Design: `docs/specs/2026-12-13-process-notebook-and-app-shape.md` |
-| AI Application | *(future task)* | Product/app projects; will pair with the ML scaffold for hybrid projects |
+| App Slice | `app-slice/` | Application and hybrid projects, and repo-template projects that enable the `web` module: one tested vertical slice ("approve a held item") with a pure policy in `core/`, a use case that owns its port, SQLite and FastAPI adapters, and one composition root. Kept apart from `repo-template/` so that pipeline projects receive no application folders. Design: `docs/specs/2026-12-13-process-notebook-and-app-shape.md` |
+| AI Application | *(future task)* | Products whose core is a model call (an agent or assistant): prompts, model adapters and evaluation. Application structure comes from `app-slice/` |
 
 ## The ML Pipelines scaffold in one paragraph
 
@@ -120,9 +120,9 @@ is the unbiased answer — Varma & Simon 2006).
 
 Each file belongs to one folder, chosen by its lifecycle: `project/` holds committed records
 (`STATUS.md`, requirements, design, roadmap, `specs/`, `adr/`, `findings/`), `src/` and `tests/`
-hold the product, and `plans/` and `outputs/` hold gitignored working state and reproducible
-output. Modules add folders only when a project needs them: `context/` and `evals/` for agentic
-products, `data/`, `notebooks/` and `evals/` for ML, `frontend/`, `infra/`, and `docs/` for a
+hold the product, `notebooks/` holds notebooks with their outputs kept, and `plans/` and
+`outputs/` hold gitignored working state and reproducible output. Modules add folders only when
+a project needs them: `context/` and `evals/` for agentic products, `data/` and `evals/` for ML, `frontend/`, `infra/`, and `docs/` for a
 published Sphinx site that holds no records. `scripts/check_layout.py` runs at commit and fails
 on any folder outside core plus the enabled modules, naming the folder the file most likely
 belongs in. `.claude/settings.json` denies `--no-verify`, `git push` and reads of

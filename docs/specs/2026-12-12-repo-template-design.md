@@ -1,6 +1,6 @@
 # Repo Template skeleton: design
 
-Date: 2026-12-12 · Status: draft for review · Path: `skeletons/repo-template/`
+Date: 2026-12-12 · Status: implemented · Path: `skeletons/repo-template/`
 
 ## Problem
 
@@ -28,7 +28,7 @@ also hosts a Sphinx site. Three causes:
 | D9 | Two agents, two contexts | `context/` (agent module) holds the product agent's runtime knowledge, apart from the brief |
 | D10 | A held-out set only means something if unseen | `evals/dev/` and `evals/heldout/`; deny rule `Read(/evals/heldout/**)` |
 | D11 | Deterministic tests | `stub_model` fixture in `tests/conftest.py` |
-| D12 | Small core, opt-in modules | Core: `project/ src/ tests/ scripts/` (+ gitignored `plans/ outputs/`); modules `agent ml web deploy sphinx` extend the allowlist |
+| D12 | Small core, opt-in modules | Core: `project/ src/ tests/ scripts/ notebooks/` (+ gitignored `plans/ outputs/`); modules `agent ml web deploy sphinx` extend the allowlist |
 
 ## Layout check behaviour
 

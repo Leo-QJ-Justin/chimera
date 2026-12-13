@@ -18,7 +18,7 @@ src/app/
 tests/
 ├── conftest.py # the in-memory fake store; SQLite fixtures that seed items and read approvals
 ├── unit/       # policy and use case, with the fake store
-├── contract/   # one case set run against the fake and the SQLite store
+├── contract/   # one case set run against the fake and the SQLite store, plus the SQLite rollback case
 └── api/        # the route and its error mapping, on a temporary database
 ```
 
@@ -50,7 +50,9 @@ useful fake or an important test boundary. A new store implementation
 gets a sibling module in `adapters/` and joins the `under_test`
 fixture's parameters in `tests/contract/`.
 
-The store has only the port's methods plus `create_schema`. Items enter
+The store uses the standard-library `sqlite3`, because the slice needs no ORM; a project
+that needs migrations adds one inside its own adapter, behind the same port. It has only the
+port's methods plus `create_schema`. Items enter
 through another use case in a full application. The tests seed items and
 read approvals back through fixtures in `tests/conftest.py`, never through
 methods on the production adapter.

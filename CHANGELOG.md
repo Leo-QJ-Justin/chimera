@@ -22,6 +22,17 @@ follows [SemVer](https://semver.org/).
     `designing-tasks/process-notebook.md`.
 
   Walked as `change-33`.
+- **Repo template skeleton.** `skeletons/repo-template/` is the folder
+  layout itself:
+  - core folders (`project/`, `src/`, `tests/`, `scripts/`, `notebooks/`,
+    and gitignored `plans/` and `outputs/`);
+  - opt-in modules (`agent`, `ml`, `web`, `deploy`, `sphinx`);
+  - `scripts/check_layout.py`, which fails on a folder outside core plus
+    the enabled modules and names the folder the file belongs in;
+  - deny rules for `--no-verify`, `git push` and reads of
+    `evals/heldout/`.
+
+  `notebooks/` is core so that any project can hold a process notebook.
 - **App slice skeleton** (v1.13 S). `skeletons/app-slice/` is one tested
   vertical slice, "approve a held item":
   - a pure policy in `core/`;
@@ -42,8 +53,6 @@ follows [SemVer](https://semver.org/).
 - **Data-contact spike trigger** (v1.13 R). `/design-project` Phase 1a
   also fires for a system the project runs against: identity, network
   path, target engine.
-- **Repo template:** `notebooks/` is a core folder, so any project can
-  hold a process notebook.
 - **Budgets:** build 5600 → 5650 and tabular-eda 7600 → 7650 words, for
   the step 1b pointer and the Promotion Rule sentence. This follows an
   owner ruling on 2026-12-13: the outcome lands first, and a compression
