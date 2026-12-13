@@ -16,11 +16,11 @@ import sys
 import tomllib
 from pathlib import Path
 
-CORE_FOLDERS = {"project", "src", "tests", "scripts", "plans", "outputs"}
+CORE_FOLDERS = {"project", "src", "tests", "scripts", "notebooks", "plans", "outputs"}
 
 MODULE_FOLDERS = {
     "agent": {"context", "evals"},
-    "ml": {"data", "notebooks", "evals"},
+    "ml": {"data", "evals"},
     "web": {"frontend"},
     "deploy": {"infra"},
     "sphinx": {"docs"},

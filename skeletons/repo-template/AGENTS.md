@@ -32,10 +32,10 @@ create a folder: `scripts/check_layout.py` fails on any folder not listed here.
 | `scripts/` | Repo tooling | Committed |
 | `plans/` | Task plans | Gitignored working state |
 | `outputs/<kind>/` | Runs, logs, figures, models | Gitignored, reproducible from code + data |
+| `notebooks/` | `NN-topic.ipynb`, outputs kept; conclusions go to `project/findings/` | Committed |
 | `context/` | Knowledge the product's agent reads at runtime | Committed, owned by domain experts |
 | `evals/` | `dev/` to iterate against; `heldout/` scored at the end only | Committed |
 | `data/` | `raw/` as received, never edited; `processed/` derived | Gitignored or DVC |
-| `notebooks/` | `NN-topic.ipynb`; conclusions go to `project/findings/` | Committed |
 | `frontend/` | User interface | Committed, tested |
 | `infra/` | Deployment and infrastructure as code | Committed |
 | `docs/` | Published technical docs (Sphinx) only, never records | Committed |

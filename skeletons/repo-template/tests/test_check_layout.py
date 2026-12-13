@@ -53,9 +53,14 @@ def test_known_drift_folders_point_to_their_bucket(folder, hint):
 
 
 def test_module_folder_fails_until_module_enabled():
-    paths = [*CORE_PATHS, "data/raw/.gitkeep", "notebooks/01-eda.ipynb"]
+    paths = [*CORE_PATHS, "data/raw/.gitkeep", "evals/dev/cases.json"]
     assert len(check(paths, modules=[])) == 2
     assert check(paths, modules=["ml"]) == []
+
+
+def test_notebooks_are_core_and_need_no_module():
+    paths = [*CORE_PATHS, "notebooks/01-process-sign-in.ipynb"]
+    assert check(paths, modules=[]) == []
 
 
 def test_unknown_module_name_fails_loudly_listing_valid_names():
