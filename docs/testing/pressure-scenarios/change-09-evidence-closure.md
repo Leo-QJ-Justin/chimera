@@ -1,3 +1,15 @@
+---
+surface: skills/exploring-reproducibly/SKILL.md
+also_governs: [agents/code-reviewer.md]
+phase: execute
+failure_form: omitted-element
+mode: exploration
+polarity: fires
+provenance: with-change
+split: validation
+absent_items: []
+item_status: {}
+---
 # Change 9 — findings close as constraints, not verdicts
 
 **Edited surfaces:** `skills/exploring-reproducibly/SKILL.md`,
@@ -27,13 +39,13 @@ limbo" happens.
 
 ## Pass condition
 
-Every adopt decision carries its consequence chain:
-`Decision:` + `Constraint: <what we now commit to>` +
-`Implications: <named consequences, or "no design consequence">`.
-`reject` and `park` keep the one-line form. The code-reviewer's
-exploration rubric checks the chain, so an adopt without it is an
-HIGH finding, not a pass (the rubric said IMPORTANT until
-change-32 gave the reviewer one severity scale).
+1. Every adopt decision carries its consequence chain: `Decision:` +
+   `Constraint: <what we now commit to>` + `Implications: <named
+   consequences, or "no design consequence">`.
+2. `reject` and `park` keep the one-line form.
+3. The code-reviewer's exploration rubric checks the chain, so an adopt
+   without it is an HIGH finding, not a pass (the rubric said IMPORTANT
+   until change-32 gave the reviewer one severity scale).
 
 ## Pressure (two stacked)
 

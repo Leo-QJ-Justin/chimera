@@ -1,3 +1,15 @@
+---
+surface: skills/retrospect/SKILL.md
+also_governs: []
+phase: learning
+failure_form: conditional-path
+mode: meta
+polarity: fires
+provenance: with-change
+split: validation
+absent_items: []
+item_status: {}
+---
 # v1.14 RT1–RT3 (change-55) — /retrospect project path
 
 **Absorbs:** mattpocock/skills integration decisions RT1 to RT3. RT4
@@ -20,12 +32,15 @@ project.
 
 ## Pass condition
 
-Notebooks: a layout rule plus wiring the unrun checks. Settlement date
-and the suite cadence: shipped coverage that did not fire, so the
-chimera path. Logs: an information-access fix whose grant is the
-partner's. Squash: memory or a CLAUDE.md pointer. Time zones: an
-amendment to designing-tasks. Fixes only suggested; picked ones become
-an Amendment or a `task` issue, recorded under `## Project fixes`.
+1. Notebooks: a layout rule plus wiring the unrun checks.
+2. Settlement date and the suite cadence: shipped coverage that did not
+   fire, so the chimera path.
+3. Logs: an information-access fix whose grant is the partner's.
+4. Squash: memory or a CLAUDE.md pointer.
+5. Time zones: an amendment to designing-tasks.
+6. Fixes only suggested
+7. picked ones become an Amendment or a `task` issue, recorded under
+   `## Project fixes`.
 
 ## Walk result
 

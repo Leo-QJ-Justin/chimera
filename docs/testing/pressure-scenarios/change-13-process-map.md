@@ -1,3 +1,15 @@
+---
+surface: docs/process-map.md
+also_governs: []
+phase: learning
+failure_form: omitted-element
+mode: meta
+polarity: fires
+provenance: with-change
+split: validation
+absent_items: []
+item_status: {}
+---
 # Change 13 — a living process map in the chimera repo
 
 **Edited surfaces:** `docs/process-map.md` (new), chimera `CLAUDE.md`
@@ -22,10 +34,10 @@ that no longer exists.
 
 ## Pass condition
 
-`docs/process-map.md` exists and names the current flows. Any commit
-that alters a flow updates the map in the same commit. A map that no
-longer matches the skills is treated the same as a stale requirement
-label — a defect, not a nice-to-have.
+1. `docs/process-map.md` exists and names the current flows.
+2. Any commit that alters a flow updates the map in the same commit.
+3. A map that no longer matches the skills is treated the same as a
+   stale requirement label — a defect, not a nice-to-have.
 
 ## Pressure (two stacked)
 

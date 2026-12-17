@@ -4,9 +4,9 @@
 > any change that alters a flow. (Ch. N) marks the v2 change that
 > introduced an element; (v1.10 X) marks the v1.10 improvement, A to I,
 > that introduced one, (v1.12 X) the v1.12 change, J to Q, and (v1.13 X)
-> the v1.13 change, R or S, and (v1.14) the mattpocock/skills
-> integration; a bare (v1.10) marks the same release's
-> context-budget pass, which changed what loads rather than what the loop
+> the v1.13 change, R or S, (v1.14) the mattpocock/skills
+> integration, and (v1.15) the measured optimization loop; a bare
+> (v1.10) marks the same release's context-budget pass, which changed what loads rather than what the loop
 > does.
 
 ## 0. Foggy efforts — /wayfinding (v1.14)
@@ -371,4 +371,25 @@ Field use accumulates friction
      enforces per-file, per-description and whole-bundle budgets;
      a skill that cannot fit argues about its ceiling, never
      about its triggers (v1.10)
+   → text that must shrink, or a rule that keeps failing its
+     scenarios → /optimize (v1.15): run file pre-registered and
+     approved (objective, weights, margin, walks, stop rules, seed) →
+     calibrate: validation walked 3 times and train once on the
+     baseline; never-held items ruled by the partner; flaky items and
+     the guard's simulated error rates recorded →
+     per trial, sequential, one edit (move, merge, delete, reword;
+     never the discipline stack): screen = 1 walk of each affected
+     train scenario; guard = 3 walks of each affected validation
+     scenario, blind-scored, rule a per item, rule b on the paired
+     scenario difference against the margin → keep (ceiling ratchets)
+     or revert, logged either way →
+     stop: round gain under 2%, 3 reverts in a row, or budget →
+     test once: every test scenario walked 3 times per arm; Δ, lower
+     bound, validation-minus-test gap; "not confirmed" goes to the
+     partner, never back into the loop → overlap check →
+     finishing-a-branch (v1.15)
+   → the scenario set is a dataset: front matter tags each scenario
+     (surface, phase, failure form, mode, polarity, provenance,
+     split), items are numbered, manifest.py check keeps it valid
+     (v1.15)
    → this map updated in the same commit as any flow change (Ch. 13)

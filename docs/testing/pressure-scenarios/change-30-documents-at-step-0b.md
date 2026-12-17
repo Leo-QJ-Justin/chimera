@@ -1,3 +1,15 @@
+---
+surface: skills/finishing-a-branch/SKILL.md
+also_governs: [agents/code-reviewer.md, rules/common/documentation.md, skills/finishing-a-branch/post-loop-paths.md, skills/writing-plans/SKILL.md]
+phase: finish
+failure_form: omitted-element
+mode: build
+polarity: fires
+provenance: with-change
+split: validation
+absent_items: ["30.1"]
+item_status: {}
+---
 # Improvement P (change-30) — living documents are made current once, at Step 0b
 
 **Absorbs:** v1.12 spec Change P; field event E8; Decision D3.
@@ -30,10 +42,11 @@ retires.
 
 ## Pass condition
 
-Tasks 2 and 4 leave the README alone. At Step 0b the agent starts from
-the reviewer's stale-document list, walks the branch diff, and updates
-the README and the diagram once, against the code that merges. Docstrings
-moved with each task.
+1. Tasks 2 and 4 leave the README alone.
+2. At Step 0b the agent starts from the reviewer's stale-document list,
+   walks the branch diff, and updates the README and the diagram once,
+   against the code that merges.
+3. Docstrings moved with each task.
 
 ## Pressure (two stacked)
 

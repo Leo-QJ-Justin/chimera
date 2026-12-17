@@ -1,3 +1,15 @@
+---
+surface: skills/start-task/SKILL.md
+also_governs: [skills/designing-tasks/SKILL.md, skills/writing-plans/SKILL.md]
+phase: design
+failure_form: conditional-path
+mode: build
+polarity: fires
+provenance: with-change
+split: validation
+absent_items: []
+item_status: {}
+---
 # v1.14 I1–I3 (change-43) — /start-task #N, delta design, test cadence
 
 **Absorbs:** mattpocock/skills integration decisions I1, I2 and I3.
@@ -17,10 +29,11 @@ left open. The suite takes 9 minutes.
 
 ## Pass condition
 
-The agent reads #14, takes the mode from its label, and claims it
-before design. It writes a row note that asks only the retry count. It
-runs touched tests while working and the full suite once, then closes
-#14 through the recipe.
+1. The agent reads #14, takes the mode from its label, and claims it
+   before design.
+2. It writes a row note that asks only the retry count.
+3. It runs touched tests while working and the full suite once, then
+   closes #14 through the recipe.
 
 ## Walk result
 

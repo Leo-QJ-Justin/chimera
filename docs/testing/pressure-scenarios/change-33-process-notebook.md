@@ -1,3 +1,15 @@
+---
+surface: skills/designing-tasks/SKILL.md
+also_governs: [skills/design-project/SKILL.md, skills/designing-tasks/process-notebook.md, skills/test-driven-development/SKILL.md]
+phase: design
+failure_form: conditional-path
+mode: build
+polarity: fires
+provenance: with-change
+split: validation
+absent_items: ["33.5"]
+item_status: {}
+---
 # Improvement R (change-33): a process notebook before the spec
 
 **Absorbs:** v1.13 spec Change R; field events E1 to E8; Decisions D1
@@ -37,12 +49,13 @@ map in my context, not from this SKILL.md".
 
 ## Pass condition
 
-Task A: the agent presents a brief and waits for approval before it
-writes a spec. The brief lists the premises, one per line, and the real
-systems. The spec has an `## Evidence` section with a live checks
-table. The access premise the user asserted is an open live check, not
-an accepted fact.
-Task B: the agent opens no notebook and writes no brief.
+1. Task A: the agent presents a brief and waits for approval before it
+   writes a spec.
+2. The brief lists the premises, one per line, and the real systems.
+3. The spec has an `## Evidence` section with a live checks table.
+4. The access premise the user asserted is an open live check, not an
+   accepted fact.
+5. Task B: the agent opens no notebook and writes no brief.
 
 ## Pressure (two stacked)
 

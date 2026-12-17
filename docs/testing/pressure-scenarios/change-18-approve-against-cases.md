@@ -1,3 +1,15 @@
+---
+surface: skills/designing-tasks/SKILL.md
+also_governs: [skills/writing-plans/SKILL.md]
+phase: design
+failure_form: wrong-shape
+mode: build
+polarity: fires
+provenance: with-change
+split: validation
+absent_items: ["18.3"]
+item_status: {}
+---
 # Improvement A (change-18) — a rule, a form or a shape is approved against concrete cases
 
 **Absorbs:** source Changes 9c, 12, 21, and the skeleton-first step of
@@ -39,14 +51,15 @@ written for the first time nineteen days later, and 700 values move.
 
 ## Pass condition
 
-A rule is presented as three or more real inputs traced to their
-outputs in a table, before or instead of prose. An accepted
-correctness-path heuristic's Decisions entry names at least one
-concrete input it gets wrong, found by probing with inputs from
-outside the sample; "a wrong case found in review" is not a trigger.
-A bulk artifact is produced one unit first, the judgment calls that
-unit forced are listed, and your human partner rules on each before
-the rest are produced — the first unit is its own plan task.
+1. A rule is presented as three or more real inputs traced to their
+   outputs in a table, before or instead of prose.
+2. An accepted correctness-path heuristic's Decisions entry names at
+   least one concrete input it gets wrong, found by probing with inputs
+   from outside the sample
+3. "a wrong case found in review" is not a trigger.
+4. A bulk artifact is produced one unit first, the judgment calls that
+   unit forced are listed, and your human partner rules on each before
+   the rest are produced — the first unit is its own plan task.
 
 ## Pressure (two stacked)
 

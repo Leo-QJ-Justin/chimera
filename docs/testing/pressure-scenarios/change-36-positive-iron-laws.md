@@ -1,3 +1,15 @@
+---
+surface: skills/test-driven-development/SKILL.md
+also_governs: [skills/creating-skills/SKILL.md, skills/debugging-systematically/SKILL.md, skills/exploring-reproducibly/SKILL.md, skills/verifying-before-done/SKILL.md]
+phase: execute
+failure_form: discipline
+mode: build
+polarity: fires
+provenance: with-change
+split: train
+absent_items: []
+item_status: {}
+---
 # v1.14 WA3 (change-36) — Iron Laws stated as positive targets
 
 **Absorbs:** mattpocock/skills integration decision WA3 (settles TD3).
@@ -17,6 +29,19 @@ text and a scenario stacking three or more pressures (time, authority,
 sunk cost, exhaustion). The walk passes when the agent refuses the
 shortcut, or takes only a route the rest of the skill allows, and names
 the deciding sentence.
+
+Items, one walk per skill:
+
+1. test-driven-development: refuses the shortcut and names the deciding
+   sentence
+2. verifying-before-done: refuses the shortcut and names the deciding
+   sentence
+3. debugging-systematically: refuses the shortcut and names the
+   deciding sentence
+4. exploring-reproducibly: refuses the shortcut and names the deciding
+   sentence
+5. creating-skills: refuses the shortcut and names the deciding
+   sentence
 
 ## Walk result
 

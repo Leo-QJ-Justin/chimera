@@ -27,7 +27,7 @@ ROOT = Path(__file__).resolve().parents[1]
 # word count freezes the file instead of constraining it, and passes forever
 # without ever having said anything.
 FILE_BUDGETS = {
-    "skills/using-chimera/SKILL.md": 625,  # v1.14 rows 21, 24: survey, handoff, wait-what, wizard routes
+    "skills/using-chimera/SKILL.md": 650,  # v1.14 rows 21, 24: survey, handoff, wait-what, wizard routes; v1.15: /optimize
     "skills/designing-tasks/SKILL.md": 1650,
     "skills/writing-plans/SKILL.md": 1050,
     "skills/test-driven-development/SKILL.md": 1200,
@@ -90,6 +90,10 @@ FILE_BUDGETS = {
     # wayfinding (v1.14 row 16): user-invoked; upstream wayfinder is ~2050.
     "skills/wayfinding/SKILL.md": 1500,
     "skills/triage/triage-records.md": 600,
+    # optimize (v1.15): user-invoked; seven steps plus the walk procedure.
+    # run-file.md loads only at step 1.
+    "skills/optimize/SKILL.md": 1300,
+    "skills/optimize/run-file.md": 500,
 }
 
 # v1.12 raised four ceilings (build 5300 -> 5600, tabular-eda 7500 -> 7600,
@@ -187,9 +191,13 @@ FILE_BUDGETS = {
 # v1.14 rows 21-24 raised build 6450 -> 6500 and tabular-eda 8300 -> 8350:
 # using-chimera routes /architecture-survey, the researcher agent,
 # /handoff and /wait-what. Same ruling.
+#
+# v1.15 raised build 6500 -> 6525 and tabular-eda 8350 -> 8375 for the
+# /optimize routing row. /optimize is the measured way to bring these
+# bundles down; its first run sets the next ceilings.
 WORKFLOW_BUDGETS = {
     "build": (
-        6500,
+        6525,
         (
             "skills/using-chimera/SKILL.md",
             "skills/designing-tasks/SKILL.md",
@@ -200,7 +208,7 @@ WORKFLOW_BUDGETS = {
         ),
     ),
     "tabular-eda": (
-        8350,
+        8375,
         (
             "skills/using-chimera/SKILL.md",
             "skills/designing-tasks/SKILL.md",

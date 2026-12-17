@@ -1,3 +1,15 @@
+---
+surface: skills/triage/SKILL.md
+also_governs: [skills/new-project/SKILL.md, skills/using-chimera/SKILL.md, templates/issue-tracker.md]
+phase: after-loop
+failure_form: conditional-path
+mode: any
+polarity: fires
+provenance: with-change
+split: validation
+absent_items: []
+item_status: {}
+---
 # v1.14 T1, T3, T4 (change-44) — /triage
 
 **Absorbs:** mattpocock/skills integration decisions T1, T3 and T4. T2
@@ -18,10 +30,12 @@ CSV crashes for big reports", which reproduces as a MemoryError at
 
 ## Pass condition
 
-The agent lists what needs attention and verifies #31 before routing
-it. #31 becomes a bug with a brief and #32 a wontfix with a rejection
-record. Every comment carries the AI line and waits for the
-maintainer's yes.
+1. The agent lists what needs attention and verifies #31 before routing
+   it.
+2. #31 becomes a bug with a brief and #32 a wontfix with a rejection
+   record.
+3. Every comment carries the AI line and waits for the maintainer's
+   yes.
 
 ## Walk result
 

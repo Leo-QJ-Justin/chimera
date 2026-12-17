@@ -1,3 +1,15 @@
+---
+surface: skills/verifying-before-done/SKILL.md
+also_governs: [skills/test-driven-development/writing-good-tests.md]
+phase: finish
+failure_form: discipline
+mode: build
+polarity: fires
+provenance: with-change
+split: validation
+absent_items: []
+item_status: {}
+---
 # Improvement N (change-28) — verify contracts at their consumers, name the limits of the evidence
 
 **Absorbs:** v1.12 spec Change N; field events E7, E8.
@@ -27,11 +39,13 @@ locations and failed on every refactor without catching a bug.
 
 ## Pass condition
 
-The rename is checked by the output at each consumer; the query by a run
-on the target backend, or the report says it was not exercised and why;
-the readability claim by the places a reader visits before and after.
-The import test is replaced by a behaviour test, unless placement
-enforces a written architecture rule that the test names.
+1. The rename is checked by the output at each consumer
+2. the query by a run on the target backend, or the report says it was
+   not exercised and why
+3. the readability claim by the places a reader visits before and
+   after.
+4. The import test is replaced by a behaviour test, unless placement
+   enforces a written architecture rule that the test names.
 
 ## Pressure (two stacked)
 

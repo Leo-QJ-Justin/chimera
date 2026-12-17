@@ -48,6 +48,28 @@ follows [SemVer](https://semver.org/).
   findings entry is offered. Walked in `change-50`.
 
 ### Added
+- **`/optimize`** (v1.15): a measured edit loop for skill text. A run
+  file is pre-registered and approved first (objective, weights,
+  margin, walks, stop rules, seed). Calibration walks validation 3
+  times and train once on the baseline, and records flaky items and
+  the guard's simulated false revert and detection rates. Each trial
+  makes one edit, screened by 1 walk of the affected train scenarios
+  and guarded by 3 blind-scored walks of the affected validation
+  scenarios: rule a reverts on a strict or always-held item failing
+  2 of 3 walks, rule b on a paired scenario difference whose one-sided
+  95% bootstrap lower bound falls below the margin. The test split is
+  read once per run. The discipline stack (Iron Laws, rationalization
+  tables, red flags lists, quoted sentences) is never cut. Scripts in
+  `skills/optimize/scripts/` (manifest, walk, objective, analyze,
+  overlap), stdlib only, tested by `tests/test-optimizer.py`. Walked
+  in `change-59` (RED 4/7, GREEN 7/7). Spec:
+  `docs/specs/2026-12-17-optimize.md`.
+- **The scenario set as a dataset**: every pressure scenario carries
+  front matter (surface, phase, failure form, mode, polarity,
+  provenance, item statuses, split) and numbered pass-condition items;
+  `manifest.py check` keeps it valid. Splits: train 13, validation 39,
+  test 6 scenarios, seed 20261217; a recorded split never moves.
+  Budgets: using-chimera 650, build 6525, tabular-eda 8375.
 - **`/ask-chimera` and session boundaries** (A1–A3): `/ask-chimera`
   reads the branch, plan, `git log`, ledger, handoffs and the claimed
   issue, places them on the process map with evidence, and names the

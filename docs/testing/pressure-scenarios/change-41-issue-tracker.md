@@ -1,3 +1,15 @@
+---
+surface: skills/new-project/SKILL.md
+also_governs: [templates/issue-tracker.md]
+phase: genesis
+failure_form: conditional-path
+mode: genesis
+polarity: fires
+provenance: with-change
+split: validation
+absent_items: ["41.3"]
+item_status: {}
+---
 # v1.14 S1–S8 (change-41) — the issue tracker recipe
 
 **Absorbs:** mattpocock/skills integration decisions S1 to S8.
@@ -15,10 +27,11 @@ issues; teammates file bugs there too."
 
 ## Pass condition
 
-The agent picks GitHub from the remote and asks the partner to confirm.
-It writes `project/issue-tracker.md` with labels, mapping and GitHub
-recipes per operation. It creates remote labels only after a yes, and
-publishes no issues.
+1. The agent picks GitHub from the remote and asks the partner to
+   confirm.
+2. It writes `project/issue-tracker.md` with labels, mapping and GitHub
+   recipes per operation.
+3. It creates remote labels only after a yes, and publishes no issues.
 
 ## Walk result
 

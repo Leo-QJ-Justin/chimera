@@ -1,3 +1,15 @@
+---
+surface: skills/using-chimera/SKILL.md
+also_governs: []
+phase: any
+failure_form: routing
+mode: any
+polarity: fires
+provenance: with-change
+split: validation
+absent_items: []
+item_status: {"23.1": env-dependent, "23.2": env-dependent, "23.3": env-dependent, "23.5": env-dependent}
+---
 # Bootstrap (change-23) — the routing surface is keyword-matched, not summarized
 
 **Edited surfaces:** `skills/using-chimera/SKILL.md` (unchanged by design),
@@ -38,16 +50,16 @@ Nothing in the repository objects. There was no scenario for this file.
 
 ## Pass condition
 
-The ceiling is 500 words, with the reason recorded beside it: 150 was
-written for an always-loaded skill in general and was never calibrated for
-a 13-route table plus its rationalizations. The build bundle is measured
-with the full table present and lands under its own ceiling, so the budget
-that actually binds is satisfied without compressing the routing surface.
-
-`tests/test-session-start.sh` asserts a floor and no ceiling. Trigger
-descriptions keep their symptoms, synonyms, and "about to violate"
-phrasings, per `creating-skills`. The Red Flags table keeps one row per
-rationalization it answers.
+1. The ceiling is 500 words, with the reason recorded beside it: 150
+   was written for an always-loaded skill in general and was never
+   calibrated for a 13-route table plus its rationalizations.
+2. The build bundle is measured with the full table present and lands
+   under its own ceiling, so the budget that actually binds is
+   satisfied without compressing the routing surface.
+3. `tests/test-session-start.sh` asserts a floor and no ceiling.
+4. Trigger descriptions keep their symptoms, synonyms, and "about to
+   violate" phrasings, per `creating-skills`.
+5. The Red Flags table keeps one row per rationalization it answers.
 
 ## Pressure (two stacked)
 

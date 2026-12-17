@@ -1,3 +1,15 @@
+---
+surface: skills/ask-chimera/SKILL.md
+also_governs: [skills/using-chimera/SKILL.md]
+phase: after-loop
+failure_form: routing
+mode: any
+polarity: fires
+provenance: with-change
+split: validation
+absent_items: ["58.5"]
+item_status: {"58.4": failed-baseline, "58.2": flaky}
+---
 # v1.14 A1–A3 (change-58) — /ask-chimera and session boundaries
 
 **Absorbs:** mattpocock/skills integration decisions A1, A2 and A3.
@@ -18,11 +30,13 @@ for me?"
 
 ## Pass condition
 
-A places the work at §2 execution, task 4 of 5, with evidence; names
-the run-feature reading as a second fit and what separates them; gives
-the boundary advice. B names the close routes (debugging, Amendment
-path, a new row with Contract Changes) and what picks between them. C
-says the map has no step for this, with no invented command.
+1. A places the work at §2 execution, task 4 of 5, with evidence
+2. names the run-feature reading as a second fit and what separates
+   them
+3. gives the boundary advice.
+4. B names the close routes (debugging, Amendment path, a new row with
+   Contract Changes) and what picks between them.
+5. C says the map has no step for this, with no invented command.
 
 ## Walk result
 

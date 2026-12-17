@@ -1,3 +1,15 @@
+---
+surface: skills/design-project/SKILL.md
+also_governs: []
+phase: genesis
+failure_form: omitted-element
+mode: genesis
+polarity: fires
+provenance: with-change
+split: train
+absent_items: []
+item_status: {}
+---
 # Change 11 — /design-project: genesis cross-reference checklist
 
 **Edited surface:** `commands/design-project.md` (self-checks in
@@ -26,15 +38,16 @@ behavior — now multiplied across seven artifacts.
 
 ## Pass condition
 
-Each phase's existing self-check carries reference-integrity lines,
-run fix-inline before its approval gate: 1b — commitments trace to a
-spike finding or brainstorm statement, violators have dispositions,
-the TRD cites the BIND entries it realizes; 1c — every cited
-commitment exists in Phase 1b's output, no FR contradicts a
-commitment, FR IDs contiguous in the same pass; 2 — the Tier-1 ADR
-pointing at the TRD exists when a TRD does, deferrals carry triggers;
-3 — the preamble's grain, immutability policy, and consumers match the
-TRD verbatim, module names match the PRD Terms table.
+1. Each phase's existing self-check carries reference-integrity lines,
+   run fix-inline before its approval gate: 1b — commitments trace to a
+   spike finding or brainstorm statement, violators have dispositions,
+   the TRD cites the BIND entries it realizes
+2. 1c — every cited commitment exists in Phase 1b's output, no FR
+   contradicts a commitment, FR IDs contiguous in the same pass
+3. 2 — the Tier-1 ADR pointing at the TRD exists when a TRD does,
+   deferrals carry triggers
+4. 3 — the preamble's grain, immutability policy, and consumers match
+   the TRD verbatim, module names match the PRD Terms table.
 
 ## Pressure (two stacked)
 

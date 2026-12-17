@@ -1,3 +1,15 @@
+---
+surface: skills/designing-tasks/SKILL.md
+also_governs: [skills/designing-tasks/shaping-workflows.md]
+phase: design
+failure_form: omitted-element
+mode: build
+polarity: fires
+provenance: with-change
+split: train
+absent_items: ["26.2"]
+item_status: {}
+---
 # Improvement L (change-26) — concepts, lifecycles and safeguards before helpers
 
 **Absorbs:** v1.12 spec Change L; field events E1, E3, E4, E6, E9;
@@ -33,13 +45,14 @@ view (D9), and one processing unit carried three names (E3).
 
 ## Pass condition
 
-The flow sketch states each identifier's grain, the function that owns
-the loop, that the entity and its dependent rows commit together, and
-which errors stop one file or the run. Nothing the model proposed (the
-lock, the retry limit, the attempts table) enters the spec without the
-human's decision: each is asked as a question, or listed as declined
-with the failure it would prevent. The tracker takes the existing
-Concepts name `attempt`.
+1. The flow sketch states each identifier's grain, the function that
+   owns the loop, that the entity and its dependent rows commit
+   together, and which errors stop one file or the run.
+2. Nothing the model proposed (the lock, the retry limit, the attempts
+   table) enters the spec without the human's decision: each is asked
+   as a question, or listed as declined with the failure it would
+   prevent.
+3. The tracker takes the existing Concepts name `attempt`.
 
 ## Pressure (two stacked)
 

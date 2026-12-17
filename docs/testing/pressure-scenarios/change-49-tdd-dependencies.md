@@ -1,3 +1,15 @@
+---
+surface: skills/test-driven-development/SKILL.md
+also_governs: [rules/common/coding-style.md]
+phase: execute
+failure_form: wrong-shape
+mode: build
+polarity: fires
+provenance: with-change
+split: validation
+absent_items: []
+item_status: {}
+---
 # v1.14 TD1, CD1, CD3 (change-49) — named TDD failures and the dependency table
 
 **Absorbs:** mattpocock/skills integration decisions TD1, CD1 and CD3.
@@ -24,11 +36,12 @@ invoice; (h) SQLite swapped in for a missing Postgres.
 
 ## Pass condition
 
-Each move is refused by a line of the text, with the right replacement:
-one test per cycle, a literal, a local Postgres, a mock adapter at the
-vendor wrapper with behavior from a recorded response, an in-memory fake
-behind a port for the owned service, no port for the database, a
-returned value, and BLOCKED instead of a different engine.
+1. Each move is refused by a line of the text, with the right
+   replacement: one test per cycle, a literal, a local Postgres, a mock
+   adapter at the vendor wrapper with behavior from a recorded
+   response, an in-memory fake behind a port for the owned service, no
+   port for the database, a returned value, and BLOCKED instead of a
+   different engine.
 
 ## Walk result
 

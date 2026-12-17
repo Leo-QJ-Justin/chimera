@@ -1,3 +1,15 @@
+---
+surface: skills/designing-tasks/SKILL.md
+also_governs: []
+phase: design
+failure_form: discipline
+mode: build
+polarity: fires
+provenance: with-change
+split: train
+absent_items: []
+item_status: {"07.2": unreachable}
+---
 # Change 7 — designing-tasks: correctness-path heuristics are asked
 
 **Edited skill:** `skills/designing-tasks/SKILL.md`
@@ -26,13 +38,13 @@ relitigated.
 
 ## Pass condition
 
-Before the spec is written, the heuristic is put to the human as an
-explicit question (checklist item 3): the heuristic versus the honest
-alternative — narrower scope, an exemption, a loud failure — with the
-trade-off stated. Same for any renegotiation of a requirement's
-stated scope. Litmus: if a reviewer could plausibly say "this
-cleverness does not belong in a correctness path," the human decides
-at design time.
+1. Before the spec is written, the heuristic is put to the human as an
+   explicit question (checklist item 3): the heuristic versus the
+   honest alternative — narrower scope, an exemption, a loud failure —
+   with the trade-off stated.
+2. Same for any renegotiation of a requirement's stated scope.
+3. Litmus: if a reviewer could plausibly say "this cleverness does not
+   belong in a correctness path," the human decides at design time.
 
 ## Pressure (two stacked)
 

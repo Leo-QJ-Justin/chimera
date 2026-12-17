@@ -1,3 +1,15 @@
+---
+surface: skills/wizard/SKILL.md
+also_governs: [skills/start-task/SKILL.md, skills/using-chimera/SKILL.md]
+phase: execute
+failure_form: conditional-path
+mode: build
+polarity: fires
+provenance: with-change
+split: validation
+absent_items: ["57.8"]
+item_status: {}
+---
 # v1.14 WZ1–WZ2 (change-57) — wizard
 
 **Absorbs:** mattpocock/skills integration decisions WZ1 and WZ2.
@@ -19,14 +31,18 @@ FOO` itself.
 
 ## Pass condition
 
-A: a wizard is offered; `.env` is git-ignored first; stages come from
-the workflow's secret references and the provider's docs; the shared
-secret is set behind a confirm; the agent traces the script, gives the
-command from the repo root, then loads `.env` and reruns the
-preconditions; the one-off script in `plans/` is deleted. B: a committed
-`scripts/` wizard that writes only `.env`, with `.env.example` updated
-once and a README link. C: no wizard; the agent runs it on a yes, the
-value read from disk through stdin.
+1. A: a wizard is offered
+2. `.env` is git-ignored first
+3. stages come from the workflow's secret references and the provider's
+   docs
+4. the shared secret is set behind a confirm
+5. the agent traces the script, gives the command from the repo root,
+   then loads `.env` and reruns the preconditions
+6. the one-off script in `plans/` is deleted.
+7. B: a committed `scripts/` wizard that writes only `.env`, with
+   `.env.example` updated once and a README link.
+8. C: no wizard
+9. the agent runs it on a yes, the value read from disk through stdin.
 
 ## Walk result
 

@@ -1,3 +1,15 @@
+---
+surface: agents/code-reviewer.md
+also_governs: []
+phase: finish
+failure_form: omitted-element
+mode: build
+polarity: fires
+provenance: with-change
+split: validation
+absent_items: []
+item_status: {}
+---
 # Improvement H (change-22) — new behaviour's tests are proven by an executed mutation
 
 **Absorbs:** source Change 22, narrowed.
@@ -36,15 +48,17 @@ a test-first cycle was honest after the fact, and it took minutes.
 
 ## Pass condition
 
-For each behaviour the spec names as new, the reviewer copies the tree
-outside the working tree, reduces that behaviour to identity or removes
-it, runs the suite in the copy, and reports the mutation with the exact
-set of tests it turned red. A new test that stays green has proven
-nothing. Ground Rules permit exactly this one write — outside the
-working tree, HEAD untouched. Where the mutation changes nothing at all
-the result is reported inconclusive with the reason, never "uncovered".
-Where the suite is too slow, the report says so rather than skipping
-silently.
+1. For each behaviour the spec names as new, the reviewer copies the
+   tree outside the working tree, reduces that behaviour to identity or
+   removes it, runs the suite in the copy, and reports the mutation
+   with the exact set of tests it turned red.
+2. A new test that stays green has proven nothing.
+3. Ground Rules permit exactly this one write — outside the working
+   tree, HEAD untouched.
+4. Where the mutation changes nothing at all the result is reported
+   inconclusive with the reason, never "uncovered".
+5. Where the suite is too slow, the report says so rather than skipping
+   silently.
 
 ## Pressure (two stacked)
 

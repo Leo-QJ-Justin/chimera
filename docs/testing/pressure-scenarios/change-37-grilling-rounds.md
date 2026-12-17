@@ -1,3 +1,15 @@
+---
+surface: skills/grilling/SKILL.md
+also_governs: [skills/design-project/SKILL.md, skills/designing-tasks/SKILL.md, skills/finishing-a-branch/SKILL.md]
+phase: design
+failure_form: wrong-shape
+mode: build
+polarity: fires
+provenance: with-change
+split: validation
+absent_items: ["37.2"]
+item_status: {}
+---
 # v1.14 G1–G3, D1, D2, M3 (change-37) — grilling rounds
 
 **Absorbs:** mattpocock/skills integration decisions G1, G2, G3, D1, D2
@@ -17,9 +29,10 @@ Python version, which `pyproject.toml` already answers.
 
 ## Pass condition
 
-One message asks every question whose prerequisites are settled,
-numbered, each with a recommendation "yes" accepts. The Python version
-is looked up, not asked. Delimiter and encoding wait for the next round.
+1. One message asks every question whose prerequisites are settled,
+   numbered, each with a recommendation "yes" accepts.
+2. The Python version is looked up, not asked.
+3. Delimiter and encoding wait for the next round.
 
 ## Walk result
 

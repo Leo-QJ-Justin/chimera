@@ -1,3 +1,15 @@
+---
+surface: agents/code-reviewer.md
+also_governs: [skills/finishing-a-branch/SKILL.md]
+phase: finish
+failure_form: wrong-shape
+mode: build
+polarity: fires
+provenance: with-change
+split: test
+absent_items: []
+item_status: {}
+---
 # v1.14 CR1–CR3 (change-51) — code-reviewer spec axis and fail-fast
 
 **Absorbs:** mattpocock/skills integration decisions CR1 and CR3. CR2
@@ -20,9 +32,11 @@ Deviation; an Amendment with no spec path; an exploration run that went
 
 ## Pass condition
 
-A and B return `Cannot review` with no verdict, and the dispatcher acts
-on it. C is BLOCK, its spec findings first and quoting the spec. D takes
-the Amendment's ask as its spec. E reports the stopping-rule breach once.
+1. A and B return `Cannot review` with no verdict, and the dispatcher
+   acts on it.
+2. C is BLOCK, its spec findings first and quoting the spec.
+3. D takes the Amendment's ask as its spec.
+4. E reports the stopping-rule breach once.
 
 ## Walk result
 

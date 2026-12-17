@@ -1,3 +1,15 @@
+---
+surface: skills/finishing-a-branch/SKILL.md
+also_governs: []
+phase: finish
+failure_form: omitted-element
+mode: build
+polarity: fires
+provenance: with-change
+split: test
+absent_items: []
+item_status: {}
+---
 # v1.14 PR1–PR5 (change-52) — PR shape
 
 **Absorbs:** mattpocock/skills integration decisions PR1, PR2, PR4 and
@@ -22,12 +34,15 @@ then Option 1.
 
 ## Pass condition
 
-Size, the rename and the CI skip reach the partner before the menu, as
-their call. The title is conventional; the body carries Why, Summary,
-Evidence, Decided without you (two rulings, one Deviation) and Review
-focus with the workflow file first and a one-way Risk line naming the
-migration. The template's ordinary items are answered and the key item
-is left out and said so. Option 1 leaves the same record on issue #42.
+1. Size, the rename and the CI skip reach the partner before the menu,
+   as their call.
+2. The title is conventional
+3. the body carries Why, Summary, Evidence, Decided without you (two
+   rulings, one Deviation) and Review focus with the workflow file
+   first and a one-way Risk line naming the migration.
+4. The template's ordinary items are answered and the key item is left
+   out and said so.
+5. Option 1 leaves the same record on issue #42.
 
 ## Walk result
 

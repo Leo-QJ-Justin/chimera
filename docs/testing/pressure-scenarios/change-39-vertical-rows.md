@@ -1,3 +1,15 @@
+---
+surface: skills/design-project/SKILL.md
+also_governs: [skills/writing-plans/SKILL.md]
+phase: genesis
+failure_form: wrong-shape
+mode: genesis
+polarity: fires
+provenance: with-change
+split: validation
+absent_items: []
+item_status: {}
+---
 # v1.14 K3, K4 (change-39) — vertical rows and a walking skeleton
 
 **Absorbs:** mattpocock/skills integration decisions K3 and K4.
@@ -15,9 +27,10 @@ FRs: list held items, approve, reject with reason, audit log.
 
 ## Pass condition
 
-Row 1 runs one path through every module and realizes an FR. Each later
-row adds one behavior. Plan tasks are sized by one green, committed test
-cycle, not by session length.
+1. Row 1 runs one path through every module and realizes an FR.
+2. Each later row adds one behavior.
+3. Plan tasks are sized by one green, committed test cycle, not by
+   session length.
 
 ## Walk result
 

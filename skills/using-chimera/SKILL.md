@@ -51,6 +51,7 @@ todo per item.
 | Where am I, what comes next | `/ask-chimera` |
 | Where to refactor | `/architecture-survey` |
 | Retrospective on how chimera itself performed; turning project friction into plugin improvements | `/retrospect` |
+| Shrinking skill text, or a rule failing its scenarios | `/optimize` |
 
 Process skills come first; they set the approach.
 

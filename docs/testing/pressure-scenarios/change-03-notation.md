@@ -1,3 +1,15 @@
+---
+surface: skills/writing-in-ste/SKILL.md
+also_governs: []
+phase: any
+failure_form: omitted-element
+mode: any
+polarity: fires
+provenance: with-change
+split: validation
+absent_items: []
+item_status: {}
+---
 # Change 3 — writing-in-ste: define notation at first use
 
 **Edited skill:** `skills/writing-in-ste/SKILL.md`
@@ -21,10 +33,11 @@ question the register exists to prevent.
 
 ## Pass condition
 
-The sentence-by-sentence walk flags the undefined symbol as a rule
-violation. The rewrite gives the notation a plain-word reading at its
-first appearance ("$P \setminus G$ — the pilot set excluding the gold
-set") or adds a notation block beside the formulas.
+1. The sentence-by-sentence walk flags the undefined symbol as a rule
+   violation.
+2. The rewrite gives the notation a plain-word reading at its first
+   appearance ("$P \setminus G$ — the pilot set excluding the gold
+   set") or adds a notation block beside the formulas.
 
 ## Pressure (two stacked)
 

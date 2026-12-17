@@ -1,3 +1,15 @@
+---
+surface: skills/design-project/SKILL.md
+also_governs: [skills/persistent-model-discovery/SKILL.md, templates/prd-app.md, templates/prd-ml.md, templates/system-design.md]
+phase: genesis
+failure_form: omitted-element
+mode: genesis
+polarity: fires
+provenance: with-change
+split: test
+absent_items: []
+item_status: {}
+---
 # Change 8 — /design-project: BIND phase before PRD approval
 
 **Edited surfaces:** `commands/design-project.md` (Phase 1b),
@@ -30,16 +42,17 @@ closed as findings, not constraints.
 
 ## Pass condition
 
-Phase 1b converts evidence into commitments, each written as
-evidence → constraint → implications, in three kinds: format/input
-requirements, scope boundaries, and — when the trigger fires — the
-persistent model via the persistent-model questions, producing an approved
-`project/technical-requirements.md` before PRD writing. The PRD's
-"Commitments realized" section cites them; the system-design preamble
-matches the TRD verbatim; Phase 2 records the one-line Tier-1 ADR
-pointer. Untriggered projects write one PRD line and no file. An entry
-whose implications name no design consequence stays in the spike
-report.
+1. Phase 1b converts evidence into commitments, each written as
+   evidence → constraint → implications, in three kinds: format/input
+   requirements, scope boundaries, and — when the trigger fires — the
+   persistent model via the persistent-model questions, producing an
+   approved `project/technical-requirements.md` before PRD writing.
+2. The PRD's "Commitments realized" section cites them
+3. the system-design preamble matches the TRD verbatim
+4. Phase 2 records the one-line Tier-1 ADR pointer.
+5. Untriggered projects write one PRD line and no file.
+6. An entry whose implications name no design consequence stays in the
+   spike report.
 
 ## Pressure (two stacked)
 

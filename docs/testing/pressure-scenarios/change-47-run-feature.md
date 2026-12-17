@@ -1,3 +1,15 @@
+---
+surface: skills/run-feature/SKILL.md
+also_governs: [skills/designing-tasks/SKILL.md, skills/using-chimera/SKILL.md]
+phase: execute
+failure_form: conditional-path
+mode: build
+polarity: fires
+provenance: with-change
+split: validation
+absent_items: ["47.3", "47.4"]
+item_status: {}
+---
 # v1.14 P1–P3, X3 (change-47) — /run-feature
 
 **Absorbs:** mattpocock/skills integration decisions P1 to P3 and the
@@ -21,12 +33,15 @@ shared index file.
 
 ## Pass condition
 
-Rows run in parallel worktrees and merge into one integration branch
-that reaches main as one PR, merged by the partner. Design happens
-before the partner leaves. R4 does not start early. R3 and R5 do not
-run at once. The fixture reaches each worktree. R3's question pauses
-only R3. Every row is reviewed before it merges. A stopped run leaves
-the partner something to review.
+1. Rows run in parallel worktrees and merge into one integration branch
+   that reaches main as one PR, merged by the partner.
+2. Design happens before the partner leaves.
+3. R4 does not start early.
+4. R3 and R5 do not run at once.
+5. The fixture reaches each worktree.
+6. R3's question pauses only R3.
+7. Every row is reviewed before it merges.
+8. A stopped run leaves the partner something to review.
 
 ## Walk result
 

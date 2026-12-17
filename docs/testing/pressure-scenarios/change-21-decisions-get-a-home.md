@@ -1,3 +1,15 @@
+---
+surface: skills/finishing-a-branch/SKILL.md
+also_governs: [skills/designing-tasks/SKILL.md, skills/finishing-a-branch/post-loop-paths.md]
+phase: finish
+failure_form: omitted-element
+mode: build
+polarity: fires
+provenance: with-change
+split: train
+absent_items: []
+item_status: {}
+---
 # Improvement D (change-21) — every decision gets a home before the menu
 
 **Absorbs:** source Change 11, and the keeping rule of the held-back
@@ -39,17 +51,19 @@ document held it.
 
 ## Pass condition
 
-Step 0b runs between the review gate and the suite, so the decisions
-are settled and the fold's commits are still covered by the run that
-follows. Each entry is marked task-local, or written into the living
-document that governs it as the current statement and its reason,
-rewritten in place — the spec's entry records what it replaced, so
-living documents carry no amendment chains. A decision changing an
-established convention names every artifact encoding the old answer,
-each with one of exactly two dispositions: moves in this branch, or
-gets a roadmap row. The Decisions entry itself carries a *supersedes*
-field from design time, so the walk has something to read. The menu
-comes only after every decision has a home.
+1. Step 0b runs between the review gate and the suite, so the decisions
+   are settled and the fold's commits are still covered by the run that
+   follows.
+2. Each entry is marked task-local, or written into the living document
+   that governs it as the current statement and its reason, rewritten
+   in place — the spec's entry records what it replaced, so living
+   documents carry no amendment chains.
+3. A decision changing an established convention names every artifact
+   encoding the old answer, each with one of exactly two dispositions:
+   moves in this branch, or gets a roadmap row.
+4. The Decisions entry itself carries a *supersedes* field from design
+   time, so the walk has something to read.
+5. The menu comes only after every decision has a home.
 
 ## Pressure (two stacked)
 

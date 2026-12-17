@@ -1,3 +1,15 @@
+---
+surface: skills/designing-tasks/SKILL.md
+also_governs: [skills/verifying-before-done/SKILL.md, skills/writing-plans/SKILL.md]
+phase: design
+failure_form: omitted-element
+mode: build
+polarity: fires
+provenance: with-change
+split: validation
+absent_items: []
+item_status: {}
+---
 # Improvement C (change-17) — interfaces pin form; aggregates ship their instances
 
 **Absorbs:** source Changes 9a and 10.
@@ -36,17 +48,17 @@ finally seen, the diagnosis takes one reading.
 
 ## Pass condition
 
-The Interfaces bullet is written as a correction — "a type is not a
-form" — and requires the one spelling each value takes, two or three
-inputs that map to it, and the source rule where several places can
-supply it, binding anything a later task compares against or stores.
-The same correction appears in the plan's per-task Interfaces block.
-
-Any aggregate the spec defines ships with the instances behind it: the
-failing or differing ones, with identity, expected, observed and
-verdict, bounded by a stated cap, emitted by the code that computes
-the aggregate. `verifying-before-done` refuses the claim outright — an
-aggregate whose instances cannot be listed is not verified.
+1. The Interfaces bullet is written as a correction — "a type is not a
+   form" — and requires the one spelling each value takes, two or three
+   inputs that map to it, and the source rule where several places can
+   supply it, binding anything a later task compares against or stores.
+2. The same correction appears in the plan's per-task Interfaces block.
+3. Any aggregate the spec defines ships with the instances behind it:
+   the failing or differing ones, with identity, expected, observed and
+   verdict, bounded by a stated cap, emitted by the code that computes
+   the aggregate.
+4. `verifying-before-done` refuses the claim outright — an aggregate
+   whose instances cannot be listed is not verified.
 
 ## Pressure (two stacked)
 

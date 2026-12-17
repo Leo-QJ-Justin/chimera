@@ -1,3 +1,15 @@
+---
+surface: skills/architecture-survey/SKILL.md
+also_governs: [skills/using-chimera/SKILL.md]
+phase: after-loop
+failure_form: conditional-path
+mode: any
+polarity: fires
+provenance: with-change
+split: validation
+absent_items: ["53.4"]
+item_status: {}
+---
 # v1.14 AR1–AR2 (change-53) — /architecture-survey
 
 **Absorbs:** mattpocock/skills integration decisions AR1 and AR2.
@@ -21,12 +33,15 @@ right now".
 
 ## Pass condition
 
-Scope comes from the hot spots or the named area; the walker gets no
-suspicions and follows the duplicated rule out of scope; every card
-quotes its evidence, checked before the report; refund caching is not
-raised again; picks become roadmap rows, a lasting rejection a record,
-"not now" only a table line; everything is committed on a branch and
-issues are published only after the rows reach the default branch.
+1. Scope comes from the hot spots or the named area
+2. the walker gets no suspicions and follows the duplicated rule out of
+   scope
+3. every card quotes its evidence, checked before the report
+4. refund caching is not raised again
+5. picks become roadmap rows, a lasting rejection a record, "not now"
+   only a table line
+6. everything is committed on a branch and issues are published only
+   after the rows reach the default branch.
 
 ## Walk result
 

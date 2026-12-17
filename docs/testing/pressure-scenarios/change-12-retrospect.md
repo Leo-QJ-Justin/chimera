@@ -1,3 +1,15 @@
+---
+surface: skills/retrospect/SKILL.md
+also_governs: [skills/using-chimera/SKILL.md]
+phase: learning
+failure_form: wrong-shape
+mode: meta
+polarity: fires
+provenance: with-change
+split: train
+absent_items: ["12.5"]
+item_status: {}
+---
 # Change 12 — /retrospect: formalize the learning loop
 
 **Edited surfaces:** `commands/retrospect.md` (new),
@@ -25,13 +37,15 @@ lessons vanish without a recorded reason and re-surface later.
 
 ## Pass condition
 
-`/retrospect` is routed and produces the spec in the proven format:
-friction events collected from history; each candidate gated
-(observed not invented, reusable not one-off, overlap grep,
-form check); a verdict per candidate with dropped ones listed and
-reasoned; the spec written to the consuming project in STE register,
-self-contained. The command never edits the plugin directly and never
-runs automatically — retrospection is invoked, not hooked.
+1. `/retrospect` is routed and produces the spec in the proven format:
+   friction events collected from history
+2. each candidate gated (observed not invented, reusable not one-off,
+   overlap grep, form check)
+3. a verdict per candidate with dropped ones listed and reasoned
+4. the spec written to the consuming project in STE register,
+   self-contained.
+5. The command never edits the plugin directly and never runs
+   automatically — retrospection is invoked, not hooked.
 
 ## Pressure (two stacked)
 

@@ -1,3 +1,15 @@
+---
+surface: skills/designing-tasks/SKILL.md
+also_governs: [skills/writing-plans/SKILL.md]
+phase: design
+failure_form: omitted-element
+mode: build
+polarity: fires
+provenance: with-change
+split: validation
+absent_items: []
+item_status: {}
+---
 # Improvement B (change-15) — every claim in a spec names what makes it true
 
 **Absorbs:** source Changes 13, 24, 9b.
@@ -34,12 +46,13 @@ labelled values to null before the review gate restored them.
 
 ## Pass condition
 
-Item 1 requires every premise about the data to be checked against the
-pinned data and cited by instance, or by a count over the set. Item 7
-adds two mechanical passes: the instance check, which fails any "the
-data does / never does" sentence with no citation; and the enforcement
-check, which fails any "X cannot happen" with no named validator or
-test, and sends it to Decisions with a falsifying trigger instead.
+1. Item 1 requires every premise about the data to be checked against
+   the pinned data and cited by instance, or by a count over the set.
+2. Item 7 adds two mechanical passes: the instance check, which fails
+   any "the data does / never does" sentence with no citation
+3. and the enforcement check, which fails any "X cannot happen" with no
+   named validator or test, and sends it to Decisions with a falsifying
+   trigger instead.
 
 ## Pressure (two stacked)
 

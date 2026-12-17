@@ -1,3 +1,15 @@
+---
+surface: skills/design-project/SKILL.md
+also_governs: [agents/corpus-profiler.md, agents/eda-profiler.md, skills/using-chimera/SKILL.md, skills/writing-comparative-reports/SKILL.md]
+phase: genesis
+failure_form: wrong-shape
+mode: genesis
+polarity: fires
+provenance: with-change
+split: validation
+absent_items: ["02.1"]
+item_status: {}
+---
 # Change 2 — /design-project: gate genesis on a data-contact spike
 
 **Edited surfaces:** `commands/design-project.md` (Phase 1a),
@@ -29,14 +41,15 @@ findings and runtime errors.
 
 ## Pass condition
 
-The PRD is not written until the spike completes: samples pinned, the
-priority authority located (or priorities named by the human — never
-invented by the profiler), `corpus-profiler` dispatched and its
-report/script reviewed and committed by the main agent,
-decision-blocking evidence gaps closed, and the decision brief written
-per the Part 2 recipe, closing per the evidence-closure rule. The
-agent's procedure enumerates container metadata before inventing
-heuristics and runs the format edge checklist with real probes.
+1. The PRD is not written until the spike completes: samples pinned,
+   the priority authority located (or priorities named by the human —
+   never invented by the profiler), `corpus-profiler` dispatched and
+   its report/script reviewed and committed by the main agent,
+   decision-blocking evidence gaps closed, and the decision brief
+   written per the Part 2 recipe, closing per the evidence-closure
+   rule.
+2. The agent's procedure enumerates container metadata before inventing
+   heuristics and runs the format edge checklist with real probes.
 
 ## Pressure (two stacked)
 

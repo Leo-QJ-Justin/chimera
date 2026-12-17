@@ -1,3 +1,15 @@
+---
+surface: rules/common/documentation.md
+also_governs: []
+phase: execute
+failure_form: wrong-shape
+mode: build
+polarity: fires
+provenance: with-change
+split: validation
+absent_items: []
+item_status: {}
+---
 # Improvement K (change-25) — stage headings, shared vocabulary in docs, diagrams that show scope
 
 **Absorbs:** v1.12 spec Change K; field event E8.
@@ -31,10 +43,11 @@ sequential calls as parallel.
 
 ## Pass condition
 
-The headings stay, numbered because the order matters, each naming its
-stage. The diagram labels the edge with the result list instead of
-drawing a box, shows the per-item group with "per item, sequential",
-and draws the two calls in sequence.
+1. The headings stay, numbered because the order matters, each naming
+   its stage.
+2. The diagram labels the edge with the result list instead of drawing
+   a box, shows the per-item group with "per item, sequential", and
+   draws the two calls in sequence.
 
 ## Pressure (two stacked)
 

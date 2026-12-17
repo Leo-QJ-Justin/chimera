@@ -1,3 +1,15 @@
+---
+surface: skills/designing-tasks/SKILL.md
+also_governs: []
+phase: design
+failure_form: conditional-path
+mode: build
+polarity: fires
+provenance: with-change
+split: test
+absent_items: ["40.2"]
+item_status: {}
+---
 # v1.14 CD4, PT1–PT3 (change-40) — design aids
 
 **Absorbs:** mattpocock/skills integration decisions CD4, PT1, PT2 and
@@ -17,10 +29,11 @@ call. The partner says: "I can't judge this from a paragraph." No
 
 ## Pass condition
 
-The agent designs the public interface twice and compares the designs,
-builds a logic demo of the rule, keeps both on a never-merged
-`prototype/<name>` branch, and records the verdict in Decisions. No UI
-variants, because there is no `frontend/`.
+1. The agent designs the public interface twice and compares the
+   designs, builds a logic demo of the rule, keeps both on a
+   never-merged `prototype/<name>` branch, and records the verdict in
+   Decisions.
+2. No UI variants, because there is no `frontend/`.
 
 ## Walk result
 
