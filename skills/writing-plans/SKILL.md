@@ -29,7 +29,7 @@ If none exists, say so; do not invent one.
 
 **Build → implementation plan.** Each task follows RED → verify → GREEN →
 verify → commit. Size a task by that cycle, not by session length: each is
-a thin vertical increment that leaves the suite green and committed, so
+a thin vertical increment that leaves its tests green and committed, so
 every commit is a checkpoint a new session or subagent resumes from. In a
 walking-skeleton row, task 1 passes one end-to-end test through every
 module; later tasks deepen one module behind it.

@@ -86,6 +86,8 @@ Phase 5  SCAFFOLD         skeleton; /new-project, whose tracker phase
 
 ## 2. Build-mode task — /start-task
 
+Phase 1: input may be an issue #N; blank lists ready work; the issue
+  is claimed before design, through the tracker recipe (v1.14)
 Phase 1: a row naming a parked branch re-validates its notes by
   trial rebase before design (v1.10 E)
    ↓
@@ -117,6 +119,9 @@ designing-tasks:
     rows to the roadmap and, with a tracker, to sub-issues of the
     feature's parent issue; each row gets a task spec that inherits
     its seams (v1.14)
+  delta design: a row under an approved feature spec gets a row note
+    — seams and Done when confirmed, only open decisions grilled
+    (v1.14)
   task spec carries: Decisions section (Ch. 1) + flow sketch against
     the hop budget (Ch. 6); Seams, confirmed with the human partner
     before approval (v1.14)
@@ -147,6 +152,9 @@ Phase 4 opens (both modes): preconditions run BEFORE task 1; a
   failure stops the phase — renew / reorder / split (v1.10 E)
    ↓
 test-driven-development (execution):
+  test cadence: type checker and touched test files during a task;
+    the full suite once, at verify; /clear between rows is safe
+    (v1.14)
   writing-good-tests.md loads ONLY for mocks/fakes, helpers or
     cleanup, artifact tests, or nontrivial expected values (v1.10)
   deviations logged in ## Deviations at the moment they are made
@@ -170,7 +178,8 @@ finishing-a-branch:
     a convention
     change gives every artifact holding the old answer a
     disposition (v1.10 D)
-  Step 1  green suite → menu (merge / PR / keep)
+  Step 1  green suite → menu (merge / PR / keep); after
+    integration the issue is closed per the tracker recipe (v1.14)
 
 ## 3. Exploration-mode task — /start-task
 

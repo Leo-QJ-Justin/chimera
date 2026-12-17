@@ -7,6 +7,15 @@ follows [SemVer](https://semver.org/).
 ## [Unreleased]
 
 ### Added
+- **`/start-task #N`:** with a tracker recipe, the input may be an issue;
+  a blank input lists ready work. The issue is claimed (assigned,
+  `in-progress`) before design and closed after integration.
+- **Delta design:** a row under an approved feature spec gets a row note
+  with only the decisions the feature spec left open, not a full task
+  spec.
+- **Test cadence:** the type checker and touched test files during a
+  task; the full suite once, at verify. TDD's Verify GREEN now says the
+  same. Walked in `change-43`.
 - **Breaking down work** (`designing-tasks/breaking-down.md`): one home
   for splitting a feature spec or a roadmap into vertical rows,
   expand-contract ordering for a shared-interface change, one grilling

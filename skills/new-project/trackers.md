@@ -24,7 +24,7 @@ another.
 | Publish a roadmap row | `gh issue create --title "<row outcome>" --label <task\|spike\|gate>,<ready\|blocked> --milestone "<phase>" --body "<row text; FRs; Depends on #N>"` |
 | Link a row to its feature | `gh api repos/<owner/repo>/issues/<parent>/sub_issues -F sub_issue_id=<id>`; `<id>` is the row issue's numeric `id`, from `gh api repos/<owner/repo>/issues/<N> --jq .id`, not its number |
 | List ready work | `gh issue list --label ready` |
-| Start a row | `gh issue edit <N> --add-label in-progress --remove-label ready` |
+| Start a row | `gh issue edit <N> --add-assignee @me --add-label in-progress --remove-label ready` |
 | Post the Deviations list at review | `gh issue comment <N> --body-file <file>` |
 | Close a row | `Closes #<N>` in the PR body; on merge, `gh issue edit <M> --add-label ready --remove-label blocked` for each row it unblocks |
 | Close a gate | `gh issue close <N> --comment "Go/no-go: <link to note>"`; then the same `gh issue edit` for each issue in the next milestone |
@@ -37,7 +37,7 @@ another.
 | Publish a roadmap row | `glab issue create --title "<row outcome>" --label <labels> --milestone "<phase>" --description "<row text>"` |
 | Link a row to its feature | a task list of row issues in the parent issue's description (epics need a paid tier) |
 | List ready work | `glab issue list --label ready` |
-| Start a row | `glab issue update <N> --label in-progress --unlabel ready` |
+| Start a row | `glab issue update <N> --assignee <you> --label in-progress --unlabel ready` |
 | Post the Deviations list at review | `glab issue note <N> -m "<list>"` |
 | Close a row | `Closes #<N>` in the merge request description; `glab issue update <M> --label ready --unlabel blocked` for each row it unblocks |
 | Close a gate | `glab issue note <N> -m "Go/no-go: <link>"` then `glab issue close <N>` |
@@ -72,7 +72,7 @@ blocked_by: []
 | Publish a roadmap row | write the next numbered file |
 | Link a row to its feature | set `parent:` to the feature issue's `id` |
 | List ready work | `grep -l "ready" project/issues/*.md` |
-| Start a row | change `ready` to `in-progress` in `labels:` |
+| Start a row | change `ready` to `in-progress` in `labels:`; add `assignee: <you>` |
 | Post the Deviations list at review | append a `## Review` section with the list |
 | Close a row | set `labels:` to `[<type>, closed]` and add the PR or commit link |
 | Close a gate | close it with a link to its go/no-go note; move dependents from `blocked` to `ready` |
