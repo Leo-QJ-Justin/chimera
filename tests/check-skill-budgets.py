@@ -61,7 +61,10 @@ FILE_BUDGETS = {
     "skills/start-task/SKILL.md": 900,
     "skills/retrospect/SKILL.md": 400,
     "skills/new-project/SKILL.md": 500,
-    "skills/new-project/trackers.md": 1000,
+    # trackers.md (v1.14 row 16): six wayfinding operations per tracker,
+    # ~430 words; loads only when Phase 4b or a recipe-less /wayfinding
+    # reads it.
+    "skills/new-project/trackers.md": 1450,
     "skills/grilling/SKILL.md": 400,
     "skills/triage/SKILL.md": 700,
     "skills/questionnaire/SKILL.md": 600,
@@ -70,6 +73,8 @@ FILE_BUDGETS = {
     # draft (worktree ownership, merge order, held rows, deadlock stop); the
     # fixes cost about 230 words. User-invoked, so it never sits in a bundle.
     "skills/run-feature/SKILL.md": 1250,
+    # wayfinding (v1.14 row 16): user-invoked; upstream wayfinder is ~2050.
+    "skills/wayfinding/SKILL.md": 1500,
     "skills/triage/triage-records.md": 600,
 }
 

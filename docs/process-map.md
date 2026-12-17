@@ -9,11 +9,32 @@
 > context-budget pass, which changed what loads rather than what the loop
 > does.
 
+## 0. Foggy efforts — /wayfinding (v1.14)
+
+More open decisions than one sitting settles, at genesis or mid-project:
+  chart: grill the destination (a feature spec, or the genesis set) →
+  breadth-first grilling for the open decisions; no fog = no map →
+  map issue (Destination, Notes, Decisions so far, Not yet specified,
+  Out of scope) + empty draft of the destination →
+  decision tickets as child issues (research / grilling / prototype /
+  chore), blocking wired in a second pass → research tickets resolved
+  by parallel subagents into project/research/
+  work: one ticket per session (research excepted): claim → resolve by
+  type, with the partner for grilling and prototype; facts another
+  person holds via /questionnaire → answer written into the draft and
+  committed → gist on the ticket, closed, indexed on the map → fog
+  graduates into tickets; a changed decision is a new ticket that
+  supersedes, never an edit
+  clear (no tickets, no fog): the draft is approved → feature spec via
+  the Scope Check path, or /design-project resumes and cites it;
+  nothing is built on the map
+
 ## 1. Project genesis — /design-project
 
 Phase 0  TYPE             project type; existing repo?; brainstorm/distill
 Phase 1  DISCOVER         brainstorm: problem, users, consumers, in
-                          grilling rounds (v1.14)
+                          grilling rounds; /wayfinding offered when
+                          the decisions outrun one sitting (v1.14)
    ↓
 Phase 1a DATA-CONTACT SPIKE   (Ch. 2) fires when a real corpus or
    artifact format exists, or a system the project runs against
@@ -106,7 +127,8 @@ designing-tasks:
   grilling rounds: every question whose prerequisites are settled,
     numbered, each with a recommendation "yes" accepts; facts looked
     up, only decisions asked; conflicting words challenged next
-    round; decisions written to the spec as they land (v1.14)
+    round; decisions written to the spec as they land; /wayfinding
+    offered when they outrun one sitting (v1.14)
   correctness-path heuristics and scope
     renegotiations are ASKED, never only recorded (Ch. 7); an
     accepted heuristic names an input it gets wrong (v1.10 A)

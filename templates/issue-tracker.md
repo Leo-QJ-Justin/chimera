@@ -26,6 +26,8 @@
 | `needs-triage` | Filed from outside the loop; not yet evaluated. | `/triage` |
 | `needs-info` | Waits on the reporter; the triage notes say for what. | `/triage` |
 | `wontfix` | Closed without work; the comment says why. | `/triage` |
+| `wayfinding:map` | A wayfinding map: the index of one foggy effort's decisions. | `/wayfinding` |
+| `wayfinding:<type>` | A decision ticket on a map: `research`, `grilling`, `prototype` or `chore`. Never carries row labels. | `/wayfinding` |
 
 Chimera's own words stay inside the loop: build mode is `task`,
 exploration mode is `spike`. A personal GitHub repository has no issue
@@ -39,6 +41,7 @@ types, so these are labels everywhere.
 | Roadmap phase | Milestone |
 | Feature (feature spec over several rows) | Parent issue; its rows are sub-issues |
 | Gate row | `gate` issue; the next milestone's issues are `blocked` by it |
+| Wayfinding map | `wayfinding:map` issue; its decision tickets are child issues |
 | Sprint | None: the roadmap is a queue |
 
 ## Operations
@@ -58,3 +61,9 @@ types, so these are labels everywhere.
 | Comment on an issue | {{command or steps}} |
 | Add or remove a label | {{command or steps}} |
 | Close as wontfix | {{command or steps}} |
+| Create a map | {{command or steps}} |
+| Add a ticket to a map | {{command or steps}} |
+| Block a ticket | {{command or steps}} |
+| List a map's frontier | {{command or steps}} |
+| Claim a ticket | {{command or steps}} |
+| Resolve a ticket | {{command or steps}} |

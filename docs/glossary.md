@@ -65,7 +65,10 @@ vocabulary.
 | **Task spec** | The record `designing-tasks` writes for a row with no feature spec above it. | bare "spec" where both occur |
 | **Plan task** | One step of an implementation plan; ends in one green commit. | task, where a row is meant |
 | **Integration branch** | `feature/<slug>`: where `/run-feature` merges a feature's reviewed rows; it reaches main as one PR. | |
-| **Frontier** | The rows whose Depends on rows have all merged, computed from the roadmap and the feature ledger. | ready queue |
+| **Frontier** | The units whose blockers are all done: under `/run-feature`, rows whose Depends on rows have merged; under `/wayfinding`, open unassigned tickets whose blockers are closed. | ready queue |
+| **Wayfinding map** | A `wayfinding:map` issue indexing one foggy effort: Destination, Notes, Decisions so far, Not yet specified, Out of scope. Each decision lives in the draft destination document, not on the map. Home: `skills/wayfinding`. | roadmap, for this |
+| **Decision ticket** | A child issue of a map holding one question; typed `research`, `grilling`, `prototype` or `chore`. It settles a decision, never ships code. | row, ticket, where a row is meant |
+| **Destination** | The document a map ends in: a feature spec, or the genesis set. | |
 | **Row note** | The short record of a row under an approved feature spec: the decisions the feature spec left open. Written by delta design. | task spec, for this |
 
 ### Issue tracker
