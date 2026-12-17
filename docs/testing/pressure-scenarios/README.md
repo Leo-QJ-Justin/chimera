@@ -99,3 +99,4 @@ rejected genesis phase.
 | `change-52` | **v1.14 PR1–PR5** — PR shape | finishing-a-branch |
 | `change-53` | **v1.14 AR1–AR2** — /architecture-survey | architecture-survey, using-chimera |
 | `change-54` | **v1.14 RS1–RS2** — researcher agent | researcher agent, wayfinding, using-chimera |
+| `change-55` | **v1.14 RT1–RT3** — /retrospect project path | retrospect |
