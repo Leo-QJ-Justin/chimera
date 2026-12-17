@@ -44,3 +44,7 @@ GREEN walker gaps, and what was done:
   apply; 4 to 6 do not.
 - Closing the parent when its last sub-issue closes, and posting
   Deviations to the issue at review → left for the review rows (19, 20).
+
+Amended before merge: a suite that takes under a minute also runs
+before each plan-task commit, so a regression is caught at the commit
+that caused it. The 9-minute suite in this scenario still runs once.

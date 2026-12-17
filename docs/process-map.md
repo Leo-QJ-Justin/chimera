@@ -153,8 +153,8 @@ Phase 4 opens (both modes): preconditions run BEFORE task 1; a
    ↓
 test-driven-development (execution):
   test cadence: type checker and touched test files during a task;
-    the full suite once, at verify; /clear between rows is safe
-    (v1.14)
+    the full suite before each commit when it takes under a minute,
+    else once, at verify; /clear between rows is safe (v1.14)
   writing-good-tests.md loads ONLY for mocks/fakes, helpers or
     cleanup, artifact tests, or nontrivial expected values (v1.10)
   deviations logged in ## Deviations at the moment they are made

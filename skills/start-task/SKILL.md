@@ -80,8 +80,9 @@ committed.
 
 Work the plan inline, one todo per plan task, following:
 - **Test cadence:** during a task, run the type checker and the test files
-  for the code it touches; the full suite runs once, in Phase 5. Each plan
-  task ends committed, so `/clear` between rows loses nothing: a new
+  for the code it touches. Before each plan task's commit, run the full
+  suite if it takes under a minute; a slower suite runs once, in Phase 5.
+  Each plan task ends committed, so `/clear` between rows loses nothing: a new
   session resumes from the plan file and `git log`.
 - Build → chimera:test-driven-development
 - Exploration → chimera:exploring-reproducibly

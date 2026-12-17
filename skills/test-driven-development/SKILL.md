@@ -90,7 +90,8 @@ other code, or "improve" beyond the test. YAGNI.
 Confirm:
 - Test passes
 - The test files for code you touched still pass; the type checker is
-  clean. The full suite runs once, at verify.
+  clean. The full suite runs before the commit when it takes under a
+  minute, else once, at verify.
 - Output pristine (no errors, warnings)
 
 **Test fails?** Fix code, not test.
