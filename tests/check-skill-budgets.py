@@ -192,6 +192,11 @@ FILE_BUDGETS = {
 # v1.14 rows 21-24 raised build 6450 -> 6500 and tabular-eda 8300 -> 8350:
 # using-chimera routes /architecture-survey, the researcher agent,
 # /handoff and /wait-what. Same ruling.
+# v1.14 row 26 lowered ceilings by ratchet: each cut kept by the
+# compression loop (docs/testing/compression-log.md) set its files and
+# both workflows to their new size. tabular-eda now also counts the
+# exploration siblings it loads; it rose 8,207 -> 8,318, under the
+# pre-loop 8,350.
 WORKFLOW_BUDGETS = {
     "build": (
         5962,

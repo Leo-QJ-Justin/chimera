@@ -7,6 +7,18 @@ follows [SemVer](https://semver.org/).
 ## [Unreleased]
 
 ### Changed
+- **Compression by a measured loop** (row 26): the words a build task
+  loads (L, weighted by how often each file loads) fell from 10,075 to
+  9,700 (3.7%) and the build bundle from 6,487 to 5,962 words, with
+  every guarded pass item still holding. Mode- and project-specific
+  text moved to Load-when siblings: `designing-tasks/features.md`
+  (feature spec, delta design) and `exploration.md` (research brief),
+  `writing-plans/exploration.md` (experiment plan),
+  `test-driven-development/ml-and-promotion.md` (ML scope, Promotion
+  Rule), `finishing-a-branch/exploration.md` (exploration review,
+  suite, menu, promotion line). Kept cuts ratcheted their ceilings
+  down. Method, baseline, every trial and its verdict:
+  `docs/testing/compression-log.md`.
 - **`/retrospect` project path** (RT1–RT3): the gate "would this bite
   a different project?" now routes a "no" to suggested project fixes by
   lesson type: a fact or preference to memory or CLAUDE.md; a
