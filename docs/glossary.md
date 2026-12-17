@@ -95,3 +95,20 @@ The labels and mapping are defined once, in `templates/issue-tracker.md`;
 | **Ruling** | A decision the controller makes without the partner, logged as `Ruling: what - why - cost if wrong`. Never for a must-ask item. | |
 | **Vertical slice** | A row or plan task that delivers one behavior through every module it needs, tested end to end. | horizontal layer, module-by-module rows |
 | **Walking skeleton** | Row 1: the thinnest input-to-output path through every module, tested end to end. ML: the whole pipeline on a sample, with a baseline. | |
+
+## Optimization
+
+Terms of `/optimize` and the scenario set in `docs/testing/pressure-scenarios/`.
+
+| Term | Meaning | Avoid |
+|---|---|---|
+| **Scenario** | One pressure-scenario file: tags, Setup, numbered pass condition. The unit of analysis: adding data means adding scenarios. | test case, eval |
+| **Item** | One numbered line of a scenario's pass condition; `06.2` is item 2 of scenario 06. Items in one scenario are correlated and never counted as independent. | assertion |
+| **Walk** | One fresh agent run of one scenario under one text version; the walker never sees the pass condition. | trial, where a walk is meant |
+| **Observation** | One item's verdict on one walk: HOLD, FAIL or UNCLEAR, from a blind scorer. | |
+| **Arm** | The text version a walk used in a comparison: `baseline` or `candidate`. | |
+| **Split** | A scenario's role: `train` (proposer and screen), `validation` (guard), `test` (read once per run). Fixed in front matter by a seeded, surface-stratified draw. | |
+| **Trial** | One edit to instruction text, screened, guarded, then kept or reverted. | experiment, where one trial is meant |
+| **Run** | One `/optimize` invocation: one run file, one branch, one objective. | |
+| **L** | Load-weighted words per task: Σ weight × words over the files a weights file lists. | token count |
+| **Guard** | The keep-or-revert decision on validation walks: rule a per item, rule b on the paired scenario difference against the margin. | |

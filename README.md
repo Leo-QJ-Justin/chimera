@@ -66,7 +66,7 @@ acceptance criteria. Spike code is never merged.
   (grain, immutability, corrections, consumers, acceptance locked into a
   TRD before the PRD), `wizard` (a bash script that walks your partner
   through steps only they can do: dashboard clicks, tokens, CI secrets)
-- **13 entry points** — user-invoked skills, never auto-loaded:
+- **14 entry points** — user-invoked skills, never auto-loaded:
   `/design-project`, `/start-task`, `/new-project`, `/retrospect` (the
   learning loop: friction events → quality gate → improvement spec),
   `/grilling` (numbered question rounds on any plan, nothing saved),
@@ -83,7 +83,9 @@ acceptance criteria. Spike code is never merged.
   a reply that did not land: diagnosed, then repaired with context,
   defined words and one example), `/ask-chimera` (where am I in the
   loop and what comes next, answered from the process map and the
-  project's state).
+  project's state), `/optimize` (edit skill text in a measured loop:
+  one edit per trial, kept only when blind-scored scenario walks hold,
+  a held-out test set read once).
   Plugin skills are namespaced on Claude Code and VS Code
   (`/chimera:start-task`) and bare on Copilot CLI (`/start-task`)
 - **4 agents** — `code-reviewer` (read-only on the working tree;
