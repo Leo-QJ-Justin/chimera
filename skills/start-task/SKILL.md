@@ -1,7 +1,7 @@
 ---
 name: start-task
 description: Start one task through the chimera loop - design, plan, execute, verify, review, finish
-argument-hint: "[task description | roadmap row reference | blank to pick from roadmap]"
+argument-hint: "[task description | roadmap row reference | issue #N | blank to pick]"
 disable-model-invocation: true
 ---
 
@@ -34,8 +34,13 @@ consent. If not in a git repository, stop: "Run /new-project first."
 
 ## Phase 1 — MODE
 
-If the input references a `project/roadmap.md` row, read the mode from the
-row. Otherwise ask:
+**Issue tracker:** where `project/issue-tracker.md` exists, use its
+recipes. An input `#N` names the issue: read it, and its roadmap row. A
+blank input lists ready work and asks which to take. Claim the issue
+with "Start a row" before design.
+
+If the input references a `project/roadmap.md` row or an issue, read the
+mode from the row or the issue's `task`/`spike` label. Otherwise ask:
 
 > "Is this producing code we'll keep (build), or an answer we'll act on
 > (exploration)?"
@@ -52,8 +57,9 @@ the split describes the tree at the split; every merge since has moved it.
 
 ## Phase 2 — DESIGN
 
-Invoke chimera:designing-tasks. Output: committed spec (build) or research
-brief (exploration) in `project/specs/`. If the task came from the roadmap,
+Invoke chimera:designing-tasks. Output: committed task spec (build),
+research brief (exploration), or row note (a row under an approved
+feature spec) in `project/specs/`. If the task came from the roadmap,
 the spec references its row. Do not proceed without your human partner's
 approval of the spec.
 
@@ -73,6 +79,11 @@ inside the task that needs it is found dead with every earlier task already
 committed.
 
 Work the plan inline, one todo per plan task, following:
+- **Test cadence:** during a task, run the type checker and the test files
+  for the code it touches. Before each plan task's commit, run the full
+  suite if it takes under a minute; a slower suite runs once, in Phase 5.
+  Each plan task ends committed, so `/clear` between rows loses nothing: a new
+  session resumes from the plan file and `git log`.
 - Build → chimera:test-driven-development
 - Exploration → chimera:exploring-reproducibly
 
@@ -93,7 +104,8 @@ output. Exploration: clean rerun reproduces the findings numbers.
 ## Phase 6 — FINISH
 
 Invoke chimera:finishing-a-branch (its Step 0 runs the one review pass).
-After integration: if `project/roadmap.md` exists, update this task's row
+After integration: close the issue per the tracker recipe, where one
+exists. If `project/roadmap.md` exists, update this task's row
 status and add any newly-created rows (e.g., a promotion task) — a new
 row names its outcome, never its method: the comparator, the metric
 shape and the file layout stay the design phase's to propose, and where

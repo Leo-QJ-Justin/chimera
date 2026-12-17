@@ -62,8 +62,9 @@ vocabulary.
 | **Feature** | One capability that spans several roadmap rows. | epic |
 | **Feature spec** | The record of a feature: problem, solution, new FRs, seams, decisions, rows. Template: `templates/feature-spec.md`. | PRD, for this |
 | **Row** | One roadmap entry: one branch, one PR, one task spec (or brief). | ticket, story |
-| **Task spec** | The record `designing-tasks` writes for one row; inherits a feature spec's seams and decisions when one exists. | bare "spec" where both occur |
+| **Task spec** | The record `designing-tasks` writes for a row with no feature spec above it. | bare "spec" where both occur |
 | **Plan task** | One step of an implementation plan; ends in one green commit. | task, where a row is meant |
+| **Row note** | The short record of a row under an approved feature spec: the decisions the feature spec left open. Written by delta design. | task spec, for this |
 
 ### Issue tracker
 

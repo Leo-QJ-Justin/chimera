@@ -28,9 +28,9 @@ ROOT = Path(__file__).resolve().parents[1]
 # without ever having said anything.
 FILE_BUDGETS = {
     "skills/using-chimera/SKILL.md": 500,
-    "skills/designing-tasks/SKILL.md": 1600,
+    "skills/designing-tasks/SKILL.md": 1650,
     "skills/writing-plans/SKILL.md": 1050,
-    "skills/test-driven-development/SKILL.md": 1050,
+    "skills/test-driven-development/SKILL.md": 1100,
     "skills/verifying-before-done/SKILL.md": 750,
     "skills/finishing-a-branch/SKILL.md": 1250,
     "skills/debugging-systematically/SKILL.md": 1050,
@@ -58,7 +58,7 @@ FILE_BUDGETS = {
     # Entry points: user-invoked only (disable-model-invocation), so they load
     # on the /command and never sit in a bundle.
     "skills/design-project/SKILL.md": 2650,
-    "skills/start-task/SKILL.md": 800,
+    "skills/start-task/SKILL.md": 900,
     "skills/retrospect/SKILL.md": 400,
     "skills/new-project/SKILL.md": 500,
     "skills/new-project/trackers.md": 800,
@@ -123,6 +123,13 @@ FILE_BUDGETS = {
 # point to the new designing-tasks/breaking-down.md, which drafts rows,
 # quizzes their size and edges, and publishes them to the tracker.
 # Same ruling.
+#
+# v1.14 row 11 raised three more (designing-tasks 1600 -> 1650,
+# test-driven-development 1050 -> 1100, start-task 800 -> 900):
+# /start-task takes an issue #N and claims and closes it through the
+# tracker recipe, a row under a feature spec gets delta design and a row
+# note, and the test cadence (touched tests while working, the full suite
+# once at verify) is written where execution reads it. Same ruling.
 WORKFLOW_BUDGETS = {
     "build": (
         6150,

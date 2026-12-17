@@ -125,8 +125,14 @@ task spec. Split it into rows per
 [breaking-down.md](breaking-down.md). On approval, copy its FRs into
 `project/requirements.md` and its rows into `project/roadmap.md`, and
 publish them per breaking-down.md where a tracker exists; each
-row then gets its own task spec, which inherits the feature's seams and
-decisions and cites the feature spec in its header.
+row then gets delta design.
+
+**Delta design:** a row under an approved feature spec gets a row note,
+not a full task spec: it inherits the feature's seams and decisions.
+Steps 1, 3, 7 and 8 apply; steps 4 to 6 do not, because the feature spec
+chose the approach. Confirm the row's seams and Done when lines; grill
+only the decisions it left open; write them as Decisions in
+`project/specs/YYYY-MM-DD-<row>-note.md`, which cites the feature spec.
 
 ## Decisions That Are the Human's Call
 

@@ -53,7 +53,7 @@ A process notebook's stage outputs are acceptance criteria in the same way
 ## Red-Green-Refactor
 
 RED (write failing test) → Verify RED (watch it fail, for the right reason)
-→ GREEN (minimal code) → Verify GREEN (all tests pass, output pristine) →
+→ GREEN (minimal code) → Verify GREEN (touched tests pass, output pristine) →
 REFACTOR (stay green) → repeat.
 
 ### RED - Write Failing Test
@@ -89,7 +89,9 @@ other code, or "improve" beyond the test. YAGNI.
 
 Confirm:
 - Test passes
-- Other tests still pass
+- The test files for code you touched still pass; the type checker is
+  clean. The full suite runs before the commit when it takes under a
+  minute, else once, at verify.
 - Output pristine (no errors, warnings)
 
 **Test fails?** Fix code, not test.

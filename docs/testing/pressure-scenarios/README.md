@@ -87,3 +87,4 @@ rejected genesis phase.
 | `change-40` | **v1.14 CD4, PT1–PT3** — design aids | designing-tasks |
 | `change-41` | **v1.14 S1–S8** — the issue tracker recipe | new-project, issue-tracker template |
 | `change-42` | **v1.14 K1, K2** — breaking down work and publishing rows | designing-tasks, design-project |
+| `change-43` | **v1.14 I1–I3** — /start-task #N, delta design, test cadence | start-task, designing-tasks, test-driven-development |
