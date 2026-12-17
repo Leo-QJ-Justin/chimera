@@ -63,7 +63,7 @@ Match the form to the observed failure:
 | Agent knows the rule but rationalizes past it (discipline) | Iron Law + spirit-vs-letter clamp + rationalization table + red flags |
 | Output is the wrong shape | **Positive recipe**: state what the output IS — its parts, in order. No prohibition lists |
 | Agent omits an element | Required slot in a template ("a plan without a stopping rule is incomplete") |
-| Behavior should differ by situation | Conditional keyed to an observable predicate ("if `docs/system-design.md` exists…") |
+| Behavior should differ by situation | Conditional keyed to an observable predicate ("if `project/design.md` exists…") |
 
 Avoid nuance clauses that reopen negotiation and exemption clauses that do
 not scope reliably.

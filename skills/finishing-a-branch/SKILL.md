@@ -102,7 +102,7 @@ Which option?
 
 ```
 Analysis complete and reviewed. Findings and decision are recorded in
-docs/findings/<file>. What would you like to do?
+project/findings/<file>. What would you like to do?
 
 1. Merge the findings doc to <base-branch>; archive the experiment code on
    this branch (not merged - see the promotion rule)
@@ -134,7 +134,7 @@ investigate — nothing is pushed, the merge is recoverable.
 
 Once green: clean up worktree (Step 6), then `git branch -d <branch>`.
 **Exploration:** if a promotion was decided, add the promotion task to
-`docs/roadmap.md` before deleting the branch. Update the roadmap row status.
+`project/roadmap.md` before deleting the branch. Update the roadmap row status.
 
 ### Option 2: Push and Create PR
 

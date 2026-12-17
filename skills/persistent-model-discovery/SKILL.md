@@ -57,7 +57,7 @@ human partner, never inferred:
 
 ## Deliverable
 
-`docs/technical-requirements.md` (TRD), answering:
+`project/technical-requirements.md` (TRD), answering:
 
 1. What is the persistent model? (ER sketch, grain, primary keys.)
 2. What is the immutability policy? (What never changes, why, where.)
@@ -76,6 +76,6 @@ writing.
 
 The TRD is the persistent model's one home. To keep the ADR index
 complete, Phase 2 records a one-line Tier-1 ADR: "Persistent model per
-`docs/technical-requirements.md`; reversal cost: schema migration with
+`project/technical-requirements.md`; reversal cost: schema migration with
 data backfill." One home for the design, one pointer in the decision
 index; never two competing homes.

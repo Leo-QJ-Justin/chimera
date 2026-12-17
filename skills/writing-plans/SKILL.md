@@ -32,7 +32,7 @@ verify → commit.
 
 **Exploration → experiment plan:**
 1. Data prep (snapshot to pin, with how it will be fingerprinted)
-2. Baseline (the dumb thing to beat; from `docs/prd.md` if present)
+2. Baseline (the dumb thing to beat; from `project/requirements.md` if present)
 3. Experiments, in order, each with: what varies, what's measured
 4. Evaluation and guard metrics from the brief
 5. **Stopping rule (mandatory):** "if <metric> improves less than <X> after
@@ -53,7 +53,7 @@ Every plan MUST start with:
 > and git log over conversation memory.
 
 **Mode:** build | exploration
-**Spec:** docs/specs/<the approved spec/brief this implements>
+**Spec:** project/specs/<the approved spec/brief this implements>
 **Goal:** [one sentence]
 
 ## Global Constraints

@@ -99,7 +99,7 @@ Commitments come in three kinds:
    pilot commits to supporting; what is deferred, with its trigger.
 3. **The persistent model** — when its trigger fires, invoke
    chimera:persistent-model-discovery and produce
-   `docs/technical-requirements.md`. Untriggered: one line in the PRD
+   `project/technical-requirements.md`. Untriggered: one line in the PRD
    ("Persistence: mutable state, single user, resets acceptable"), no
    file.
 
@@ -127,7 +127,7 @@ them.
 
 ## Phase 1c — PRD
 
-Fill the type-matched PRD template into `docs/prd.md`, written against
+Fill the type-matched PRD template into `project/requirements.md`, written against
 the Phase 1a brief and the Phase 1b commitments:
 
 - Application → `${CLAUDE_PLUGIN_ROOT}/templates/prd-app.md`
@@ -161,13 +161,13 @@ carry equal weight for the next reader.
    section cites exists in Phase 1b's output; no FR contradicts a
    commitment. Run this in the same pass as the ID check.
 
-**Approval gate:** your human partner approves `docs/prd.md` before
+**Approval gate:** your human partner approves `project/requirements.md` before
 Phase 2.
 
 ## Phase 2 — ARCHITECTURE
 
 Tradeoff discussion. Every decision records pros / cons / alternatives /
-decision, saved as ADRs in `docs/adr/NNN-<slug>.md`.
+decision, saved as ADRs in `project/adr/NNN-<slug>.md`.
 
 - Application: stack, module boundaries, integrations, hosting.
 - ML/data: data stack, pipeline orchestration, batch vs streaming, serving,
@@ -207,8 +207,8 @@ technology choices go in **one table ADR**, one row each, not one file
 each; and deliberate shortcuts go in a **debt register ADR**, reviewed at
 every gate row.
 
-When `docs/technical-requirements.md` exists, record a one-line Tier-1
-ADR: "Persistent model per `docs/technical-requirements.md`; reversal
+When `project/technical-requirements.md` exists, record a one-line Tier-1
+ADR: "Persistent model per `project/technical-requirements.md`; reversal
 cost: schema migration with data backfill." The persistent model is one
 interlocking design and the TRD is its one home; the ADR is the pointer
 that keeps the decision index complete — never two competing homes.
@@ -234,7 +234,7 @@ over-engineering today and correct at ten times the scale.
 ## Phase 3 — SYSTEM DESIGN
 
 Fill `${CLAUDE_PLUGIN_ROOT}/templates/system-design.md` into
-`docs/system-design.md`: the Concepts table, the module table, use
+`project/design.md`: the Concepts table, the module table, use
 cases (application and hybrid), external interfaces, data flow, repo
 layout, risks, open questions.
 
@@ -277,7 +277,7 @@ consumers match the TRD verbatim.
 
 ## Phase 4 — ROADMAP
 
-Derive `docs/roadmap.md`:
+Derive `project/roadmap.md`:
 
 ```markdown
 # Roadmap
@@ -300,7 +300,7 @@ carry `-`; an exploration task answers a question rather than delivering
 a capability, and citing an FR there is false precision.
 
 **Gate rows** sit after the rows they gate. Each is an exploration row
-whose deliverable is a written go/no-go note in `docs/`, naming what was
+whose deliverable is a written go/no-go note in `project/findings/`, naming what was
 checked and what the result permits. A gate with no written note did not
 happen. The two footer lines cost three lines and answer the questions
 every session opens with: what is blocking, and what can run now.
@@ -338,7 +338,7 @@ in Phase 3.
 
 Then invoke `/new-project` (it will detect the existing docs and fill the
 project CLAUDE.md from them). If the repo already existed, just commit the
-genesis docs: `git add docs/ && git commit -m "docs: project genesis - prd,
+genesis docs: `git add project/ && git commit -m "docs: project genesis - prd,
 architecture, system design, roadmap"`.
 
 Close by pointing at the first roadmap row: "Genesis complete. Start with

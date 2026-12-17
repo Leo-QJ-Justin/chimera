@@ -63,7 +63,7 @@ as production.
      are the evidence;
    - writes each stage output for one fixed input to
      `tests/fixtures/<topic>/`, with any recorded external responses.
-4. Write the conclusions to `docs/findings/YYYY-MM-DD-<topic>.md`.
+4. Write the conclusions to `project/findings/YYYY-MM-DD-<topic>.md`.
 5. For each premise that the notebook cannot settle (no access yet, no
    container runtime), record an open live check.
 

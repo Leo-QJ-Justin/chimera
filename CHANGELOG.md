@@ -4,6 +4,24 @@ All notable changes to chimera are documented here. Format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versioning
 follows [SemVer](https://semver.org/).
 
+## [Unreleased]
+
+### Changed
+- **Project records live in `project/`.** Skills, templates and the
+  process map write the PRD to `project/requirements.md`, the system
+  design to `project/design.md`, the TRD to
+  `project/technical-requirements.md`, and the roadmap, specs, ADRs and
+  findings under `project/`, matching the Repo Template. `/new-project`
+  creates `project/specs`, `project/findings` and `project/adr`.
+  A project that already keeps its records in `docs/` keeps those paths
+  (`using-chimera`, Precedence). The Repo Template's `CLAUDE.md` path
+  mapping is removed.
+- **Repo Template knows three more record folders:** `research/`
+  (knowledge gathered from outside), `issues/` (local tracker) and
+  `out-of-scope/` (rejected requests). The layout check refuses them
+  inside `docs/`, and sends a stray `research/` or `knowledge/` folder to
+  `project/research/` instead of `project/findings/`.
+
 ## [1.13.0] - 2026-12-13
 
 Process notebooks and application shape. A build task that depends on an

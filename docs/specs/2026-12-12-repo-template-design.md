@@ -52,6 +52,9 @@ also hosts a Sphinx site. Three causes:
   2026-12-12.
 - Chimera skills still name `docs/specs/`, `docs/findings/` and `docs/adr/`. Until they read a
   declared records root, the template's `CLAUDE.md` maps those paths to `project/`.
+  Amended 2026-12-17: skills now name `project/` paths directly and the mapping is gone;
+  `using-chimera` keeps `docs/` for projects that already hold their records there. This
+  replaces follow-up 1.
 
 ## Follow-ups (not in this change)
 

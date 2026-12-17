@@ -19,8 +19,7 @@ turns out wrong for the situation, you don't have to follow it through.
 Announce "Using [skill] to [purpose]". If a skill has a checklist, create a
 todo per item.
 
-(If you were dispatched as a subagent to execute a specific task, ignore
-this skill.)
+(A subagent dispatched for a specific task ignores this skill.)
 
 ## Routing
 
@@ -57,4 +56,5 @@ Process skills come first; they set the approach.
 
 User instructions (CLAUDE.md, direct requests) > chimera skills > defaults.
 Direct-on-main docs/chore edits need no ceremony - discipline is opt-in by
-entering the loop, and strict once inside.
+entering the loop, and strict once inside. Records live in `project/`, or
+in `docs/` where a project already keeps them.

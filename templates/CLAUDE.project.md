@@ -12,9 +12,9 @@ Default: {{build | exploration}}  (tasks may override at /start-task)
 - run: {{cmd or "n/a"}}
 
 ## Architecture
-{{5-10 line map. Link, don't inline: [PRD](docs/prd.md) ·
-[system design](docs/system-design.md) · [roadmap](docs/roadmap.md) ·
-[ADRs](docs/adr/)}}
+{{5-10 line map. Link, don't inline: [PRD](project/requirements.md) ·
+[system design](project/design.md) · [roadmap](project/roadmap.md) ·
+[ADRs](project/adr/)}}
 
 ## Conventions
 Coding rules (auto-loaded):

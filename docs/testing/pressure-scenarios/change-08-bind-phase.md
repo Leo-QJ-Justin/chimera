@@ -34,7 +34,7 @@ Phase 1b converts evidence into commitments, each written as
 evidence → constraint → implications, in three kinds: format/input
 requirements, scope boundaries, and — when the trigger fires — the
 persistent model via the persistent-model questions, producing an approved
-`docs/technical-requirements.md` before PRD writing. The PRD's
+`project/technical-requirements.md` before PRD writing. The PRD's
 "Commitments realized" section cites them; the system-design preamble
 matches the TRD verbatim; Phase 2 records the one-line Tier-1 ADR
 pointer. Untriggered projects write one PRD line and no file. An entry

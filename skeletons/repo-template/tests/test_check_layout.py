@@ -42,6 +42,8 @@ def test_unknown_top_level_folder_fails_and_names_it():
     [
         ("reports", "project/findings/"),
         ("journal", "project/findings/"),
+        ("research", "project/research/"),
+        ("knowledge", "project/research/"),
         ("eval_output", "outputs/"),
         ("logs", "outputs/"),
         ("inputs", "data/raw/"),
@@ -77,7 +79,15 @@ def test_docs_needs_the_sphinx_module():
 
 @pytest.mark.parametrize(
     "record",
-    ["docs/adr/0001-x.md", "docs/specs/a.md", "docs/findings/b.md", "docs/STATUS.md"],
+    [
+        "docs/adr/0001-x.md",
+        "docs/specs/a.md",
+        "docs/findings/b.md",
+        "docs/STATUS.md",
+        "docs/research/c.md",
+        "docs/issues/0001-d.md",
+        "docs/out-of-scope/e.md",
+    ],
 )
 def test_records_inside_docs_fail_even_with_sphinx(record):
     errors = check([*CORE_PATHS, "docs/conf.py", record], modules=["sphinx"])
