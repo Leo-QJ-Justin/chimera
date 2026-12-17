@@ -7,6 +7,16 @@ follows [SemVer](https://semver.org/).
 ## [Unreleased]
 
 ### Added
+- **TDD named failures and the dependency table** (TD1, CD1, CD3): TDD
+  names horizontal slicing and the tautological test, each with its
+  tell. `writing-good-tests.md` loads for any call to a database,
+  service or third-party API and picks the double by what sits at the
+  far end: in-process (none), local-substitutable (a local instance of
+  the same engine), remote but owned (an in-memory fake behind a port),
+  true external (a mock adapter from a recorded response); mock drift is
+  named. The coding rules gain the deletion test, "one adapter is a
+  hypothetical seam", and accept-dependencies / return-results. Walked
+  in `change-49`.
 - **`/wayfinding`**: for an effort with more open decisions than one
   sitting settles. `/wayfinding <idea>` grills the destination (a
   feature spec or the genesis set) and charts a map issue with decision

@@ -10,6 +10,10 @@ owns, or a second caller. A layer that only forwards its arguments gets
 inlined. Never extract a step only to shorten its caller: readability
 is the number of places a reader must visit, not function length.
 
+The deletion test: imagine the layer deleted. If its complexity
+vanishes, it only forwarded; inline it. If the complexity reappears in
+each of its callers, it pays rent.
+
 ## Duplicate horizontally, never vertically
 
 Near-identical sibling units - peer classes, one file per family - are
@@ -101,7 +105,16 @@ tightly coupled lifecycle steps together. Never create a module only
 to spread lines across files.
 
 A **seam** is a module interface where tests observe behavior or swap
-implementations without reaching inside.
+implementations without reaching inside. One adapter behind a seam is a
+hypothetical seam; two (production and test, or two real backends) make
+it real. Add a port only when the second adapter exists: a remote
+service's in-memory fake or a vendor's mock adapter counts; a database
+with a local test instance needs none.
+
+Code is testable at its seams when it accepts its dependencies instead
+of constructing them, and returns results instead of mutating its
+inputs: `discount(cart) -> Discount`, not `apply_discount(cart)` that
+edits `cart.total`.
 
 ## Declaration over inheritance
 
@@ -143,7 +156,8 @@ changes nothing is worse than no switch at all.
 ## Before calling it done
 
 - [ ] Every layer owns behavior, a transaction or an invariant, or has a
-      second caller.
+      second caller; it passes the deletion test.
+- [ ] Every port has two adapters, or a test that needs the second.
 - [ ] No second mechanism for a job that already has one.
 - [ ] Behavior-determining attributes are declared in the concrete class.
 - [ ] Orchestrators contain no domain branches.
