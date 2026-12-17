@@ -48,6 +48,15 @@ follows [SemVer](https://semver.org/).
   findings entry is offered. Walked in `change-50`.
 
 ### Added
+- **`/handoff` and `/wait-what`** (HO1, HO2, WW1, WW2): `/handoff`
+  reads the repository state, writes Next / Where we are / Records /
+  Open / Load with a timestamp and a recheck warning, points to records
+  instead of copying them, searches for secrets, and saves to the work's
+  issue on the partner's yes or to `plans/handoff-<branch>.md`.
+  `/wait-what` diagnoses an unclear reply by explaining-clearly's eight
+  causes and re-pitches it: where we are, the point, defined words, one
+  real example, the assumption, about three items, nothing new decided;
+  `/wait-what simpler` uses an outside analogy. Walked in `change-56`.
 - **`researcher` agent** (RS1, RS2): answers one question from primary
   sources for the decision it feeds, in the background and alone (it
   never dispatches another agent). Every claim is cited and labelled
