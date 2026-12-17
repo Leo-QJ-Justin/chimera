@@ -7,6 +7,14 @@ follows [SemVer](https://semver.org/).
 ## [Unreleased]
 
 ### Added
+- **Issue tracker recipe:** `/new-project` Phase 4b picks the tracker
+  from the git remote (GitHub, GitLab, a described tool such as Jira, or
+  local markdown in `project/issues/`) and writes
+  `project/issue-tracker.md` from the new template: labels (`task`,
+  `spike`, `bug`, `gate`, `ready`, `in-progress`, `blocked`), the
+  mapping (phase → milestone, feature → parent issue, gate → blocking
+  issue), and one recipe per operation. Remote labels are created only
+  on the partner's yes. Walked in `change-41`.
 - **Design aids** (`designing-tasks/design-aids.md`, loaded on demand):
   design it twice for a public, hard-to-change interface; a logic demo
   (pure module plus a double-click HTML page) for a rule the partner

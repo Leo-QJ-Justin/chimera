@@ -59,7 +59,8 @@ FILE_BUDGETS = {
     "skills/design-project/SKILL.md": 2600,
     "skills/start-task/SKILL.md": 800,
     "skills/retrospect/SKILL.md": 400,
-    "skills/new-project/SKILL.md": 400,
+    "skills/new-project/SKILL.md": 500,
+    "skills/new-project/trackers.md": 800,
     "skills/grilling/SKILL.md": 400,
 }
 
@@ -111,6 +112,10 @@ FILE_BUDGETS = {
 # v1.14 row 8 raised designing-tasks 1500 -> 1550 for the Step 4 pointer
 # to the new design-aids.md sibling (design it twice, logic demo, show
 # it, prototype branch). Same ruling.
+#
+# v1.14 row 9 raised new-project 400 -> 500 for Phase 4b, which writes
+# project/issue-tracker.md; per-tracker recipes live in the new
+# new-project/trackers.md sibling. Same ruling.
 WORKFLOW_BUDGETS = {
     "build": (
         6050,

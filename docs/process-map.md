@@ -74,7 +74,11 @@ Phase 4  ROADMAP          queue of rows; gate rows; Realizes column;
                           skeleton through every module (ML: the whole
                           pipeline on a sample, with a baseline), each
                           later row one behavior (v1.14)
-Phase 5  SCAFFOLD         skeleton; /new-project; commit genesis
+Phase 5  SCAFFOLD         skeleton; /new-project, whose tracker phase
+                          picks the tracker from the git remote and
+                          writes project/issue-tracker.md: labels,
+                          mapping, one recipe per operation (v1.14);
+                          commit genesis
 
 ## 2. Build-mode task — /start-task
 
