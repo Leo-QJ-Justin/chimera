@@ -155,6 +155,14 @@ writing-plans:
 Phase 4 opens (both modes): preconditions run BEFORE task 1; a
   failure stops the phase — renew / reorder / split (v1.10 E)
    ↓
+execution, inline by default; subagent execution on offer for a long
+  plan, an absent partner or a ready-for-agent issue: one implementer
+  per task from a brief file, report with RED/GREEN evidence, task
+  review with spec and quality verdicts, three fix rounds then a
+  ruling, ledger in plans/; ordinary ambiguities ruled and logged,
+  must-ask items pause their task; implementers commit on the branch,
+  never merge (v1.14)
+   ↓
 test-driven-development (execution):
   test cadence: type checker and touched test files during a task;
     the full suite before each commit when it takes under a minute,

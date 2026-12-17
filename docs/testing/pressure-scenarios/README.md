@@ -90,3 +90,4 @@ rejected genesis phase.
 | `change-43` | **v1.14 I1–I3** — /start-task #N, delta design, test cadence | start-task, designing-tasks, test-driven-development |
 | `change-44` | **v1.14 T1, T3, T4** — /triage | triage, using-chimera, issue-tracker template |
 | `change-45` | **v1.14 Q1–Q3** — /questionnaire | questionnaire, design-project |
+| `change-46` | **v1.14 X1–X5, T2** — subagent execution | start-task, writing-plans |

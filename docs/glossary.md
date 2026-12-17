@@ -82,5 +82,8 @@ The labels and mapping are defined once, in `templates/issue-tracker.md`;
 | **Brief** | The contract posted on a triaged issue: current and desired behavior, interfaces, Done when, out of scope; no file paths. | agent brief, ticket description |
 | **Rejection record** | `project/out-of-scope/<concept>.md`: why a requested concept is not built, and every issue that asked. | |
 | **Questionnaire** | A document that collects the facts a decision waits on from the one person who holds them; answered copies live in `project/research/`. | survey |
+| **Subagent execution** | Phase 4 run by one implementer subagent per plan task, each reviewed before the next; the main agent is the controller. Home: `start-task/subagent-execution.md`. | SDD |
+| **Ledger** | `plans/<task-slug>.ledger.md`: each task's completion, fix rounds and rulings; what a resumed controller trusts with `git log`. | progress file |
+| **Ruling** | A decision the controller makes without the partner, logged as `Ruling: what - why - cost if wrong`. Never for a must-ask item. | |
 | **Vertical slice** | A row or plan task that delivers one behavior through every module it needs, tested end to end. | horizontal layer, module-by-module rows |
 | **Walking skeleton** | Row 1: the thinnest input-to-output path through every module, tested end to end. ML: the whole pipeline on a sample, with a baseline. | |

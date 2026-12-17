@@ -65,6 +65,7 @@ FILE_BUDGETS = {
     "skills/grilling/SKILL.md": 400,
     "skills/triage/SKILL.md": 700,
     "skills/questionnaire/SKILL.md": 600,
+    "skills/start-task/subagent-execution.md": 1100,
     "skills/triage/triage-records.md": 600,
 }
 
@@ -139,9 +140,14 @@ FILE_BUDGETS = {
 # The build bundle absorbs the routing row inside its 6150. Same ruling.
 # Row 13 raised trackers.md 900 -> 1000 for the "Create an issue" recipe
 # that /questionnaire uses.
+#
+# v1.14 row 14 raised build 6150 -> 6250 and tabular-eda 8100 -> 8200:
+# /start-task and writing-plans offer subagent execution, whose
+# procedure lives in the new start-task/subagent-execution.md sibling.
+# Same ruling.
 WORKFLOW_BUDGETS = {
     "build": (
-        6150,
+        6250,
         (
             "skills/using-chimera/SKILL.md",
             "skills/designing-tasks/SKILL.md",
@@ -152,7 +158,7 @@ WORKFLOW_BUDGETS = {
         ),
     ),
     "tabular-eda": (
-        8100,
+        8200,
         (
             "skills/using-chimera/SKILL.md",
             "skills/designing-tasks/SKILL.md",

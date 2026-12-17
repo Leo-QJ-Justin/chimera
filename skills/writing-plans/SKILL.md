@@ -175,5 +175,6 @@ Fix inline. No re-review.
 
 ## Handoff
 
-Announce readiness; `/start-task` Phase 4 executes it in this session.
-Subagents do not implement or commit.
+Announce readiness; `/start-task` Phase 4 executes it in this session,
+inline or by subagents. Mark tasks that share no file, so subagents may
+run them in parallel.

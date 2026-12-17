@@ -5,8 +5,9 @@
   refactor, test, chore, build.
 - Never include "Co-Authored-By" or tool-generated footers in commits or
   PR bodies.
-- Subagents MUST NOT commit. The main agent reviews subagent work, then
-  commits.
+- Nothing reaches main without review. A subagent may commit on its own
+  task branch; the main agent reviews its work, and only a reviewed
+  branch merges.
 - Feature work and multi-file changes happen on branches - enter via
   /start-task, never directly on main. (Docs and small chores on main are
   fine.)

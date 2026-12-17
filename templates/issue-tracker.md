@@ -20,6 +20,7 @@
 | `bug` | A defect found after merge. | whoever files it, or `/triage` |
 | `gate` | A gate row: a go/no-go note decides the next milestone. | Publish a roadmap row |
 | `ready` | Its dependencies are done; anyone may start it. | Publish a roadmap row, Close a row, Close a gate, `/triage` |
+| `ready-for-agent` | Its task spec or row note is approved, so subagent execution may run it unattended. | your human partner |
 | `in-progress` | A branch exists for it. | Start a row |
 | `blocked` | It waits on another issue, named in its body. | Publish a roadmap row |
 | `needs-triage` | Filed from outside the loop; not yet evaluated. | `/triage` |

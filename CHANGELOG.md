@@ -7,6 +7,13 @@ follows [SemVer](https://semver.org/).
 ## [Unreleased]
 
 ### Added
+- **Subagent execution** (`start-task/subagent-execution.md`): an
+  option in `/start-task` Phase 4, offered for a long plan, an absent
+  partner or a `ready-for-agent` issue. One implementer per task from a
+  brief file, a report with RED/GREEN evidence, a task review with spec
+  and quality verdicts, three fix rounds then a ruling, a ledger in
+  `plans/`. Ordinary ambiguities are ruled and logged; must-ask items
+  pause their task. Walked in `change-46`.
 - **`/questionnaire`**: when a decision waits on facts another person
   holds, grill your partner about the send (who receives it, what must
   come back), then write one-question-per-item, most-important-first.
@@ -89,6 +96,9 @@ follows [SemVer](https://semver.org/).
   drafting or judging any agent-read wording.
 
 ### Changed
+- **"Subagents must not commit" becomes "nothing reaches main without
+  review"** in `templates/CLAUDE.user.md` and `writing-plans`: a subagent
+  may commit on its task branch; only a reviewed branch merges.
 - **Iron Laws are stated as positive targets** in sentence case, with
   the prohibition kept as the paired guardrail: "Every production line
   starts as a failing test." The rationalization tables and red flags

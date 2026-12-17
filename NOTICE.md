@@ -31,6 +31,7 @@ instead; nothing is unattributed.
 | `skills/explaining-clearly` | mattpocock/skills `wait-what` | the re-pitch idea widened into a check run before sending; the eight causes are Chimera's |
 | `skills/triage` | mattpocock/skills `triage` (SKILL.md, AGENT-BRIEF.md, OUT-OF-SCOPE.md) | adapted: routes into Chimera's loop (new row, Amendment path, debugging, wontfix); records at `project/out-of-scope/`; labels from the tracker recipe |
 | `skills/questionnaire` | mattpocock/skills `to-questionnaire` | adapted: Chimera register; sent as a tracker issue or a `plans/` draft; answers filed in `project/research/` |
+| `skills/start-task/subagent-execution.md` | Superpowers `subagent-driven-development` (obra/superpowers @522986d); mattpocock/skills `implement-spec` | adapted: brief and report files, per-task spec and quality review, capped fix loop, ledger and rulings from Superpowers; Chimera's TDD evidence, Deviations and must-ask list; Step 0 as the one final review |
 | `agents/code-reviewer.md` | ECC code-reviewer; Superpowers reviewer template | attribution retained in-file |
 
 ## ASD-STE100
