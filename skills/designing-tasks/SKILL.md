@@ -31,7 +31,8 @@ You MUST create a todo for each item and complete them in order:
      external system or adds or reshapes a staged process, load
      [process-notebook.md](process-notebook.md) now.
 2. **Determine mode** — confirm build | exploration (set at /start-task);
-   it decides what Step 4 produces.
+   it decides what Step 4 produces. Exploration loads
+   [exploration.md](exploration.md) now.
 3. **Grill in rounds** — on purpose, constraints, success criteria. A
    round asks, numbered in one message, every question whose
    prerequisites are settled; a question that depends on an answer waits
@@ -100,17 +101,8 @@ You MUST create a todo for each item and complete them in order:
 - Evidence (when step 1b ran): notebook, findings, fixtures, and the live
   checks table.
 
-**Exploration mode — research brief:**
-- Question: what are we trying to learn?
-- Hypothesis: what do we expect and why?
-- Data: which sources, which snapshot will be pinned
-- Method: how we'll test the hypothesis; evaluation metric and guard
-  metric, inherited from the PRD when present. A brief cites no FRs.
-  Every aggregate ships with its failing or differing instances: identity,
-  expected, observed, verdict, and a stated cap, from the same code
-- **Decision line (mandatory): "What result would change what decision?"**
-  A brief without this line is incomplete — it is the single guard between
-  research and wandering.
+**Exploration mode — research brief:** per
+[exploration.md](exploration.md).
 
 If the task came from `project/roadmap.md`, reference its row number in the
 doc header.

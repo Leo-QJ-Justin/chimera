@@ -28,7 +28,7 @@ ROOT = Path(__file__).resolve().parents[1]
 # without ever having said anything.
 FILE_BUDGETS = {
     "skills/using-chimera/SKILL.md": 625,  # v1.14 rows 21, 24: survey, handoff, wait-what, wizard routes
-    "skills/designing-tasks/SKILL.md": 1495,
+    "skills/designing-tasks/SKILL.md": 1405,
     "skills/writing-plans/SKILL.md": 1050,
     "skills/test-driven-development/SKILL.md": 1200,
     "skills/verifying-before-done/SKILL.md": 750,
@@ -59,6 +59,7 @@ FILE_BUDGETS = {
     "skills/designing-tasks/process-notebook.md": 900,
     "skills/designing-tasks/design-aids.md": 700,
     "skills/designing-tasks/features.md": 190,
+    "skills/designing-tasks/exploration.md": 117,
     "skills/designing-tasks/breaking-down.md": 600,
     "skills/writing-plans/contract-changes.md": 400,
     "skills/creating-skills/writing-for-agents.md": 1500,
@@ -190,7 +191,7 @@ FILE_BUDGETS = {
 # /handoff and /wait-what. Same ruling.
 WORKFLOW_BUDGETS = {
     "build": (
-        6355,
+        6265,
         (
             "skills/using-chimera/SKILL.md",
             "skills/designing-tasks/SKILL.md",
@@ -201,10 +202,11 @@ WORKFLOW_BUDGETS = {
         ),
     ),
     "tabular-eda": (
-        8207,
+        8234,
         (
             "skills/using-chimera/SKILL.md",
             "skills/designing-tasks/SKILL.md",
+            "skills/designing-tasks/exploration.md",
             "skills/writing-plans/SKILL.md",
             "skills/exploring-reproducibly/SKILL.md",
             "skills/exploring-reproducibly/analysis-style.md",
