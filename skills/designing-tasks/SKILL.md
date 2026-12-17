@@ -31,7 +31,8 @@ You MUST create a todo for each item and complete them in order:
      external system or adds or reshapes a staged process, load
      [process-notebook.md](process-notebook.md) now.
 2. **Determine mode** — confirm build | exploration (set at /start-task);
-   it decides what Step 4 produces.
+   it decides what Step 4 produces. Exploration loads
+   [exploration.md](exploration.md) now.
 3. **Grill in rounds** — on purpose, constraints, success criteria. A
    round asks, numbered in one message, every question whose
    prerequisites are settled; a question that depends on an answer waits
@@ -40,7 +41,8 @@ You MUST create a todo for each item and complete them in order:
    Look facts up yourself (a subagent for more than a quick lookup); ask
    only decisions. When an answer uses a word that conflicts with Terms or
    Concepts, or states behavior the code contradicts, say so next round.
-   Write each settled decision into the task spec's Decisions as it lands.
+   Keep each settled decision as it lands; step 6 writes them into the
+   task spec's Decisions.
    When the open decisions outrun one sitting, offer `/wayfinding`.
 4. **Propose 2-3 approaches** — with trade-offs; lead with your
    recommendation and reasoning. YAGNI ruthlessly: start from the
@@ -99,42 +101,18 @@ You MUST create a todo for each item and complete them in order:
 - Evidence (when step 1b ran): notebook, findings, fixtures, and the live
   checks table.
 
-**Exploration mode — research brief:**
-- Question: what are we trying to learn?
-- Hypothesis: what do we expect and why?
-- Data: which sources, which snapshot will be pinned
-- Method: how we'll test the hypothesis; evaluation metric and guard
-  metric, inherited from the PRD when present. A brief cites no FRs.
-  Every aggregate ships with its failing or differing instances: identity,
-  expected, observed, verdict, and a stated cap, from the same code
-- **Decision line (mandatory): "What result would change what decision?"**
-  A brief without this line is incomplete — it is the single guard between
-  research and wandering.
+**Exploration mode — research brief:** per
+[exploration.md](exploration.md).
 
 If the task came from `project/roadmap.md`, reference its row number in the
 doc header.
 
 ## Scope Check
 
-Run it after step 2. If the task spans several deliverables that land as
-separate PRs ("build the pipeline and dashboard"), it is a feature, not a
-row; if unsure, ask it first. Write a feature
-spec from `templates/feature-spec.md` into
-`project/specs/YYYY-MM-DD-<feature>.md`: problem, solution, new FRs,
-seams, decisions, and the rows that realize it. Confirm seams as for a
-task spec. Split it into rows per
-[breaking-down.md](breaking-down.md). On approval, copy its FRs into
-`project/requirements.md` and its rows into `project/roadmap.md`, and
-publish them per breaking-down.md where a tracker exists; each
-row then gets delta design. A feature of three or more rows can run
-under `/run-feature` instead of row by row.
-
-**Delta design:** a row under an approved feature spec gets a row note,
-not a full task spec: it inherits the feature's seams and decisions.
-Steps 1, 3, 7 and 8 apply; steps 4 to 6 do not, because the feature spec
-chose the approach. Confirm the row's seams and Done when lines; grill
-only the decisions it left open; write them as Decisions in
-`project/specs/YYYY-MM-DD-<row>-note.md`, which cites the feature spec.
+Run it after step 2. A task that spans several deliverables landing as
+separate PRs ("build the pipeline and dashboard") is a feature, not a
+row; if unsure, ask. A feature, or a row under an approved feature spec
+(delta design), loads [features.md](features.md) now.
 
 ## Decisions That Are the Human's Call
 

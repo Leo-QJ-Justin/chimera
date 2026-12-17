@@ -28,11 +28,11 @@ ROOT = Path(__file__).resolve().parents[1]
 # without ever having said anything.
 FILE_BUDGETS = {
     "skills/using-chimera/SKILL.md": 650,  # v1.14 rows 21, 24: survey, handoff, wait-what, wizard routes; v1.15: /optimize
-    "skills/designing-tasks/SKILL.md": 1650,
-    "skills/writing-plans/SKILL.md": 1050,
-    "skills/test-driven-development/SKILL.md": 1200,
+    "skills/designing-tasks/SKILL.md": 1405,
+    "skills/writing-plans/SKILL.md": 952,
+    "skills/test-driven-development/SKILL.md": 1056,
     "skills/verifying-before-done/SKILL.md": 750,
-    "skills/finishing-a-branch/SKILL.md": 1350,
+    "skills/finishing-a-branch/SKILL.md": 1207,
     # debugging (v1.14 row 18): rewritten loop-first, six phases, redaction
     # and the findings-entry offer. Loads only when a bug is in front of it.
     "skills/debugging-systematically/SKILL.md": 1400,
@@ -58,6 +58,11 @@ FILE_BUDGETS = {
     "skills/designing-tasks/shaping-workflows.md": 900,
     "skills/designing-tasks/process-notebook.md": 900,
     "skills/designing-tasks/design-aids.md": 700,
+    "skills/designing-tasks/features.md": 190,
+    "skills/designing-tasks/exploration.md": 117,
+    "skills/writing-plans/exploration.md": 88,
+    "skills/finishing-a-branch/exploration.md": 181,
+    "skills/test-driven-development/ml-and-promotion.md": 175,
     "skills/designing-tasks/breaking-down.md": 600,
     "skills/writing-plans/contract-changes.md": 400,
     "skills/creating-skills/writing-for-agents.md": 1500,
@@ -191,13 +196,16 @@ FILE_BUDGETS = {
 # v1.14 rows 21-24 raised build 6450 -> 6500 and tabular-eda 8300 -> 8350:
 # using-chimera routes /architecture-survey, the researcher agent,
 # /handoff and /wait-what. Same ruling.
+# v1.14 row 26 lowered ceilings by ratchet: each cut kept by the
+# compression loop (docs/testing/compression-log.md) set its files and
+# both workflows to their new size. tabular-eda now also counts the
+# exploration siblings it loads; it rose 8,207 -> 8,318, under the
+# pre-loop 8,350.
 #
-# v1.15 raised build 6500 -> 6525 and tabular-eda 8350 -> 8375 for the
-# /optimize routing row. /optimize is the measured way to bring these
-# bundles down; its first run sets the next ceilings.
+# v1.15 added 25 to each for the /optimize routing row.
 WORKFLOW_BUDGETS = {
     "build": (
-        6525,
+        5987,
         (
             "skills/using-chimera/SKILL.md",
             "skills/designing-tasks/SKILL.md",
@@ -208,17 +216,20 @@ WORKFLOW_BUDGETS = {
         ),
     ),
     "tabular-eda": (
-        8375,
+        8343,
         (
             "skills/using-chimera/SKILL.md",
             "skills/designing-tasks/SKILL.md",
+            "skills/designing-tasks/exploration.md",
             "skills/writing-plans/SKILL.md",
+            "skills/writing-plans/exploration.md",
             "skills/exploring-reproducibly/SKILL.md",
             "skills/exploring-reproducibly/analysis-style.md",
             "skills/exploring-reproducibly/playbook-generic.md",
             "skills/exploring-reproducibly/playbook-tabular.md",
             "skills/verifying-before-done/SKILL.md",
             "skills/finishing-a-branch/SKILL.md",
+            "skills/finishing-a-branch/exploration.md",
         ),
     ),
 }

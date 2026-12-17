@@ -34,15 +34,7 @@ every commit is a checkpoint a new session or subagent resumes from. In a
 walking-skeleton row, task 1 passes one end-to-end test through every
 module; later tasks deepen one module behind it.
 
-**Exploration → experiment plan:**
-1. Data prep (snapshot to pin, with how it will be fingerprinted)
-2. Baseline (the dumb thing to beat; from `project/requirements.md` if present)
-3. Experiments, in order, each with: what varies, what's measured
-4. Evaluation and guard metrics from the brief
-5. **Stopping rule (mandatory):** "if <metric> improves less than <X> after
-   <N> experiments, conclude no-signal and stop."
-
-**A plan without a stopping rule is an incomplete exploration plan.**
+**Exploration → experiment plan,** per [exploration.md](exploration.md).
 
 ## Plan Document Header
 

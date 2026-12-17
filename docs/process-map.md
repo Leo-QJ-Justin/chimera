@@ -371,6 +371,12 @@ Field use accumulates friction
      enforces per-file, per-description and whole-bundle budgets;
      a skill that cannot fit argues about its ceiling, never
      about its triggers (v1.10)
+   → compression is a measured loop, not a word limit: L = words a
+     build task loads, weighted by how often each file loads; one cut
+     per trial (move to a Load-when file, merge, delete a no-op,
+     reword), guarded by blind-scored walks of the affected pressure
+     scenarios; a kept cut ratchets its ceilings down; stop when a round
+     gains under 2% of L (v1.14; docs/testing/compression-log.md)
    → text that must shrink, or a rule that keeps failing its
      scenarios → /optimize (v1.15): run file pre-registered and
      approved (objective, weights, margin, walks, stop rules, seed) →

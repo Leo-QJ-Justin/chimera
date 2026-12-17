@@ -35,7 +35,7 @@ rows in `project/roadmap.md`, the system design's Concepts table and the
 coding rules. Stop if the feature spec is not approved: run
 `/start-task` on it first.
 
-Do delta design (chimera:designing-tasks, "Delta design") for every row,
+Do delta design (chimera:designing-tasks, features.md) for every row,
 with your human partner, before they leave: confirm each row's seams and
 Done when lines, grill every decision the feature spec left open, and
 commit each row note. Ask in particular for each failure choice and
