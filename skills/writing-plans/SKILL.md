@@ -28,7 +28,11 @@ If none exists, say so; do not invent one.
 ## Mode Fork
 
 **Build → implementation plan.** Each task follows RED → verify → GREEN →
-verify → commit.
+verify → commit. Size a task by that cycle, not by session length: each is
+a thin vertical increment that leaves the suite green and committed, so
+every commit is a checkpoint a new session or subagent resumes from. In a
+walking-skeleton row, task 1 passes one end-to-end test through every
+module; later tasks deepen one module behind it.
 
 **Exploration → experiment plan:**
 1. Data prep (snapshot to pin, with how it will be fingerprinted)

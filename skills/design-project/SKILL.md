@@ -305,9 +305,15 @@ checked and what the result permits. A gate with no written note did not
 happen. The two footer lines cost three lines and answer the questions
 every session opens with: what is blocking, and what can run now.
 
-- Application: rows from system-design modules in dependency order.
-- ML/data: compile CRISP-DM phases 3-6 — data preparation → build rows;
-  modeling → exploration rows (stopping rules will come from the PRD
+- Rows are vertical slices. Row 1 is a walking skeleton: the thinnest
+  input-to-output path through every system-design module, tested end to
+  end; it realizes the FR its path carries. Each later row adds one
+  behavior across the modules it touches, usually one FR. A row never
+  builds one module alone; a module interface it changes goes in its
+  plan's Contract Changes.
+- ML/data: row 1 runs the whole pipeline on a small sample and scores a
+  baseline. Later rows then compile CRISP-DM phases 3-6 — data
+  preparation → build rows; modeling → exploration rows (stopping rules will come from the PRD
   metrics); evaluation → inside the exploration rows; deployment → build
   rows via the promotion rule. Modeling rows inherit both the ML metric
   and the guard metric as their stopping-rule inputs.

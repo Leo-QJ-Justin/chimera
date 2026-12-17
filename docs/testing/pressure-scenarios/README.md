@@ -83,3 +83,4 @@ rejected genesis phase.
 | `change-37` | **v1.14 G1–G3, D1, D2, M3** — grilling rounds | designing-tasks, design-project, finishing-a-branch, grilling |
 | `change-36` | **v1.14 WA3** — Iron Laws stated as positive targets | test-driven-development, verifying-before-done, debugging-systematically, exploring-reproducibly, creating-skills |
 | `change-38` | **v1.14 H1–H3, F1, F2** — feature specs and seams | designing-tasks, writing-plans, feature-spec template |
+| `change-39` | **v1.14 K3, K4** — vertical rows and a walking skeleton | design-project, writing-plans |

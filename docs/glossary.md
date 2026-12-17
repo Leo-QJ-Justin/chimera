@@ -61,3 +61,5 @@ vocabulary.
 | **Row** | One roadmap entry: one branch, one PR, one task spec (or brief). | ticket, story |
 | **Task spec** | The record `designing-tasks` writes for one row; inherits a feature spec's seams and decisions when one exists. | bare "spec" where both occur |
 | **Plan task** | One step of an implementation plan; ends in one green commit. | task, where a row is meant |
+| **Vertical slice** | A row or plan task that delivers one behavior through every module it needs, tested end to end. | horizontal layer, module-by-module rows |
+| **Walking skeleton** | Row 1: the thinnest input-to-output path through every module, tested end to end. ML: the whole pipeline on a sample, with a baseline. | |

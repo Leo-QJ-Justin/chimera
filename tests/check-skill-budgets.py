@@ -29,7 +29,7 @@ ROOT = Path(__file__).resolve().parents[1]
 FILE_BUDGETS = {
     "skills/using-chimera/SKILL.md": 500,
     "skills/designing-tasks/SKILL.md": 1500,
-    "skills/writing-plans/SKILL.md": 1000,
+    "skills/writing-plans/SKILL.md": 1050,
     "skills/test-driven-development/SKILL.md": 1050,
     "skills/verifying-before-done/SKILL.md": 750,
     "skills/finishing-a-branch/SKILL.md": 1250,
@@ -55,7 +55,7 @@ FILE_BUDGETS = {
     "skills/creating-skills/writing-for-agents.md": 1500,
     # Entry points: user-invoked only (disable-model-invocation), so they load
     # on the /command and never sit in a bundle.
-    "skills/design-project/SKILL.md": 2500,
+    "skills/design-project/SKILL.md": 2600,
     "skills/start-task/SKILL.md": 800,
     "skills/retrospect/SKILL.md": 400,
     "skills/new-project/SKILL.md": 400,
@@ -100,9 +100,15 @@ FILE_BUDGETS = {
 # Scope Check now writes a feature spec for work that spans several rows,
 # the task spec gains a Seams element, and "spec" is qualified where
 # feature spec and task spec both occur. Same ruling.
+#
+# v1.14 row 7 raised four more (build 5950 -> 6050, tabular-eda 7950 ->
+# 8000, design-project 2500 -> 2600, writing-plans 1000 -> 1050): Phase 4
+# replaces module-order rows with vertical slices and a walking skeleton,
+# and writing-plans sizes a plan task as a green, committed resume
+# checkpoint. Same ruling.
 WORKFLOW_BUDGETS = {
     "build": (
-        5950,
+        6050,
         (
             "skills/using-chimera/SKILL.md",
             "skills/designing-tasks/SKILL.md",
@@ -113,7 +119,7 @@ WORKFLOW_BUDGETS = {
         ),
     ),
     "tabular-eda": (
-        7950,
+        8000,
         (
             "skills/using-chimera/SKILL.md",
             "skills/designing-tasks/SKILL.md",
