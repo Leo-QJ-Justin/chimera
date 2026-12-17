@@ -8,7 +8,7 @@
     {
       "name": "chimera",
       "source": "./",
-      "description": "Self-contained personal harness: mode-aware (build|exploration) development loop with project-genesis and scaffolding commands.",
+      "description": "Personal ADLC (Agentic Development Life Cycle): mode-aware (build|exploration) development loop with project-genesis and scaffolding commands.",
       "version": "1.13.0"
     }
   ]

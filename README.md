@@ -1,15 +1,22 @@
 # chimera
 
-Self-contained personal harness for Claude Code and GitHub Copilot (VS
-Code, CLI): a mode-aware development loop, with entry points for project
-genesis, scaffolding, issue triage, feature runs and measured skill
-edits. Chimera adapts MIT-licensed material from
+Chimera is a personal ADLC (Agentic Development Life Cycle) for Claude
+Code and GitHub Copilot (VS Code, CLI): the phases an agent and its
+human partner take a piece of work through, from project genesis to a
+merged branch. It is a mode-aware development loop, with entry points
+for genesis, scaffolding, issue triage, feature runs and measured skill
+edits.
+
+The name is literal: like the chimera of myth, built from parts of
+several animals, it is assembled from parts of other harnesses. It
+adapts MIT-licensed material from
 [Superpowers](https://github.com/obra/superpowers),
 [Everything Claude Code](https://github.com/affaan-m/everything-claude-code),
 [`danyuchn/asd-ste100-skill`](https://github.com/danyuchn/asd-ste100-skill)
 and [mattpocock/skills](https://github.com/mattpocock/skills), cut down
-to a bare-minimum workflow set and made mode-aware for mixed
-software/ML work. Provenance per file: [NOTICE.md](NOTICE.md).
+to a bare-minimum workflow set, made mode-aware for mixed software/ML
+work, and joined into one loop. Provenance per file:
+[NOTICE.md](NOTICE.md).
 
 **Posture: strict inside the loop, frictionless outside it.** Chimera never
 blocks work done directly on `main` (docs, chores, quick fixes). Discipline
