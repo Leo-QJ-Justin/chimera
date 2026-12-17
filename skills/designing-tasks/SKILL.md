@@ -10,7 +10,7 @@ Turn a task into an approved design through natural collaborative dialogue.
 <HARD-GATE>
 Do not implement, code, or open a notebook before presenting a design and
 receiving approval. A process notebook opens after its brief is approved
-(step 1b).
+(step 1b); a design aid's prototype is throwaway code on its own branch.
 </HARD-GATE>
 
 ## Checklist
@@ -44,6 +44,9 @@ You MUST create a todo for each item and complete them in order:
 4. **Propose 2-3 approaches** — with trade-offs; lead with your
    recommendation and reasoning. YAGNI ruthlessly: start from the
    simplest model; each mechanism beyond it names what forced it.
+   - **Design aids:** for a public interface that is hard to change, a
+     rule your partner must try, or a UI, load
+     [design-aids.md](design-aids.md) now.
 5. **Present the design** — use sections scaled to complexity; confirm each.
    Present rules per *Approve Against Cases, Not Prose*.
 6. **Write the design doc** — `project/specs/YYYY-MM-DD-<topic>.md`, commit it.

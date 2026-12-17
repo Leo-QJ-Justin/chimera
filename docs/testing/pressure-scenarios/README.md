@@ -84,3 +84,4 @@ rejected genesis phase.
 | `change-36` | **v1.14 WA3** — Iron Laws stated as positive targets | test-driven-development, verifying-before-done, debugging-systematically, exploring-reproducibly, creating-skills |
 | `change-38` | **v1.14 H1–H3, F1, F2** — feature specs and seams | designing-tasks, writing-plans, feature-spec template |
 | `change-39` | **v1.14 K3, K4** — vertical rows and a walking skeleton | design-project, writing-plans |
+| `change-40` | **v1.14 CD4, PT1–PT3** — design aids | designing-tasks |

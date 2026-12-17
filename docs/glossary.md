@@ -51,6 +51,9 @@ vocabulary.
 |---|---|---|
 | **Grilling round** | One message asking, numbered, every question whose prerequisites are settled; each with a recommendation worded so "yes" accepts it. Format home: `designing-tasks` Step 3. | one question at a time |
 | **Three-gate test** | A decision becomes an ADR when it is hard to reverse, surprising without its context, and a real trade-off. Applied at `finishing-a-branch` Step 0b. | |
+| **Design it twice** | Two or three parallel subagent designs of one public interface, each under a different constraint, compared before the partner picks. Home: `designing-tasks/design-aids.md`. | |
+| **Logic demo** | A pure module plus one double-click HTML page where the partner runs a rule; approved walkthroughs become test cases. | |
+| **Prototype branch** | `prototype/<name>`: throwaway design code, never merged; its verdict goes in Decisions. | spike, for this |
 
 ### Levels of work
 
