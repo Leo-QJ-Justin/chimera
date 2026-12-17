@@ -35,7 +35,7 @@ in the `wayfinding:` label rows and the map's Mapping row from
 `templates/issue-tracker.md` and the six operations from "Create a map"
 to "Resolve a ticket" from trackers.md, create the five labels
 (`wayfinding:map`, `wayfinding:research`, `wayfinding:grilling`,
-`wayfinding:prototype`, `wayfinding:chore`) and commit the file. The map body:
+`wayfinding:prototype`, `wayfinding:legwork`) and commit the file. The map body:
 
 ```markdown
 ## Destination
@@ -88,7 +88,7 @@ they are decisions, not rows.
 | `research` | agent alone | a subagent reads docs, APIs or a sample of the data; findings committed to `project/research/YYYY-MM-DD-<slug>.md` (Phase 1a evidence) |
 | `grilling` | with your partner | grilling rounds per chimera:designing-tasks Step 3; new terms go to Terms or Concepts as they land (Phase 1b commitments, ADR choices) |
 | `prototype` | with your partner | a design aid per [design-aids.md](../designing-tasks/design-aids.md) on a `prototype/<name>` branch: a logic demo for how it behaves or a state model; Show it for how it looks, only where `frontend/` exists |
-| `chore` | either | work that must happen before a decision can: get access, provision a service, move data so its shape shows. The answer records what was done and the facts later tickets need |
+| `legwork` | either | work that must happen before a decision can: get access, provision a service, move data so its shape shows. The answer records what was done and the facts later tickets need |
 
 A grilling or prototype ticket resolves only in a live exchange with
 your partner; never answer your own question. A prototype branch starts

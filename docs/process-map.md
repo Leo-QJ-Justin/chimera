@@ -17,7 +17,7 @@ More open decisions than one sitting settles, at genesis or mid-project:
   map issue (Destination, Notes, Decisions so far, Not yet specified,
   Out of scope) + empty draft of the destination →
   decision tickets as child issues (research / grilling / prototype /
-  chore), blocking wired in a second pass → research tickets resolved
+  legwork), blocking wired in a second pass → research tickets resolved
   by parallel subagents into project/research/
   work: one ticket per session (research excepted): claim → resolve by
   type, with the partner for grilling and prototype; facts another

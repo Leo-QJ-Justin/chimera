@@ -10,7 +10,7 @@ follows [SemVer](https://semver.org/).
 - **`/wayfinding`**: for an effort with more open decisions than one
   sitting settles. `/wayfinding <idea>` grills the destination (a
   feature spec or the genesis set) and charts a map issue with decision
-  tickets (`research`, `grilling`, `prototype`, `chore`) and blocking
+  tickets (`research`, `grilling`, `prototype`, `legwork`) and blocking
   edges; `/wayfinding #N` resolves one ticket per session, writing its
   answer into the draft destination. Changed decisions supersede by new
   ticket. Nothing is built on the map. Tracker template and recipes gain

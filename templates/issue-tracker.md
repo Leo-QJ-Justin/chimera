@@ -27,7 +27,7 @@
 | `needs-info` | Waits on the reporter; the triage notes say for what. | `/triage` |
 | `wontfix` | Closed without work; the comment says why. | `/triage` |
 | `wayfinding:map` | A wayfinding map: the index of one foggy effort's decisions. | `/wayfinding` |
-| `wayfinding:<type>` | A decision ticket on a map: `research`, `grilling`, `prototype` or `chore`. Never carries row labels. | `/wayfinding` |
+| `wayfinding:<type>` | A decision ticket on a map: `research`, `grilling`, `prototype` or `legwork`. Never carries row labels. | `/wayfinding` |
 
 Chimera's own words stay inside the loop: build mode is `task`,
 exploration mode is `spike`. A personal GitHub repository has no issue
