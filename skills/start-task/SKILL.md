@@ -15,7 +15,9 @@ feature, a data pipeline, an EDA pass, a model experiment, a refactor, a
 spike. Announce each phase and create todos per phase.
 
 **Resume rule:** if a `plans/<task-slug>.md` already exists for this task,
-resume at its first unchecked step. Trust the plan file and `git log` over
+resume at its first unchecked step. If `plans/<task-slug>.ledger.md`
+exists, Phase 4 runs by subagents: load
+[subagent-execution.md](subagent-execution.md) first. Trust the plan file and `git log` over
 conversation memory — do not re-do completed steps.
 
 ## Phase 0 — GATE
@@ -78,7 +80,10 @@ them into a later roadmap row — before any task starts. A probe that sits
 inside the task that needs it is found dead with every earlier task already
 committed.
 
-Work the plan inline, one todo per plan task, following:
+Work the plan inline, one todo per plan task, by default. When the plan
+has more than about six tasks, your partner will be away, or the issue is
+`ready-for-agent`, offer subagent execution instead and, if chosen, load
+[subagent-execution.md](subagent-execution.md). Either way, follow:
 - **Test cadence:** during a task, run the type checker and the test files
   for the code it touches. Before each plan task's commit, run the full
   suite if it takes under a minute; a slower suite runs once, in Phase 5.
