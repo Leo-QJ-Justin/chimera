@@ -76,7 +76,8 @@ stopping rule (exploration).
 **Preconditions first.** Run every command in the plan's `## Preconditions`
 section before Task 1. A failed precondition stops the phase: renew the
 resource, reorder the plan so the tasks that need it come last, or split
-them into a later roadmap row — before any task starts. A probe that sits
+them into a later roadmap row — before any task starts. Where only your
+partner can renew it (a dashboard, a new token), offer chimera:wizard. A probe that sits
 inside the task that needs it is found dead with every earlier task already
 committed.
 

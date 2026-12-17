@@ -51,7 +51,7 @@ acceptance criteria. Spike code is never merged.
 
 ## Contents
 
-- **13 skills** — `using-chimera` (bootstrap, injected each session),
+- **14 skills** — `using-chimera` (bootstrap, injected each session),
   `designing-tasks`, `writing-plans`, `test-driven-development`,
   `exploring-reproducibly`, `verifying-before-done`,
   `debugging-systematically`, `finishing-a-branch`, `creating-skills`
@@ -64,7 +64,8 @@ acceptance criteria. Spike code is never merged.
   `writing-comparative-reports` (report contract + profile-to-brief
   recipe for many-instance investigations), `persistent-model-discovery`
   (grain, immutability, corrections, consumers, acceptance locked into a
-  TRD before the PRD)
+  TRD before the PRD), `wizard` (a bash script that walks your partner
+  through steps only they can do: dashboard clicks, tokens, CI secrets)
 - **12 entry points** — user-invoked skills, never auto-loaded:
   `/design-project`, `/start-task`, `/new-project`, `/retrospect` (the
   learning loop: friction events → quality gate → improvement spec),
