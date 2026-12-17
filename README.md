@@ -82,13 +82,15 @@ acceptance criteria. Spike code is never merged.
   on Claude Code; once per session on Copilot hosts); warn-only branch
   nudge on source edits on main (never blocks; `CHIMERA_SILENCE_NUDGE=1`
   to mute; filters on tool name itself where the host ignores matchers)
-- **6 templates** — `CLAUDE.user.md`, `CLAUDE.project.md`, `prd-app.md`,
+- **7 templates** — `CLAUDE.user.md`, `CLAUDE.project.md`, `prd-app.md`,
   `prd-ml.md`, `system-design.md` (a Concepts table of the names the
   design adds, modules and contracts, a Use cases table for application
   and hybrid projects, plus an AI
   properties section — memory, evaluation, cost — for systems with a
   model component), `feature-spec.md` (one capability across several
-  roadmap rows: new FRs, seams, decisions, rows)
+  roadmap rows: new FRs, seams, decisions, rows), `issue-tracker.md` (how
+  this repository's tracker does each operation the skills name; written
+  by `/new-project`)
 - **3 skeletons** — `skeletons/ml-pipelines/` (config-driven ML
   pipelines), `skeletons/repo-template/` (the folder layout and its
   check) and `skeletons/app-slice/` (one tested application slice: use

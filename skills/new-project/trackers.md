@@ -1,0 +1,78 @@
+# /new-project — tracker recipes
+
+> Sibling of `SKILL.md`. **Load when:** Phase 4b fills the Operations
+> table of `project/issue-tracker.md`. Copy the rows for the chosen
+> tracker; replace `<owner/repo>` and the other placeholders.
+
+## Pick the tracker
+
+| Signal | Tracker |
+|---|---|
+| `git remote get-url origin` is on github.com | GitHub |
+| the remote is on a GitLab host | GitLab |
+| your human partner names Jira, Linear or another tool | Described |
+| no remote, and no tool named | Local markdown |
+
+State the pick and the signal; your human partner confirms or names
+another.
+
+## GitHub (`gh`)
+
+| Operation | How |
+|---|---|
+| Create labels and milestones (once) | `gh label create <name> --description "<meaning>" --force` per label (`--force` updates a label that exists, such as `bug`); `gh api repos/<owner/repo>/milestones -f title="<phase>"` per roadmap phase |
+| Publish a roadmap row | `gh issue create --title "<row outcome>" --label <task\|spike\|gate>,<ready\|blocked> --milestone "<phase>" --body "<row text; FRs; Depends on #N>"` |
+| Link a row to its feature | `gh api repos/<owner/repo>/issues/<parent>/sub_issues -F sub_issue_id=<id>`; `<id>` is the row issue's numeric `id`, from `gh api repos/<owner/repo>/issues/<N> --jq .id`, not its number |
+| List ready work | `gh issue list --label ready` |
+| Start a row | `gh issue edit <N> --add-label in-progress --remove-label ready` |
+| Post the Deviations list at review | `gh issue comment <N> --body-file <file>` |
+| Close a row | `Closes #<N>` in the PR body; on merge, `gh issue edit <M> --add-label ready --remove-label blocked` for each row it unblocks |
+| Close a gate | `gh issue close <N> --comment "Go/no-go: <link to note>"`; then the same `gh issue edit` for each issue in the next milestone |
+
+## GitLab (`glab`)
+
+| Operation | How |
+|---|---|
+| Create labels and milestones (once) | `glab label create --name <name> --description "<meaning>"`, skipping labels that exist; `glab api projects/:id/milestones -f title="<phase>"` |
+| Publish a roadmap row | `glab issue create --title "<row outcome>" --label <labels> --milestone "<phase>" --description "<row text>"` |
+| Link a row to its feature | a task list of row issues in the parent issue's description (epics need a paid tier) |
+| List ready work | `glab issue list --label ready` |
+| Start a row | `glab issue update <N> --label in-progress --unlabel ready` |
+| Post the Deviations list at review | `glab issue note <N> -m "<list>"` |
+| Close a row | `Closes #<N>` in the merge request description; `glab issue update <M> --label ready --unlabel blocked` for each row it unblocks |
+| Close a gate | `glab issue note <N> -m "Go/no-go: <link>"` then `glab issue close <N>` |
+
+## Described (Jira, Linear, other)
+
+Ask your human partner how each operation is done, and write each answer
+as steps in the table: the connector tool, or the clicks a person makes.
+Map the labels to the tool's own fields where it has them (issue type,
+status, epic), and record that map in the Mapping section.
+
+## Local markdown
+
+Create `project/issues/`. One file per issue,
+`project/issues/NNN-<slug>.md`, numbered in creation order:
+
+```markdown
+---
+id: 7
+title: Approve a held item
+labels: [task, ready]
+milestone: Phase 1
+parent: 3
+blocked_by: []
+---
+<row text; FRs; Depends on 5>
+```
+
+| Operation | How |
+|---|---|
+| Create labels and milestones (once) | nothing to create: labels and milestones are front-matter values |
+| Publish a roadmap row | write the next numbered file |
+| Link a row to its feature | set `parent:` to the feature issue's `id` |
+| List ready work | `grep -l "ready" project/issues/*.md` |
+| Start a row | change `ready` to `in-progress` in `labels:` |
+| Post the Deviations list at review | append a `## Review` section with the list |
+| Close a row | set `labels:` to `[<type>, closed]` and add the PR or commit link |
+| Close a gate | close it with a link to its go/no-go note; move dependents from `blocked` to `ready` |

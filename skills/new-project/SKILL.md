@@ -1,6 +1,6 @@
 ---
 name: new-project
-description: Scaffold chimera project files - CLAUDE.md, gitignore, records skeleton - into the current directory
+description: Scaffold chimera project files - CLAUDE.md, gitignore, records skeleton, issue tracker recipe - into the current directory
 argument-hint: "[blank]"
 disable-model-invocation: true
 ---
@@ -67,6 +67,23 @@ mkdir -p project/specs project/findings project/adr
 Add `notebooks/` when the project needs one: exploration, or a process
 notebook (chimera:designing-tasks, step 1b).
 
+## Phase 4b — ISSUE TRACKER
+
+Write `project/issue-tracker.md` from
+`${CLAUDE_PLUGIN_ROOT}/templates/issue-tracker.md`. Load
+[trackers.md](trackers.md) now: it picks the tracker from the git remote
+and gives each operation's recipe. Your human partner confirms the pick.
+Fill the Tracker section and the Operations table; keep Labels and
+Mapping as written, except a described tool's field map.
+
+Labels and milestones on a remote tracker are shared state: show the
+list and create them only on your partner's yes. Milestones come from
+`project/roadmap.md` phases; with no roadmap, create none yet. A local tracker gets
+`project/issues/`.
+
+If `project/issue-tracker.md` exists, show a diff and never overwrite
+without approval.
+
 ## Phase 5 — COMMIT
 
 ```bash
@@ -78,5 +95,5 @@ Report what was created and what was skipped (already existed).
 ## Non-Goals
 
 This command does NOT: generate PRDs or design docs (that's
-/design-project), pick architecture, install dependencies, or create
-application code.
+/design-project), pick architecture, install dependencies, create
+application code, or publish roadmap rows as issues.

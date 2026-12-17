@@ -64,5 +64,17 @@ vocabulary.
 | **Row** | One roadmap entry: one branch, one PR, one task spec (or brief). | ticket, story |
 | **Task spec** | The record `designing-tasks` writes for one row; inherits a feature spec's seams and decisions when one exists. | bare "spec" where both occur |
 | **Plan task** | One step of an implementation plan; ends in one green commit. | task, where a row is meant |
+
+### Issue tracker
+
+The labels and mapping are defined once, in `templates/issue-tracker.md`;
+`project/issue-tracker.md` holds a project's copy.
+
+| Term | Meaning | Avoid |
+|---|---|---|
+| **Tracker recipe** | `project/issue-tracker.md`: how this repository does each operation the skills name. | |
+| **`task` / `spike` label** | A build-mode row / an exploration-mode row, as an issue. Inside the loop the names stay build and exploration. | story |
+| **Milestone** | One roadmap phase. | sprint |
+| **Parent issue** | One feature; its rows are sub-issues. | epic, where the tracker has none |
 | **Vertical slice** | A row or plan task that delivers one behavior through every module it needs, tested end to end. | horizontal layer, module-by-module rows |
 | **Walking skeleton** | Row 1: the thinnest input-to-output path through every module, tested end to end. ML: the whole pipeline on a sample, with a baseline. | |

@@ -85,3 +85,4 @@ rejected genesis phase.
 | `change-38` | **v1.14 H1–H3, F1, F2** — feature specs and seams | designing-tasks, writing-plans, feature-spec template |
 | `change-39` | **v1.14 K3, K4** — vertical rows and a walking skeleton | design-project, writing-plans |
 | `change-40` | **v1.14 CD4, PT1–PT3** — design aids | designing-tasks |
+| `change-41` | **v1.14 S1–S8** — the issue tracker recipe | new-project, issue-tracker template |

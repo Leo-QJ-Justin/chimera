@@ -1,0 +1,51 @@
+# Issue tracker
+
+> Project record, written by `/new-project`. Chimera skills name an
+> operation ("publish the row"); this file says how this repository
+> does it. Change it here, and every skill follows.
+
+## Tracker
+
+- **Kind:** {{GitHub | GitLab | described (Jira, Linear, other) | local markdown}}
+- **Where:** {{owner/repo, project URL, or `project/issues/`}}
+- **Access:** {{the CLI or connector the agent uses, e.g. `gh`, `glab`,
+  the Jira connector; or "files only"}}
+
+## Labels
+
+| Label | Meaning | Set by |
+|---|---|---|
+| `task` | A build-mode row: it delivers behavior. | Publish a roadmap row |
+| `spike` | An exploration-mode row: it answers a question. | Publish a roadmap row |
+| `bug` | A defect found after merge. | whoever files it |
+| `gate` | A gate row: a go/no-go note decides the next milestone. | Publish a roadmap row |
+| `ready` | Its dependencies are done; anyone may start it. | Publish a roadmap row, Close a row, Close a gate |
+| `in-progress` | A branch exists for it. | Start a row |
+| `blocked` | It waits on another issue, named in its body. | Publish a roadmap row |
+
+Chimera's own words stay inside the loop: build mode is `task`,
+exploration mode is `spike`. A personal GitHub repository has no issue
+types, so these are labels everywhere.
+
+## Mapping
+
+| Chimera | Tracker |
+|---|---|
+| Roadmap row | One issue |
+| Roadmap phase | Milestone |
+| Feature (feature spec over several rows) | Parent issue; its rows are sub-issues |
+| Gate row | `gate` issue; the next milestone's issues are `blocked` by it |
+| Sprint | None: the roadmap is a queue |
+
+## Operations
+
+| Operation | How, in this repository |
+|---|---|
+| Create labels and milestones (once) | {{command or steps}} |
+| Publish a roadmap row | {{command or steps}} |
+| Link a row to its feature | {{command or steps}} |
+| List ready work | {{command or steps}} |
+| Start a row | {{command or steps}} |
+| Post the Deviations list at review | {{command or steps}} |
+| Close a row | {{command or steps}} |
+| Close a gate | {{command or steps, with a link to its go/no-go note}} |
