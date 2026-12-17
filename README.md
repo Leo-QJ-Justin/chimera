@@ -65,7 +65,7 @@ acceptance criteria. Spike code is never merged.
   recipe for many-instance investigations), `persistent-model-discovery`
   (grain, immutability, corrections, consumers, acceptance locked into a
   TRD before the PRD)
-- **9 entry points** — user-invoked skills, never auto-loaded:
+- **10 entry points** — user-invoked skills, never auto-loaded:
   `/design-project`, `/start-task`, `/new-project`, `/retrospect` (the
   learning loop: friction events → quality gate → improvement spec),
   `/grilling` (numbered question rounds on any plan, nothing saved),
@@ -75,7 +75,9 @@ acceptance criteria. Spike code is never merged.
   rows of an approved feature spec in parallel worktrees, merged into
   one integration branch, one PR), `/wayfinding` (chart an effort too
   foggy for one sitting as decision tickets, resolved one per session
-  into a draft feature spec or the genesis set).
+  into a draft feature spec or the genesis set), `/architecture-survey`
+  (score git hot spots or a named area against the coding rules; picked
+  refactors become roadmap rows).
   Plugin skills are namespaced on Claude Code and VS Code
   (`/chimera:start-task`) and bare on Copilot CLI (`/start-task`)
 - **3 agents** — `code-reviewer` (read-only on the working tree;

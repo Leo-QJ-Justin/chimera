@@ -37,6 +37,15 @@ follows [SemVer](https://semver.org/).
   findings entry is offered. Walked in `change-50`.
 
 ### Added
+- **`/architecture-survey`** (AR1, AR2): scopes to a named area or the
+  files the last 200 commits touched most, has one fresh subagent score
+  it against the coding-rules checklist (hop budget, one home per
+  meaning, no second mechanism, orchestrators without domain branches,
+  hypothetical seams (kept when a row, spec, ADR or test names the second adapter), testability, names), each candidate with a quoted
+  `file:line` and a deletion test. The report is Markdown in
+  `project/findings/` on a `survey/<slug>` branch. Picked candidates
+  become refactor rows; rejected ones become rejection records; no
+  interfaces are proposed. Walked in `change-53`.
 - **TDD named failures and the dependency table** (TD1, CD1, CD3): TDD
   names horizontal slicing and the tautological test, each with its
   tell. `writing-good-tests.md` loads for any call to a database,
