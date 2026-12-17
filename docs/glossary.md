@@ -76,5 +76,6 @@ The labels and mapping are defined once, in `templates/issue-tracker.md`;
 | **`task` / `spike` label** | A build-mode row / an exploration-mode row, as an issue. Inside the loop the names stay build and exploration. | story |
 | **Milestone** | One roadmap phase. | sprint |
 | **Parent issue** | One feature; its rows are sub-issues. | epic, where the tracker has none |
+| **Expand-contract** | A shared-interface change split across rows: add the new form, migrate each consumer, remove the old form. Home: `designing-tasks/breaking-down.md`. | big-bang rename |
 | **Vertical slice** | A row or plan task that delivers one behavior through every module it needs, tested end to end. | horizontal layer, module-by-module rows |
 | **Walking skeleton** | Row 1: the thinnest input-to-output path through every module, tested end to end. ML: the whole pipeline on a sample, with a baseline. | |

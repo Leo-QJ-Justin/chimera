@@ -121,8 +121,10 @@ row; if unsure, ask it first. Write a feature
 spec from `templates/feature-spec.md` into
 `project/specs/YYYY-MM-DD-<feature>.md`: problem, solution, new FRs,
 seams, decisions, and the rows that realize it. Confirm seams as for a
-task spec. On approval, copy its FRs into
-`project/requirements.md` and its rows into `project/roadmap.md`; each
+task spec. Split it into rows per
+[breaking-down.md](breaking-down.md). On approval, copy its FRs into
+`project/requirements.md` and its rows into `project/roadmap.md`, and
+publish them per breaking-down.md where a tracker exists; each
 row then gets its own task spec, which inherits the feature's seams and
 decisions and cites the feature spec in its header.
 

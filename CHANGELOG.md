@@ -7,6 +7,13 @@ follows [SemVer](https://semver.org/).
 ## [Unreleased]
 
 ### Added
+- **Breaking down work** (`designing-tasks/breaking-down.md`): one home
+  for splitting a feature spec or a roadmap into vertical rows,
+  expand-contract ordering for a shared-interface change, one grilling
+  round on row size and edges, and publishing the accepted rows to the
+  tracker: blockers first, mode and state labels, phase milestones, FR
+  links instead of copied text, feature rows as sub-issues, issue
+  numbers written back to the roadmap. Walked in `change-42`.
 - **Issue tracker recipe:** `/new-project` Phase 4b picks the tracker
   from the git remote (GitHub, GitLab, a described tool such as Jira, or
   local markdown in `project/issues/`) and writes
