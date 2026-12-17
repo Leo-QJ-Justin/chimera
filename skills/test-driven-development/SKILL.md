@@ -31,24 +31,10 @@ Every production line starts as a failing test.
 Code written before its test is deleted and rewritten from the test. Do
 not keep, inspect, or adapt it as reference.
 
-## Scope: The Deterministic Boundary (ML/data projects)
+## ML, data and promotion tasks
 
-In build mode, TDD covers everything deterministic: data transforms, schema
-and shape contracts, joins, feature computations, leakage checks, IO
-adapters. Model *quality* is not a unit test - accuracy/MAE/lift targets are
-evaluation metrics, owned by exploration-mode findings against the pinned
-snapshot. Do not fake a quality bar as an assertion; do not use "ML is
-stochastic" to skip testing the deterministic 90% of the pipeline.
-
-## The Promotion Rule
-
-When an exploration result wins and must live on, promoting it is a NEW
-build-mode task. The experiment/spike code is reference material, never the
-implementation. Write the pipeline version test-first; the experiment's
-numbers on the pinned data snapshot are the acceptance criteria (the
-pipeline must reproduce them). Spike code is not merged.
-A process notebook's stage outputs are acceptance criteria in the same way
-(chimera:designing-tasks, step 1b).
+In an ML or data project, or a task that promotes an exploration result or
+a process notebook, load [ml-and-promotion.md](ml-and-promotion.md) now.
 
 ## Red-Green-Refactor
 
@@ -136,7 +122,7 @@ deriving expected values through nontrivial helpers.
 | "Already manually tested" | Manual checks leave no repeatable record and miss cases under pressure. |
 | "Deleting X hours is wasteful" | The time is spent. Keeping unproven code adds more cost. |
 | "Keep as reference, write tests first" | You'll adapt it. That's testing after. Delete means delete. |
-| "Need to explore first" | Fine — that's an exploration-mode spike. Throw the spike away, then build with TDD (see The Promotion Rule). |
+| "Need to explore first" | Fine — that's an exploration-mode spike. Throw the spike away, then build with TDD (see ml-and-promotion.md). |
 | "Test hard = design unclear" | Listen to test. Hard to test = hard to use. |
 | "TDD will slow me down" | It catches bugs before commit and makes refactoring safe. |
 | "It's ML code, it's stochastic" | The pipeline around the model is deterministic. Test it. Fix seeds where determinism is by choice. |

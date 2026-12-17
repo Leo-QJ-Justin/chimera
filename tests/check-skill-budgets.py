@@ -29,8 +29,8 @@ ROOT = Path(__file__).resolve().parents[1]
 FILE_BUDGETS = {
     "skills/using-chimera/SKILL.md": 625,  # v1.14 rows 21, 24: survey, handoff, wait-what, wizard routes
     "skills/designing-tasks/SKILL.md": 1405,
-    "skills/writing-plans/SKILL.md": 1050,
-    "skills/test-driven-development/SKILL.md": 1200,
+    "skills/writing-plans/SKILL.md": 952,
+    "skills/test-driven-development/SKILL.md": 1056,
     "skills/verifying-before-done/SKILL.md": 750,
     "skills/finishing-a-branch/SKILL.md": 1350,
     # debugging (v1.14 row 18): rewritten loop-first, six phases, redaction
@@ -60,6 +60,8 @@ FILE_BUDGETS = {
     "skills/designing-tasks/design-aids.md": 700,
     "skills/designing-tasks/features.md": 190,
     "skills/designing-tasks/exploration.md": 117,
+    "skills/writing-plans/exploration.md": 88,
+    "skills/test-driven-development/ml-and-promotion.md": 175,
     "skills/designing-tasks/breaking-down.md": 600,
     "skills/writing-plans/contract-changes.md": 400,
     "skills/creating-skills/writing-for-agents.md": 1500,
@@ -191,7 +193,7 @@ FILE_BUDGETS = {
 # /handoff and /wait-what. Same ruling.
 WORKFLOW_BUDGETS = {
     "build": (
-        6265,
+        6080,
         (
             "skills/using-chimera/SKILL.md",
             "skills/designing-tasks/SKILL.md",
@@ -202,12 +204,13 @@ WORKFLOW_BUDGETS = {
         ),
     ),
     "tabular-eda": (
-        8234,
+        8255,
         (
             "skills/using-chimera/SKILL.md",
             "skills/designing-tasks/SKILL.md",
             "skills/designing-tasks/exploration.md",
             "skills/writing-plans/SKILL.md",
+            "skills/writing-plans/exploration.md",
             "skills/exploring-reproducibly/SKILL.md",
             "skills/exploring-reproducibly/analysis-style.md",
             "skills/exploring-reproducibly/playbook-generic.md",
