@@ -184,7 +184,7 @@ Can't check all boxes? You skipped TDD. Start over.
 ## Debugging Integration
 
 Bug found? Write failing test reproducing it (chimera:debugging-systematically
-Phase 4). Follow TDD cycle. Test proves fix and prevents regression.
+Phase 5). Follow TDD cycle. Test proves fix and prevents regression.
 
 Never fix bugs without a test.
 

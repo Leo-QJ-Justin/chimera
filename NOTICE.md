@@ -13,7 +13,7 @@ instead; nothing is unattributed.
 | [Superpowers](https://github.com/obra/superpowers) | Jesse Vincent | MIT | the majority of the skill set — see per-skill table below |
 | [Everything Claude Code](https://github.com/affaan-m/everything-claude-code) | affaan-m | MIT | the review agent, Pattern Grounding, the learn-eval quality gate |
 | [`danyuchn/asd-ste100-skill`](https://github.com/danyuchn/asd-ste100-skill) | danyuchn | MIT | `writing-in-ste`, ported whole |
-| [mattpocock/skills](https://github.com/mattpocock/skills) | Matt Pocock | MIT | writing-for-agents theory; the wait-what re-pitch behind `explaining-clearly`; the triage state machine, brief and out-of-scope records; the questionnaire; the feature run; wayfinding; the named TDD failures, dependency categories, deletion test and seam rules |
+| [mattpocock/skills](https://github.com/mattpocock/skills) | Matt Pocock | MIT | writing-for-agents theory; the wait-what re-pitch behind `explaining-clearly`; the triage state machine, brief and out-of-scope records; the questionnaire; the feature run; wayfinding; the named TDD failures, dependency categories, deletion test and seam rules; the loop-first debugging phases |
 
 ## Per-file provenance
 
@@ -23,7 +23,7 @@ instead; nothing is unattributed.
 | `skills/writing-plans` | Superpowers `writing-plans` | plus ECC's Pattern Grounding and chimera's experiment-plan variant |
 | `skills/test-driven-development` | Superpowers `test-driven-development`; mattpocock/skills `tdd` and `codebase-design` (DEEPENING.md) | plus chimera's deterministic boundary and promotion rule; named failures (horizontal slicing, tautological test), the dependency-category table and mock drift adapted from mattpocock |
 | `skills/verifying-before-done` | Superpowers `verification-before-completion` | — |
-| `skills/debugging-systematically` | Superpowers `systematic-debugging` | — |
+| `skills/debugging-systematically` | Superpowers `systematic-debugging`; mattpocock/skills `diagnosing-bugs` | rewritten around mattpocock's loop-first phases (loop exit criterion, minimise, ranked falsifiable hypotheses, tagged probes, correct seam, cleanup, redaction); Superpowers' three-failed-fixes stop and partner signals kept; Chimera's stage comparison, correctness-path ask and findings entry |
 | `skills/finishing-a-branch` | Superpowers `finishing-a-development-branch` | chimera's review gate folded in as Step 0 |
 | `skills/creating-skills` | Anthropic skill-creator guidance; Superpowers `writing-skills`; ECC learn-eval quality gate | synthesized |
 | `skills/writing-in-ste` | `danyuchn/asd-ste100-skill` | ported |

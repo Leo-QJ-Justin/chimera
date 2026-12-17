@@ -270,6 +270,16 @@ finishing-a-branch: findings merge; experiment code archived
 
 ## 4. After the loop closes
 
+A bug, test failure or result that makes no sense, at any point
+   → debugging-systematically (v1.14): build a loop first — one
+     command, already run, red on the reported symptom, deterministic,
+     fast where tightening allows, agent-runnable → minimise →
+     3 to 5 ranked hypotheses, each with a prediction → one-variable
+     probes, debug lines tagged → which output is right, a value choice
+     asked → regression test at a correct seam, first → three failed
+     fixes stop for the architecture → cleanup; commit names the
+     winning and the ruled-out hypotheses; a findings entry offered
+
 Small behavior change to already-merged work
    → Amendment path in finishing-a-branch/post-loop-paths.md
      (Ch. 4), routed from

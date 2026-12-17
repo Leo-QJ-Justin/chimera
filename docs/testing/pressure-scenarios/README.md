@@ -94,3 +94,4 @@ rejected genesis phase.
 | `change-47` | **v1.14 P1–P3, X3** — /run-feature | run-feature, using-chimera, designing-tasks |
 | `change-48` | **v1.14 W1–W4** — /wayfinding | wayfinding, using-chimera, design-project, designing-tasks, issue-tracker template |
 | `change-49` | **v1.14 TD1, CD1, CD3** — named TDD failures, dependency table | test-driven-development, rules/common/coding-style |
+| `change-50` | **v1.14 DB1, DB2** — loop-first debugging | debugging-systematically, test-driven-development |

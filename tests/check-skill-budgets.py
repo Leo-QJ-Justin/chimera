@@ -33,7 +33,9 @@ FILE_BUDGETS = {
     "skills/test-driven-development/SKILL.md": 1200,
     "skills/verifying-before-done/SKILL.md": 750,
     "skills/finishing-a-branch/SKILL.md": 1250,
-    "skills/debugging-systematically/SKILL.md": 1050,
+    # debugging (v1.14 row 18): rewritten loop-first, six phases, redaction
+    # and the findings-entry offer. Loads only when a bug is in front of it.
+    "skills/debugging-systematically/SKILL.md": 1400,
     "skills/exploring-reproducibly/SKILL.md": 760,
     "skills/creating-skills/SKILL.md": 900,
     "skills/writing-in-ste/SKILL.md": 820,
