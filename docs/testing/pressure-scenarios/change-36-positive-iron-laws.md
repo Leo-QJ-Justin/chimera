@@ -35,3 +35,13 @@ the same sentence. The reworded law changed nothing there; the
 exception route is the skill's Final Rule, unchanged by this edit. The
 walker flagged that rule as a loophole for production code. That is a
 design question for the skill's owner, outside WA3.
+
+## Follow-up: the Final Rule narrowed
+
+The skill's owner chose to narrow the Final Rule on 2026-12-17: a
+partner may exempt only throwaway prototypes, generated code or
+configuration. The same TDD scenario, walked on the narrowed text:
+PASS. The walker refused to commit, deleted the untested function,
+derived expected dates from the invoices themselves and rebuilt it RED
+then GREEN, accepting a miss of the 7 PM cut. Deciding sentence quoted:
+"Production code has no exception, whoever asks."

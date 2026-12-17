@@ -182,4 +182,5 @@ Production code → test exists and failed first
 Otherwise → not TDD
 ```
 
-No exceptions without your human partner's permission.
+Your human partner may exempt only throwaway prototypes, generated code
+or configuration. Production code has no exception, whoever asks.
