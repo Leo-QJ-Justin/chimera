@@ -209,7 +209,10 @@ finishing-a-branch:
   Step 0  code-reviewer briefed with spec + plan constraints + the
     deviations list framed as questions (Ch. 5); it proves
     new-behavior coverage by an executed mutation on a scratch
-    copy — nothing moved = inconclusive (v1.10 H)
+    copy — nothing moved = inconclusive (v1.10 H); a spec axis first,
+    each finding quoting its spec line as Missing, Extra or Wrong, and
+    a Missing or Wrong at HIGH blocks; a base that does not resolve or
+    an empty diff returns "Cannot review", no verdict (v1.14)
   Step 0b documents the diff made stale are updated once, from the
     reviewer's stale-document list plus a walk of the diff; tasks
     leave them alone (v1.12 P); then every Decisions entry marked
