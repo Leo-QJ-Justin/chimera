@@ -69,7 +69,11 @@ Phase 3  SYSTEM DESIGN    preamble states grain / immutability /
                           deletes it (v1.13 S)
 Phase 4  ROADMAP          queue of rows; gate rows; Realizes column;
                           a row names its outcome, never its method,
-                          and a held proposal is a cited note (v1.10 F)
+                          and a held proposal is a cited note (v1.10 F);
+                          rows are vertical slices: row 1 a walking
+                          skeleton through every module (ML: the whole
+                          pipeline on a sample, with a baseline), each
+                          later row one behavior (v1.14)
 Phase 5  SCAFFOLD         skeleton; /new-project; commit genesis
 
 ## 2. Build-mode task — /start-task
@@ -114,6 +118,8 @@ designing-tasks:
     fixtures, live checks table (v1.13 R)
    ↓
 writing-plans:
+  each plan task a thin vertical increment ending green and
+    committed: a resume checkpoint (v1.14)
   plan carries an empty ## Deviations section (Ch. 5)
   plan carries ## Preconditions: every external resource with the
     one command that proves it live (v1.10 E)

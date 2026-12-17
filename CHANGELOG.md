@@ -7,6 +7,12 @@ follows [SemVer](https://semver.org/).
 ## [Unreleased]
 
 ### Added
+- **Vertical rows:** `/design-project` Phase 4 makes row 1 a walking
+  skeleton through every module (ML: the whole pipeline on a small sample,
+  with a baseline); each later row adds one behavior. Replaces "rows from
+  system-design modules in dependency order". Walked in `change-39`.
+- **Plan task size:** a thin vertical increment that ends green and
+  committed, so each commit is a resume checkpoint; not session length.
 - **Feature specs** (`templates/feature-spec.md`): when a task spans
   several PRs, `designing-tasks` writes one feature spec (problem,
   solution, new FRs, seams, decisions, rows). On approval its FRs go to
