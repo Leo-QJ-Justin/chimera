@@ -1,7 +1,7 @@
 # Writing Good Tests
 
-**Load this reference when:** using mocks or fakes, adding test helpers or
-cleanup, testing source/config/documents, or deriving expected values with
+**Load this reference when:** using mocks or fakes, calling a database,
+a service or a third-party API, adding test helpers or cleanup, testing source/config/documents, or deriving expected values with
 nontrivial helpers.
 
 ## Overview
@@ -15,8 +15,8 @@ here:
 ```
 
 Strict TDD produces both naturally: a test written first and watched
-failing against real code has already proven it can fail, and only earns
-a mock when the real dependency proves slow or external.
+failing against real code has already proven it can fail, and earns a
+double only where the dependency table below says so.
 
 ## Principle 1: Name the Break
 
@@ -87,6 +87,30 @@ BEFORE writing the test body:
 
 ## Principle 2: Exercise the Real Thing
 
+**What the code talks to decides the double.** Classify what sits at
+the far end, not your own wrapper around it: Postgres, not your
+repository class. Then test as the row says:
+
+| Far end | Example | Test with |
+|---|---|---|
+| In-process | pure computation, in-memory state, your own classes | the real code; no double |
+| Local-substitutable | Postgres, the filesystem | a local instance of the same engine (a container, `tmp_path`), running in the suite; never a different engine. No local instance is a plan precondition |
+| Remote but owned | your own service across the network | a port whose second adapter is an in-memory fake; production uses the network adapter |
+| True external | Stripe, SendGrid | a mock adapter at the port (your thin wrapper around the SDK), its behavior taken from a recorded response, the vendor's docs or types, or a contract test |
+
+Each real adapter, for an owned service or a vendor, gets its own
+tests: the request it sends and each status it maps, with the HTTP
+transport injected or a recorded response replayed, never patched
+inline. For an owned service, one contract test runs against both the
+fake and the real adapter, so the fake cannot accept what the service
+rejects. Asserting what a double received at a port (the email's
+recipient and total) tests your contract; asserting that the double
+exists does not. A local instance missing mid-task is BLOCKED, reported,
+not replaced.
+A mock that returns, raises or writes what the real dependency never
+would is **mock drift**: the test passes against behavior that does not
+exist.
+
 **The mock earns no assertions.** A mock assertion passes when the mock
 is present and fails when it is absent — it says nothing about the
 component. Assert the real component's behavior; if the mock is what you
@@ -104,7 +128,7 @@ expect(screen.getByTestId('sidebar-mock')).toBeInTheDocument();
 mock?"
 
 **Mock at the right level.** Learn every side effect of the real method
-before replacing it; mock the slow or external operation and keep what
+before replacing it; replace only what the table above allows and keep what
 the test depends on real. When unsure, run the test against the real
 implementation first and observe what actually needs to happen.
 
@@ -144,7 +168,7 @@ mock here?"
 ```
 BEFORE adding a mock or test helper:
   List the real method's side effects; keep the ones the test
-  depends on real — mock the slow/external level below them.
+  depends on real — replace only the level the table allows.
 
   Mock responses mirror the complete real structure.
 
@@ -184,7 +208,7 @@ test as tautological.
 | Test a script or document | Run it / pressure-test its consumer; never grep its text |
 | Reach for a dependency test | Test your seam contract, not their documented mechanics |
 | Want to assert on a mocked element | Test the real component, or unmock it |
-| Are about to mock a method | Learn its side effects; mock the slow/external level |
+| Are about to mock a method | Learn its side effects; replace only the level the table allows |
 | Build a mock response | Mirror the real structure completely |
 | Need cleanup only tests use | Put it in test utilities |
 | Watch mock setup balloon | Switch to an integration test with real components |

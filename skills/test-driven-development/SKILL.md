@@ -58,8 +58,9 @@ REFACTOR (stay green) → repeat.
 
 ### RED - Write Failing Test
 
-Write one clearly named test for one observable behavior, using real code
-unless a dependency is slow or external.
+Write one clearly named test for one observable behavior, using real
+code. A database with a local instance runs in the suite; a double
+replaces only a remote service, per writing-good-tests.md.
 
 ### Verify RED - Watch It Fail
 
@@ -111,8 +112,18 @@ Before each test body:
 2. Derive expected values independently of production helpers.
 3. Assert real behavior, not mock existence.
 
+Two named failures:
+
+- **Horizontal slicing:** several tests written before any of them
+  passes. Tell: more than one new test red at once. Each cycle is one
+  test and its minimal code; the next test answers what this one taught.
+- **Tautological test:** the expected value is computed the way the code
+  computes it, so the test can never disagree. Tell: the expectation
+  calls a production helper or repeats its formula. Use a literal, a
+  worked example, or the spec.
+
 Load [writing-good-tests.md](writing-good-tests.md) only when using mocks or
-fakes, adding test helpers or cleanup, testing source/config/documents, or
+fakes, calling a database, a service or a third-party API, adding test helpers or cleanup, testing source/config/documents, or
 deriving expected values through nontrivial helpers.
 
 ## Common Rationalizations

@@ -189,8 +189,14 @@ test-driven-development (execution):
   test cadence: type checker and touched test files during a task;
     the full suite before each commit when it takes under a minute,
     else once, at verify; /clear between rows is safe (v1.14)
+  two named failures, each with its tell: horizontal slicing (more
+    than one new test red at once) and the tautological test (v1.14)
   writing-good-tests.md loads ONLY for mocks/fakes, helpers or
-    cleanup, artifact tests, or nontrivial expected values (v1.10)
+    cleanup, artifact tests, or nontrivial expected values (v1.10);
+    also for a call to a database, service or third-party API, where
+    the far end's category picks the double: none in-process, a local
+    instance of the same engine, an in-memory fake behind a port, or
+    a mock adapter from a recorded response (v1.14)
   deviations logged in ## Deviations at the moment they are made
     (Ch. 5)
   a process notebook's stage outputs are acceptance criteria:

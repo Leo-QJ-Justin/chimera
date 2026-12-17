@@ -30,7 +30,7 @@ FILE_BUDGETS = {
     "skills/using-chimera/SKILL.md": 550,
     "skills/designing-tasks/SKILL.md": 1650,
     "skills/writing-plans/SKILL.md": 1050,
-    "skills/test-driven-development/SKILL.md": 1100,
+    "skills/test-driven-development/SKILL.md": 1200,
     "skills/verifying-before-done/SKILL.md": 750,
     "skills/finishing-a-branch/SKILL.md": 1250,
     "skills/debugging-systematically/SKILL.md": 1050,
@@ -40,7 +40,7 @@ FILE_BUDGETS = {
     "skills/explaining-clearly/SKILL.md": 700,
     "skills/writing-comparative-reports/SKILL.md": 900,
     "skills/persistent-model-discovery/SKILL.md": 600,
-    "skills/test-driven-development/writing-good-tests.md": 1500,
+    "skills/test-driven-development/writing-good-tests.md": 1750,
     "skills/exploring-reproducibly/analysis-style.md": 800,
     "skills/exploring-reproducibly/playbook-generic.md": 800,
     "skills/exploring-reproducibly/playbook-stat-tests.md": 700,
@@ -154,9 +154,15 @@ FILE_BUDGETS = {
 # /start-task and writing-plans offer subagent execution, whose
 # procedure lives in the new start-task/subagent-execution.md sibling.
 # Same ruling.
+#
+# v1.14 row 17 raised build 6250 -> 6350, test-driven-development
+# 1100 -> 1200 (two named failures, horizontal slicing and the
+# tautological test, each with its tell) and writing-good-tests
+# 1500 -> 1750 (the dependency-category table, real-adapter tests, mock drift).
+# Same ruling.
 WORKFLOW_BUDGETS = {
     "build": (
-        6250,
+        6350,
         (
             "skills/using-chimera/SKILL.md",
             "skills/designing-tasks/SKILL.md",

@@ -14,6 +14,9 @@ Avoid column is not used for that concept.
 | **Port** | An interface the core defines for something outside it. | `use_cases/ports.py` | |
 | **Adapter** | A concrete thing that plugs into a port or the outside world. | `adapters/database/sqlite_store.py`, the in-memory fake | |
 | **Seam** | A module interface where tests observe behavior or swap implementations without reaching inside. | the item-store port, where tests swap in the fake | boundary |
+| **Hypothetical seam** | A port with one adapter; it earns its place only when a second (production and test, or two backends) exists. | a store port with only the SQLite adapter | |
+| **Deletion test** | Imagine a layer deleted: if its complexity vanishes it only forwarded; if it reappears in each caller it pays rent. | | |
+| **Mock drift** | A double that returns, raises or writes what the real dependency never would. | a mock SDK returning `{"ok": True}` where the real one returns a 202 response | |
 | **Edge** | Where outside data enters the system or values cross between modules; validated once there. | `adapters/api/routes.py`, the HTTP edge | boundary |
 | **Hop budget** | Answering "what does this code do" takes about one file; every hop a reader makes pays rent. | route → use case → policy → store is 4 hops | depth budget, deep/shallow module |
 | **Deterministic boundary** | The line between code tested exactly (transforms, schemas, joins) and outputs judged by metrics (model quality). The one use of "boundary". The system design's `Determinism` column marks each module's side. | feature transforms vs model accuracy | bare "boundary" |
