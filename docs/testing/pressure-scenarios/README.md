@@ -29,6 +29,9 @@ record.
 `change-33` and `change-34` are keyed to the **v1.13 changes**, R and S
 (`docs/specs/2026-12-13-process-notebook-and-app-shape.md`).
 
+`change-35` is keyed to the **v1.14** mattpocock/skills integration
+decisions; its file carries the whole record.
+
 `change-01` to `change-13` are keyed to the **v2 spec's** change
 numbers (`docs/specs/2026-09-01-v2-improvements.md`). There is no
 `change-10`: that change created this directory.
@@ -76,3 +79,4 @@ rejected genesis phase.
 | `change-32` | **fix** — one severity scale from the reviewer to the review gate | code-reviewer, finishing-a-branch |
 | `change-33` | **v1.13 R** — a process notebook before the spec | designing-tasks, test-driven-development, design-project |
 | `change-34` | **v1.13 S** — application code gets use cases and ports | design-project, system-design template |
+| `change-35` | **v1.14 WW3** — the content layer: eight confusion causes | explaining-clearly |

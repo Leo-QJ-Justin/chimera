@@ -186,7 +186,9 @@ Part of a task moves to a later row
 Field use accumulates friction
    → /retrospect (Ch. 12): collect friction events → quality-gate
      (observed, reusable, overlap grep, form check) → verdicts →
-     improvement spec in docs/
+     improvement spec in the project's project/findings/; steering
+     text judged against creating-skills' writing-for-agents
+     reference (v1.14)
    → implement in the chimera repo: each change pressure-tested
      against its own failure story before landing (Ch. 10)
    → context cost is a gate too: tests/check-skill-budgets.py

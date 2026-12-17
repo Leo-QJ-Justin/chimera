@@ -32,11 +32,14 @@ a self-contained rationale citing the observed event inline.
      one.
    - Form check: match the edit's form to the failure type
      (prohibition + rationalization row / required template slot /
-     positive recipe / routing row).
+     positive recipe / routing row), and judge the steering text the
+     friction touched against the writing-for-agents reference in
+     chimera:creating-skills.
 3. **Verdict per candidate:** Adopt / Improve then adopt / Absorb into
    an existing change / Drop. Dropped candidates are listed with one
    line of reasoning — a dropped lesson re-surfaces otherwise.
-4. **Write the spec** to `docs/chimera-improvements-<date>.md` in the
+4. **Write the spec** to
+   `project/findings/YYYY-MM-DD-chimera-improvements.md` in the
    consuming project, in STE register (chimera:writing-in-ste),
    self-contained for an agent with no project context. Present it for
    your human partner's review; the plugin edit itself is a separate,

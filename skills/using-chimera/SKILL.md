@@ -34,7 +34,8 @@ todo per item.
 | About to claim done / fixed / passing | chimera:verifying-before-done |
 | Work complete, deciding integration | chimera:finishing-a-branch |
 | Small behavior change to already-merged work | chimera:finishing-a-branch (Amendment path, in post-loop-paths.md) |
-| Creating or editing a skill | chimera:creating-skills |
+| Creating or editing a skill, agent, CLAUDE.md or rule | chimera:creating-skills |
+| Writing a question, spec or PR body a person must follow | chimera:explaining-clearly |
 | Writing a genesis doc, spec, or text an agent must parse | chimera:writing-in-ste |
 | Profiling a corpus, comparing tools, analyzing logs — any many-instance investigation | chimera:writing-comparative-reports |
 | Retrospective on how chimera itself performed; turning project friction into plugin improvements | `/retrospect` |

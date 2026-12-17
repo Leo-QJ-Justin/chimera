@@ -1,6 +1,6 @@
 ---
 name: creating-skills
-description: Use when creating a new skill or editing an existing one - for chimera, a project, or global use - before writing or changing any SKILL.md content
+description: Use when creating or editing a skill, agent, CLAUDE.md, AGENTS.md or rules-pack file - for chimera, a project, or global use - before writing the change
 ---
 
 # Creating Skills
@@ -10,7 +10,9 @@ description: Use when creating a new skill or editing an existing one - for chim
 **Core principle:** a skill is behavior-shaping code. It earns its context
 cost or does not ship.
 
-Create a todo per step below; complete them in order.
+Create a todo per step below; complete them in order. For an agent,
+`CLAUDE.md`, `AGENTS.md` or rules-pack edit, skip Step 1 and the
+frontmatter rules; the wording rules and Step 4 still apply.
 
 ## Step 1: The Gate — should this be a skill at all?
 
@@ -36,8 +38,9 @@ instead | Drop.** Only "Create" proceeds to Step 2.
   (`creating-skills`, not `skill-creation`). Register every new skill in
   the routing table, `tests/check-skill-budgets.py`, and the README.
 - `description`: third person, starts "Use when …", and states **only
-  triggering conditions, never process. Include symptoms, errors, synonyms,
-  and "about to violate" moments. Limit it to 30 words and 200 characters.
+  triggering conditions**, never process: one trigger per distinct case,
+  leading word first, including "about to violate" moments. Synonyms of
+  one case are one trigger. Limit it to 30 words and 200 characters.
 - Body: Overview (core principle in 1-2 sentences) → When to Use → the
   process → Quick Reference / tables → Common Mistakes.
 - Context budget: always-loaded files ≤150 words; frequently loaded files
@@ -53,6 +56,10 @@ instead | Drop.** Only "Create" proceeds to Step 2.
   never a personal name, and never a reference to a past conversation
   ("as agreed", "per our discussion"). Decisions are recorded with a role
   and a date.
+
+Wording - pointers, completion criteria, leading words, positive
+targets, pruning: **Load** `writing-for-agents.md` before you draft or
+judge it.
 
 ## Step 3: Match the Form to the Failure
 
