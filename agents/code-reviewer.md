@@ -159,7 +159,7 @@ it turned red. A new test that stays green has proven nothing.
   skipping silently.
 
 **Data correctness (HIGH, ML/data projects):** schema/shape assumptions
-unchecked at boundaries; silent NaN propagation; joins that can duplicate
+unchecked at edges; silent NaN propagation; joins that can duplicate
 or drop rows without a guard; leakage — future information reachable by a
 training path.
 

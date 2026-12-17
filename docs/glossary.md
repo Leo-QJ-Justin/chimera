@@ -1,0 +1,34 @@
+# Chimera vocabulary
+
+One meaning per term, across skills, agents, templates and rules. A
+skill that needs one of these concepts uses the name here; a term in the
+Avoid column is not used for that concept.
+
+## Code design
+
+| Term | Meaning | Example (`skeletons/app-slice`) | Avoid |
+|---|---|---|---|
+| **Module** | Any chunk of code with an outside and an inside: a function, class or package. | `use_cases/approve_held_item.py` | component, unit, service |
+| **Interface** | Everything a caller must know to use a module: names, types, invariants, ordering, error modes. | `approve_held_item(...)` and what it raises | boundary |
+| **Implementation** | The code inside a module, which callers need not know. | the body of `approve_held_item.py` | |
+| **Port** | An interface the core defines for something outside it. | `use_cases/ports.py` | |
+| **Adapter** | A concrete thing that plugs into a port or the outside world. | `adapters/database/sqlite_store.py`, the in-memory fake | |
+| **Seam** | A module interface where tests observe behavior or swap implementations without reaching inside. | the item-store port, where tests swap in the fake | boundary |
+| **Edge** | Where outside data enters the system or values cross between modules; validated once there. | `adapters/api/routes.py`, the HTTP edge | boundary |
+| **Hop budget** | Answering "what does this code do" takes about one file; every hop a reader makes pays rent. | route → use case → policy → store is 4 hops | depth budget, deep/shallow module |
+| **Deterministic boundary** | The line between code tested exactly (transforms, schemas, joins) and outputs judged by metrics (model quality). The one use of "boundary". The system design's `Determinism` column marks each module's side. | feature transforms vs model accuracy | bare "boundary" |
+| **Value forms** | The task-spec element that gives each value's one representation, not only its type. | `item_id`: UUID string, never empty | Interfaces, as a section name |
+| **Transaction scope** | What commits together or not at all. | approve and audit log in one transaction | transaction boundary |
+| **Scope** | What a project or task covers and what it leaves out. | "pilot sites only" | scope boundary |
+| **Limit values** | Test inputs at the ends of a range. | 0, 1 and the maximum item count | boundary cases |
+| **Decision limits** | What an agent decides alone and what it returns as a question. | a profiler drops a constant column, asks about a truncation | "The Boundary" |
+
+## Where terms live in a project
+
+| Table | Holds | Lives in |
+|---|---|---|
+| Terms | Domain words a requirement or stakeholder uses, with an Avoid column | the PRD, `project/requirements.md` |
+| Concepts | Every name the design introduces, with kind, grain, owner and an Avoid column | the system design, `project/design.md` |
+
+A project keeps no separate glossary file: these two tables are its
+vocabulary.

@@ -100,5 +100,5 @@ shape and the file layout stay the design phase's to propose, and where
 this session holds a proposal, the row cites the note that holds it. If the
 task renegotiated a requirement it realized, amend `project/requirements.md` in the
 same commit — an `FR-N` that no longer matches shipped behavior is a
-stale label. Genesis-level changes (a new module boundary, a new requirement)
+stale label. Genesis-level changes (a new module interface, a new requirement)
 stay `/design-project` work.

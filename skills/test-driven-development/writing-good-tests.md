@@ -23,7 +23,7 @@ a mock when the real dependency proves slow or external.
 Before writing the test body, answer: **what production change should
 make this test fail — and is that change a bug or a decision?** A test
 earns its place by catching a wrong branch, missing side effect, wrong
-argument, boundary case, or broken contract.
+argument, limit value, or broken contract.
 
 **Derive expectations independently.** Use literals and hand-checked
 fixtures; table-driven tests with literal `want` values are the preferred
@@ -59,12 +59,12 @@ exit codes. Documents that instruct agents are tested by the consuming
 agent's behavior; prose for humans earns no test at all.
 
 **Your code, not the framework.** Test the contract your code makes at
-its boundaries — the route you register, the query you emit, the payload
+its edges — the route you register, the query you emit, the payload
 you produce. Upstream mechanics are their maintainers' tests to write
 (the classic: asserting your router invokes a registered handler — that
 is the framework's test, not yours). When upstream behavior genuinely
 surprised you, write one narrow characterization test naming the
-assumption. The same boundary applies inside your code: constructors,
+assumption. The same limit applies inside your code: constructors,
 getters, constants, and trivial forwarding earn tests only when they
 validate, normalize, default, derive, enforce, or cause side effects —
 otherwise assert the first consumer-visible result that depends on them.
@@ -182,7 +182,7 @@ test as tautological.
 | Write any test | Name the break it catches — a bug, not a decision |
 | Build an expected value | Derive it by hand; never with the code under test |
 | Test a script or document | Run it / pressure-test its consumer; never grep its text |
-| Reach for a dependency test | Test your boundary contract, not their documented mechanics |
+| Reach for a dependency test | Test your seam contract, not their documented mechanics |
 | Want to assert on a mocked element | Test the real component, or unmock it |
 | Are about to mock a method | Learn its side effects; mock the slow/external level |
 | Build a mock response | Mirror the real structure completely |

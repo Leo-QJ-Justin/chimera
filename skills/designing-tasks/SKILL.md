@@ -41,7 +41,7 @@ You MUST create a todo for each item and complete them in order:
    Present rules per *Approve Against Cases, Not Prose*.
 6. **Write the design doc** — `project/specs/YYYY-MM-DD-<topic>.md`, commit it.
 7. **Self-review** — check placeholders, consistency, scope, ambiguity, and
-   any flow sketch against the file-depth budget. Then run:
+   any flow sketch against the hop budget. Then run:
    - **Instance check:** every statement of the form "the data does /
      never does" carries an instance citation — file, section, page, or
      a count over the pinned set. One without is a placeholder.
@@ -63,7 +63,7 @@ You MUST create a todo for each item and complete them in order:
   are acceptance criteria unless explicitly renegotiated. Any aggregate
   ships with its failing or differing instances: identity, expected,
   observed, verdict, and a stated cap, from the same code.
-- Interfaces: exact inputs/outputs; if `project/design.md` exists, name
+- Value forms: exact inputs/outputs; if `project/design.md` exists, name
   touched modules and honor their I/O contracts. **A type is not a form:**
   state each value's one representation, two or three inputs mapping to it,
   and its source rule. `str` is a type; "lowercase ISO-639-1, from the
@@ -73,7 +73,7 @@ You MUST create a todo for each item and complete them in order:
 - Flow sketch (required when the task adds or reshapes modules or a
   workflow): a short diagram tracing one input through named functions
   and files, answering shaping-workflows.md's questions. If a call
-  exceeds the project's depth budget, justify every hop or flatten it.
+  exceeds the project's hop budget, justify every hop or flatten it.
   The default is two files per call: a point that calls for
   justification, not a target.
 - Safeguards (when the task adds, keeps or removes one): per

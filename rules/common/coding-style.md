@@ -2,7 +2,7 @@
 
 Rules for structure and control flow, in any language.
 
-## Depth budget
+## Hop budget
 
 Answering "what does this code do" should take about one file. Every
 layer pays rent: behavior of its own, a transaction or invariant it
@@ -43,7 +43,7 @@ a guarantee a caller relies on, and then it wraps or narrows the shared
 type rather than re-declaring its fields; a stage name alone earns
 nothing. Never
 replace that guarantee with checks repeated at each use site - one
-check at the boundary that needs it is fine. A wrapper that adds
+check at the edge that needs it is fine. A wrapper that adds
 identity, such as `Saved(id, values)`, contains the shared type rather
 than copying its fields.
 
@@ -85,9 +85,9 @@ chooses among, and the sequencer calls the selected implementation.
 
 Where anything is recorded per item, the loop over items shows in the
 owner; a bulk helper hides it unless bulk execution is itself a
-required behavior or performance boundary.
+required behavior or a measured performance need.
 
-Plain values cross boundaries, never config objects or source handles.
+Plain values cross interfaces, never config objects or source handles.
 Domain objects never touch infrastructure - no trackers, no logging
 sinks, no file paths.
 
@@ -97,8 +97,11 @@ One home per concern, flat and predictable. A new capability gets a
 sibling file, not a new layer. Separate independent behavior, genuine
 variation points (peer implementations behind one contract),
 infrastructure access, and operations that own an invariant. Keep
-tightly coupled lifecycle steps together. Never create a boundary only
+tightly coupled lifecycle steps together. Never create a module only
 to spread lines across files.
+
+A **seam** is a module interface where tests observe behavior or swap
+implementations without reaching inside.
 
 ## Declaration over inheritance
 

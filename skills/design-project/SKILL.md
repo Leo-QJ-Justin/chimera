@@ -95,7 +95,7 @@ Commitments come in three kinds:
 1. **Format and input requirements.** What submissions the system
    accepts; what is out and handled by explicit workaround instead of
    system complexity.
-2. **Scope boundaries.** Which subset of the observed variation the
+2. **Scope.** Which subset of the observed variation the
    pilot commits to supporting; what is deferred, with its trigger.
 3. **The persistent model** — when its trigger fires, invoke
    chimera:persistent-model-discovery and produce
@@ -169,7 +169,7 @@ Phase 2.
 Tradeoff discussion. Every decision records pros / cons / alternatives /
 decision, saved as ADRs in `project/adr/NNN-<slug>.md`.
 
-- Application: stack, module boundaries, integrations, hosting.
+- Application: stack, module interfaces, integrations, hosting.
 - ML/data: data stack, pipeline orchestration, batch vs streaming, serving,
   experiment tracking, data versioning — plus modeling **constraints only**
   (latency, interpretability, compute budget, candidate approaches). The
@@ -243,7 +243,7 @@ holds each name the design adds to the PRD's domain terms: identifiers
 with their grain, stages, statuses with their guarantee, shapes with
 their owning module, and tables with the meaning of one row.
 
-The `Boundary` column marks each module deterministic or probabilistic
+The `Determinism` column marks each module deterministic or probabilistic
 and decides what can be tested; every probabilistic module names the
 output contract that fails closed. Drop the column when nothing in the
 system is probabilistic.

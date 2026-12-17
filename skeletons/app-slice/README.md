@@ -46,7 +46,7 @@ POST /items/{id}/approve  {"version": n}
 
 A new use case gets a sibling module in `use_cases/` and its route in
 `adapters/api/`. It gets a port only for a second implementation, a
-useful fake or an important test boundary. A new store implementation
+useful fake or an important seam. A new store implementation
 gets a sibling module in `adapters/` and joins the `under_test`
 fixture's parameters in `tests/contract/`.
 

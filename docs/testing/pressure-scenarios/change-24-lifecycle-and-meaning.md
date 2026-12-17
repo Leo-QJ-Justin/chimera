@@ -1,7 +1,7 @@
 # Improvement J (change-24) — lifecycle owners, one home per meaning, names by grain
 
 **Absorbs:** v1.12 spec Change J; field events E1, E2, E3, E5, E6, E9.
-**Edited surfaces:** `rules/common/coding-style.md` (Depth budget,
+**Edited surfaces:** `rules/common/coding-style.md` (Hop budget,
 Duplicate horizontally, new *One home per meaning*, new *Name by meaning
 and grain*, Orchestrators are sequencers, Partition wide, Failure
 sorting, checklist).

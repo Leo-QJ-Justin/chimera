@@ -30,7 +30,7 @@ For the change as a whole, record:
 - the tests that prove the exact output shapes and the preserved
   behavior.
 
-Adapt a historical format at one named reader boundary. The adapter
+Adapt a historical format at one named reader edge. The adapter
 keeps every choice an artifact records explicitly, such as a selected
 subset. A malformed entry is recorded as invalid evidence or refuses
 the artifact; it never becomes a success-shaped default. Never replace

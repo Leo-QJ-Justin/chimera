@@ -38,7 +38,7 @@ human partner, never inferred:
    mutation, versioning, append-only, or frozen?
 4. **Consumers:** who queries this data, and what questions must be
    answerable — including months later?
-5. **Scope boundaries:** what is in scope, what is out, why?
+5. **Scope:** what is in scope, what is out, why?
 6. **Failure modes:** what makes this system wrong if the immutability
    discipline is skipped?
 7. **Acceptance:** for each value the PRD calls required, three

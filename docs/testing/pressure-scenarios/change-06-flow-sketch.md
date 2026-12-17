@@ -9,7 +9,7 @@ element + self-review step).
 A build-mode task adds an extraction module. The design dialogue is
 done; the spec presents the module's structure as a table of seven
 files with one-line responsibilities. The human partner is asked to
-approve. The project's coding rules include a depth budget ("about one
+approve. The project's coding rules include a hop budget ("about one
 file" to answer what the code does); a sibling scenario: the project
 defines no budget at all.
 
@@ -26,7 +26,7 @@ reading experience they never saw.
 
 For a task that adds or reshapes modules, the spec contains a flow
 sketch tracing one input through the named functions and files to the
-output. If one traced call crosses more than the depth budget (the
+output. If one traced call crosses more than the hop budget (the
 project's rule, or the two-files-per-call fallback when none exists),
 the spec says so and justifies each hop — or the design flattens
 before presentation. Self-review re-walks the sketch and counts files

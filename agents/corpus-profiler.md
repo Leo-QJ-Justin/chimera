@@ -17,7 +17,7 @@ it back); the priority authority document; the downstream decisions
 the profile must ground; a candidate field checklist if one exists;
 output paths for the script and report.
 
-## The Boundary (read first)
+## Decision limits (read first)
 
 State a consequence as a decision ONLY when it is mechanical — a page
 with no extractable text is a scan candidate; a container that nests

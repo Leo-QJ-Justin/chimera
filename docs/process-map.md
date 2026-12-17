@@ -4,7 +4,8 @@
 > any change that alters a flow. (Ch. N) marks the v2 change that
 > introduced an element; (v1.10 X) marks the v1.10 improvement, A to I,
 > that introduced one, (v1.12 X) the v1.12 change, J to Q, and (v1.13 X)
-> the v1.13 change, R or S; a bare (v1.10) marks the same release's
+> the v1.13 change, R or S, and (v1.14) the mattpocock/skills
+> integration; a bare (v1.10) marks the same release's
 > context-budget pass, which changed what loads rather than what the loop
 > does.
 
@@ -32,7 +33,7 @@ Phase 1a DATA-CONTACT SPIKE   (Ch. 2) fires when a real corpus or
    ↓
 Phase 1b BIND             (Ch. 8) convert evidence into commitments,
    each as evidence → constraint → implications:
-   • format/input requirements   • scope boundaries
+   • format/input requirements   • scope
    • persistent model — if external consumers / audit trail /
      migration-cost triggers fire → persistent-model-discovery
      skill → project/technical-requirements.md → human approval
@@ -55,7 +56,9 @@ Phase 3  SYSTEM DESIGN    preamble states grain / immutability /
                           consumers per the TRD, verbatim (Ch. 8, 11);
                           Concepts table first: every name the design
                           adds, with kind, grain and owner; PRD Terms
-                          hold domain terms only; edge modules; data
+                          hold domain terms only; both tables
+                          list rejected synonyms as Avoid (v1.14);
+                          edge modules; data
                           flow shows per-item scope, commits and
                           safeguards; added mechanisms listed for the
                           owner (v1.12 Q);
@@ -87,14 +90,14 @@ designing-tasks:
   a rule is presented as 3+ traced cases; a bulk artifact is
     produced one unit first and ruled on (v1.10 A)
   spec carries: Decisions section (Ch. 1) + flow sketch against the
-    depth budget (Ch. 6)
+    hop budget (Ch. 6)
   flow sketch answers grain, lifecycle owner, commit scope and
     failure policy before helpers; existing vocabulary read first;
     a safeguard the coding rules require is recorded with its
     failure; each mechanism beyond that is ASKED; a declined
     proposal is listed visibly with the failure it would prevent;
     shared root words keep one meaning (v1.12 L)
-  interfaces state the FORM of each value, not only its type;
+  value forms state the FORM of each value, not only its type;
     every aggregate ships the instances behind it (v1.10 C)
   STE register; notation defined at first use (Ch. 3)
   spec carries Evidence when step 1b ran: notebook, findings,

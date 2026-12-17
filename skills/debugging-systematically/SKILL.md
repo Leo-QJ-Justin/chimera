@@ -47,10 +47,10 @@ You MUST complete each phase before proceeding to the next.
 
 4. **Gather Evidence in Multi-Component Systems**
 
-   For multiple components, instrument boundaries before proposing fixes:
+   For multiple modules, instrument each edge before proposing fixes:
 
    ```
-   For EACH component boundary:
+   For EACH edge between modules:
      - Log what data enters the component
      - Log what data exits the component
      - Verify environment/config propagation
