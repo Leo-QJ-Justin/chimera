@@ -27,7 +27,7 @@ ROOT = Path(__file__).resolve().parents[1]
 # word count freezes the file instead of constraining it, and passes forever
 # without ever having said anything.
 FILE_BUDGETS = {
-    "skills/using-chimera/SKILL.md": 500,
+    "skills/using-chimera/SKILL.md": 550,
     "skills/designing-tasks/SKILL.md": 1650,
     "skills/writing-plans/SKILL.md": 1050,
     "skills/test-driven-development/SKILL.md": 1100,
@@ -61,8 +61,10 @@ FILE_BUDGETS = {
     "skills/start-task/SKILL.md": 900,
     "skills/retrospect/SKILL.md": 400,
     "skills/new-project/SKILL.md": 500,
-    "skills/new-project/trackers.md": 800,
+    "skills/new-project/trackers.md": 900,
     "skills/grilling/SKILL.md": 400,
+    "skills/triage/SKILL.md": 700,
+    "skills/triage/triage-records.md": 600,
 }
 
 # v1.12 raised four ceilings (build 5300 -> 5600, tabular-eda 7500 -> 7600,
@@ -130,6 +132,10 @@ FILE_BUDGETS = {
 # tracker recipe, a row under a feature spec gets delta design and a row
 # note, and the test cadence (touched tests while working, the full suite
 # once at verify) is written where execution reads it. Same ruling.
+#
+# v1.14 row 12 raised using-chimera 500 -> 550 (a /triage routing row)
+# and new-project/trackers.md 800 -> 900 (triage recipes per tracker).
+# The build bundle absorbs the routing row inside its 6150. Same ruling.
 WORKFLOW_BUDGETS = {
     "build": (
         6150,

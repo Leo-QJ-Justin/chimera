@@ -7,6 +7,14 @@ follows [SemVer](https://semver.org/).
 ## [Unreleased]
 
 ### Added
+- **`/triage`**: sorts issues other people filed. It reads, searches the
+  code by concept and `project/out-of-scope/`, verifies (reproduces a
+  bug), then routes on the partner's choice: new row, Amendment path,
+  bug, needs info, or wontfix. Briefs, triage notes and rejection records
+  in `triage/triage-records.md`; every comment carries an AI disclaimer
+  and is posted on the partner's yes. Tracker template and recipes gain
+  `needs-triage`, `needs-info`, `wontfix` and three operations. Walked
+  in `change-44`.
 - **`/start-task #N`:** with a tracker recipe, the input may be an issue;
   a blank input lists ready work. The issue is claimed (assigned,
   `in-progress`) before design and closed after integration.

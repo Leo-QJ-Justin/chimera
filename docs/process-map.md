@@ -218,6 +218,16 @@ Small behavior change to already-merged work
      commit — docs, fixtures, labelled data, tests, prompts (v1.10 D);
      with no branch, that one commit is its Step 0b (v1.12 P)
 
+An issue filed from outside the loop
+   → /triage (v1.14): read, search the code by concept and
+     project/out-of-scope/, verify (reproduce a bug); the partner
+     picks a route: new row (brief, roadmap row per
+     breaking-down.md), Amendment path, bug (brief with the
+     reproduction, debugging first), needs info (triage notes), or
+     wontfix (already built, or a rejection record linked from the
+     PRD Non-goals when it bounds the project); every comment carries
+     the AI disclaimer and is posted on the partner's yes
+
 Part of a task moves to a later row
    → Split path in finishing-a-branch/post-loop-paths.md: a named
      branch, never a stash; named in the inheriting row, the
