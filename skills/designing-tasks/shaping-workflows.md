@@ -2,7 +2,7 @@
 
 > Sibling of `SKILL.md`. **Load when:** the task adds or reshapes a
 > workflow, a data model, a stored table, an identifier, a status or a
-> name. The questions below go into the spec's Interfaces, Flow sketch
+> name. The questions below go into the spec's Value forms, Flow sketch
 > and Safeguards elements; the coding rules say what good answers look
 > like.
 
@@ -12,12 +12,12 @@ Before proposing a name, model or status, find the term and
 representation already used for the concept: the system design's
 Concepts table for names the design introduced, the PRD Terms table for
 domain terms, then the code, storage and config around the changed
-boundary. Note which values are authoritative and which are
+edge. Note which values are authoritative and which are
 projections. A new term or type names its difference in values,
 identity, lifetime, authority, behavior or guarantee; otherwise the
 design uses the existing one.
 
-## Interfaces: what each new model is
+## Value forms: what each new model is
 
 For each new or reshaped model, say whether it holds new values, plays a
 lifecycle role over existing values, adds identity, collects items, or
@@ -37,12 +37,12 @@ Answer each that applies:
 - which errors stop one item, the whole invocation, or neither.
 
 For a task that writes persistent state, also name each table's row
-grain, who inserts and who updates it, and the transaction boundaries,
+grain, who inserts and who updates it, and the transaction scope,
 and separate source evidence, working state and decision history. A row
 that records an unsaved item's rejection is not redundant because no
 working row exists.
 
-A hop past the depth budget is justified by behavior it owns, a
+A hop past the hop budget is justified by behavior it owns, a
 transaction or invariant, or a second production caller - never by
 shortening its caller. A test is not a second caller. Isolation never
 splits one workflow's tightly coupled steps across modules.
@@ -53,7 +53,7 @@ The simple model carries none by default. A safeguard - lock,
 transaction, retry, audit, validation - enters by the coding rules'
 entry condition. For each one the task adds, keeps or removes, name the
 failure it prevents, the deployment assumption it relies on, and its
-owning boundary. Reuse an existing mechanism that already gives the
+owning module. Reuse an existing mechanism that already gives the
 guarantee.
 
 - Concurrency and partial failure are separate failures: any process

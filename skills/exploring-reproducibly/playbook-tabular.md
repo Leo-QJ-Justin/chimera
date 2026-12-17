@@ -92,7 +92,7 @@ Three steps per candidate, recorded as a decision:
   redundant pairs; keep one per pair and say which and why.
 - **Permutation importance** `[external]` corrects tree importance,
   which is biased toward high-cardinality features (a random ID column
-  looks important because it splits every sample). Boundary: it needs a
+  looks important because it splits every sample). Limit: it needs a
   fitted model, so it is a model-diagnostic step, not an EDA step. Reach
   for it after a first model exists, not before.
 

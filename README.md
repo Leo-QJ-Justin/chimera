@@ -152,6 +152,8 @@ Updating an installed chimera: see
   — the bare-minimum workflow set every artifact traces to
 - [v1.0 design spec](docs/specs/2026-07-29-chimera-v1-design.md)
   — every artifact defined, with rationale
+- [Vocabulary](docs/glossary.md) — one name per concept across skills,
+  agents, templates and rules
 - [Reference research](docs/research/) — deep-mining reports over
   Superpowers and ECC (consult before re-reading those repos)
 

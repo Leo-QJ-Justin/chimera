@@ -1,7 +1,7 @@
 # {{PROJECT_NAME}} — System Design
 
 > Modules and their contracts. The loop designs features *within* these
-> boundaries; changing a boundary is a genesis-level decision (new ADR).
+> module interfaces; changing one is a genesis-level decision (new ADR).
 > This document says what the system is. The ADRs say why it is that and
 > not something else; never restate their reasoning here.
 >
@@ -18,11 +18,12 @@ Values match the TRD verbatim. Delete this line when no TRD exists.}}
 {{The solution vocabulary: every name the design introduces that the PRD
 Terms table does not hold - entities, identifiers, stages, statuses,
 value shapes, tables. Code, storage, config, telemetry and diagrams use
-these names exactly. One row per concept; one concept per name.}}
+these names exactly. One row per concept; one concept per name; Avoid
+lists the synonyms ruled out.}}
 
-| Concept | Kind | One per / changes when | Owner | Meaning |
-|---|---|---|---|---|
-| {{name}} | {{entity \| identifier \| stage \| status \| shape \| table}} | {{one per ___ / changes when ___}} | {{the module that creates it}} | {{what it is}} |
+| Concept | Kind | One per / changes when | Owner | Meaning | Avoid |
+|---|---|---|---|---|---|
+| {{name}} | {{entity \| identifier \| stage \| status \| shape \| table}} | {{one per ___ / changes when ___}} | {{the module that creates it}} | {{what it is}} | {{rejected synonyms, or blank}} |
 
 {{Fill each kind this way:
 - identifier: what it identifies, and when a new one is issued. Two
@@ -47,7 +48,7 @@ a `run` module cannot both exist.}}
 
 ## Module table
 
-| Module | Responsibility | Inputs | Outputs | Depends on | Boundary |
+| Module | Responsibility | Inputs | Outputs | Depends on | Determinism |
 |--------|----------------|--------|---------|------------|----------|
 | {{name}} | {{one clear purpose}} | {{shapes named in Concepts}} | {{shapes named in Concepts}} | {{modules}} | {{deterministic \| probabilistic}} |
 
@@ -58,7 +59,7 @@ adapter implements that port. Alternative
 implementations of one step (two conversion engines) are peer modules
 behind one contract, and one module selects between them.
 
-The Boundary column decides what can be tested. If a module's output
+The Determinism column decides what can be tested. If a module's output
 can be unit tested, it is deterministic. If it depends on domain
 judgment, tradeoffs, or incomplete context, it may stay probabilistic.
 Every probabilistic module names the output contract that checks it and
@@ -84,7 +85,7 @@ application to perform.}}
 - A use case owns its ports, in its own vocabulary. An adapter
   implements a port.
 - Add a port only for a second implementation, a useful fake, or an
-  important test boundary. Otherwise the use case calls the adapter
+  important seam. Otherwise the use case calls the adapter
   directly, and this section records the event that would justify a
   port.
 - A delivery edge (a route, a UI callback, a CLI command) parses input,

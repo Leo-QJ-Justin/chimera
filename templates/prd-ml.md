@@ -11,14 +11,14 @@
 requirement or a stakeholder uses. Names the system introduces -
 identifiers, stages, statuses, tables - live in the system design's
 Concepts table. One meaning each — the document uses the term this way
-everywhere. Delete the section if empty.
+everywhere; Avoid lists the synonyms ruled out. Delete the section if empty.
 "Required", "essential" and "mandatory" name exactly the values whose
 absence stops the system from accepting the thing being described; a
 value wanted later whose absence stops nothing gets a different word.}}
 
-| Term | Meaning |
-|---|---|
-| {{term}} | {{one sentence, no synonyms}} |
+| Term | Meaning | Avoid |
+|---|---|---|
+| {{term}} | {{one sentence, no synonyms}} | {{rejected synonyms, or blank}} |
 
 ## Business understanding
 - **Objective:** {{what decision or capability this enables}}
@@ -42,7 +42,7 @@ in.}}
 - **Unit of analysis:** {{one row is one — customer? customer-month?
   session? sensor reading?}}
 - **Label definition:** {{exactly what counts as positive, including the
-  boundary cases}}
+  limit values}}
 - **Exclusions:** {{rows deliberately outside scope, and why}}
 - **Known prevalence:** {{positive rate if known; "unknown until EDA" is a
   valid answer and becomes an early roadmap row}}

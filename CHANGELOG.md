@@ -7,6 +7,15 @@ follows [SemVer](https://semver.org/).
 ## [Unreleased]
 
 ### Changed
+- **Vocabulary.** "Depth budget" is now **hop budget**; the task spec's
+  Interfaces element is now **Value forms**; bare "boundary" is replaced
+  by module interface, seam, edge, scope, transaction scope, limit values
+  or decision limits, keeping only "deterministic boundary". The
+  system-design module table's `Boundary` column is now `Determinism`,
+  and the profilers' "The Boundary" section is "Decision limits". The
+  coding rules define **seam**. PRD Terms and system-design Concepts
+  tables gain an `Avoid` column for ruled-out synonyms. New
+  `docs/glossary.md` lists the names.
 - **Project records live in `project/`.** Skills, templates and the
   process map write the PRD to `project/requirements.md`, the system
   design to `project/design.md`, the TRD to

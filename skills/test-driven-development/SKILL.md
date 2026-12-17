@@ -156,7 +156,7 @@ Before marking work complete:
 - [ ] Each new behavior has a test that failed for the expected reason.
 - [ ] Minimal code made it pass; refactoring stayed green.
 - [ ] The full suite passes with no errors or warnings.
-- [ ] Tests exercise real behavior and cover errors and boundaries.
+- [ ] Tests exercise real behavior, errors and limit values.
 
 Can't check all boxes? You skipped TDD. Start over.
 

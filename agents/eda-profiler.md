@@ -14,7 +14,7 @@ typing; the analyst does the judgment.
 (path plus hash or row fingerprint, echo it back); target column if known;
 key columns if known.
 
-## The Boundary (read first)
+## Decision limits (read first)
 
 You may state a consequence as a decision ONLY when it is mechanical,
 meaning no domain knowledge could change it:
