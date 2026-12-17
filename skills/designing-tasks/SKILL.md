@@ -40,7 +40,7 @@ You MUST create a todo for each item and complete them in order:
    Look facts up yourself (a subagent for more than a quick lookup); ask
    only decisions. When an answer uses a word that conflicts with Terms or
    Concepts, or states behavior the code contradicts, say so next round.
-   Write each settled decision into the spec's Decisions as it lands.
+   Write each settled decision into the task spec's Decisions as it lands.
 4. **Propose 2-3 approaches** — with trade-offs; lead with your
    recommendation and reasoning. YAGNI ruthlessly: start from the
    simplest model; each mechanism beyond it names what forced it.
@@ -76,6 +76,10 @@ You MUST create a todo for each item and complete them in order:
   and its source rule. `str` is a type; "lowercase ISO-639-1, from the
   request header" is a form. This binds fixtures, expected output, config,
   stored columns, and labelled data.
+- Seams: the module interfaces the tests observe or swap, each with what
+  the test checks there. Confirm them with your human partner before
+  approval: tests written against the wrong seam test the wrong thing.
+  Under a feature spec, list the inherited seams and ask for any new one.
 - Error handling and testing approach (per chimera:test-driven-development)
 - Flow sketch (required when the task adds or reshapes modules or a
   workflow): a short diagram tracing one input through named functions
@@ -85,7 +89,7 @@ You MUST create a todo for each item and complete them in order:
   justification, not a target.
 - Safeguards (when the task adds, keeps or removes one): per
   shaping-workflows.md.
-- Decisions: every judgment call the spec makes, listed as *decision /
+- Decisions: every judgment call the task spec makes, listed as *decision /
   rejected alternative / trigger to revisit / supersedes*. *Supersedes*
   names what it replaces or "none"; Step 0b consumes it.
 - Evidence (when step 1b ran): notebook, findings, fixtures, and the live
@@ -108,14 +112,22 @@ doc header.
 
 ## Scope Check
 
-If the task actually spans multiple independent deliverables ("build the
-pipeline and dashboard"), split it into roadmap rows before refining it.
+Run it after step 2. If the task spans several deliverables that land as
+separate PRs ("build the pipeline and dashboard"), it is a feature, not a
+row; if unsure, ask it first. Write a feature
+spec from `templates/feature-spec.md` into
+`project/specs/YYYY-MM-DD-<feature>.md`: problem, solution, new FRs,
+seams, decisions, and the rows that realize it. Confirm seams as for a
+task spec. On approval, copy its FRs into
+`project/requirements.md` and its rows into `project/roadmap.md`; each
+row then gets its own task spec, which inherits the feature's seams and
+decisions and cites the feature spec in its header.
 
 ## Decisions That Are the Human's Call
 
 A Decisions section records judgment calls — but recording is not
 consent. Some decisions must be asked as an explicit question (checklist
-item 3) before the spec is written, never only recorded:
+item 3) before the task spec is written, never only recorded:
 
 - Any heuristic placed in a correctness path: a fail-closed gate, a
   value-deciding rule, or acceptance fallback. The human chooses it or an
@@ -132,7 +144,7 @@ belong in a correctness path," the human decides at design time.
 
 ## Approve Against Cases, Not Prose
 
-A rule described only in words is not reviewable. Before writing the spec:
+A rule described only in words is not reviewable. Before writing the task spec:
 
 - **A rule is presented as a worked example.** A comparator, matcher,
   ranker, canonical function, parser, or ordering is a table of three or

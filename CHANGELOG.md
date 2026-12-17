@@ -7,6 +7,15 @@ follows [SemVer](https://semver.org/).
 ## [Unreleased]
 
 ### Added
+- **Feature specs** (`templates/feature-spec.md`): when a task spans
+  several PRs, `designing-tasks` writes one feature spec (problem,
+  solution, new FRs, seams, decisions, rows). On approval its FRs go to
+  the PRD and its rows to the roadmap; each row gets a task spec that
+  inherits the feature's seams. Walked in `change-38`.
+- **Seams in the task spec:** the module interfaces tests observe or
+  swap, confirmed with the human partner before approval.
+- **Levels of work** in the glossary: feature, feature spec, row, task
+  spec, plan task.
 - **Grilling rounds** replace one-question-per-message in
   `designing-tasks` Step 3 and `/design-project`: each round asks every
   question whose prerequisites are settled, numbered, with a

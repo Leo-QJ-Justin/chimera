@@ -28,8 +28,8 @@ ROOT = Path(__file__).resolve().parents[1]
 # without ever having said anything.
 FILE_BUDGETS = {
     "skills/using-chimera/SKILL.md": 500,
-    "skills/designing-tasks/SKILL.md": 1400,
-    "skills/writing-plans/SKILL.md": 950,
+    "skills/designing-tasks/SKILL.md": 1500,
+    "skills/writing-plans/SKILL.md": 1000,
     "skills/test-driven-development/SKILL.md": 1050,
     "skills/verifying-before-done/SKILL.md": 750,
     "skills/finishing-a-branch/SKILL.md": 1250,
@@ -94,9 +94,15 @@ FILE_BUDGETS = {
 # designing-tasks Step 3 now carries the grilling-round format that
 # /design-project and /grilling point to, and Step 0b names when a
 # decision becomes an ADR. Same ruling; the compression pass is last.
+#
+# v1.14 row 6 raised four more (build 5850 -> 5950, tabular-eda 7850 ->
+# 7950, designing-tasks 1400 -> 1500, writing-plans 950 -> 1000): the
+# Scope Check now writes a feature spec for work that spans several rows,
+# the task spec gains a Seams element, and "spec" is qualified where
+# feature spec and task spec both occur. Same ruling.
 WORKFLOW_BUDGETS = {
     "build": (
-        5850,
+        5950,
         (
             "skills/using-chimera/SKILL.md",
             "skills/designing-tasks/SKILL.md",
@@ -107,7 +113,7 @@ WORKFLOW_BUDGETS = {
         ),
     ),
     "tabular-eda": (
-        7850,
+        7950,
         (
             "skills/using-chimera/SKILL.md",
             "skills/designing-tasks/SKILL.md",

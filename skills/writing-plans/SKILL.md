@@ -53,7 +53,7 @@ Every plan MUST start with:
 > and git log over conversation memory.
 
 **Mode:** build | exploration
-**Spec:** project/specs/<the approved spec/brief this implements>
+**Spec:** project/specs/<the approved task spec or brief this implements>
 **Goal:** [one sentence]
 
 ## Global Constraints
