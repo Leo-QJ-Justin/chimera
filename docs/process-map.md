@@ -193,6 +193,26 @@ finishing-a-branch:
   Step 1  green suite → menu (merge / PR / keep); after
     integration the issue is closed per the tracker recipe (v1.14)
 
+Feature run — /run-feature (v1.14), build rows of an approved feature
+  spec of three or more rows; the main session is the controller:
+  delta design for every row with the partner, correctness-path
+  choices asked up front → rows ready-for-agent →
+  integration branch feature/<slug> in the main checkout, feature
+  ledger (row states), shared context file (seams, decisions,
+  Concepts rows) →
+  per frontier row (computed from roadmap + ledger, never tracker
+  counts), at most three running at once, in parallel, rows sharing a
+  module serialised:
+    worktree row/<slug> from the integration tip → planner subagent →
+    ignored files copied, preconditions in the worktree (fail = row
+    held) → subagent execution → Step 0 review with mutation proof
+  per clean row, one at a time: merger merges the integration tip in,
+    full suite, behavior-changing resolution reviewed → fast-forward;
+    a must-ask pause holds only its row →
+  feature check (name drift, duplicated mechanisms, stale documents) →
+  finishing-a-branch Steps 0b and 1, once → one PR to main, merged by
+  the partner; a run that stops with rows open leaves a draft PR
+
 ## 3. Exploration-mode task — /start-task
 
 Phase 1: a row naming a parked branch re-validates its notes by

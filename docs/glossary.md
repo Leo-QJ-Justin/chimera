@@ -61,9 +61,11 @@ vocabulary.
 |---|---|---|
 | **Feature** | One capability that spans several roadmap rows. | epic |
 | **Feature spec** | The record of a feature: problem, solution, new FRs, seams, decisions, rows. Template: `templates/feature-spec.md`. | PRD, for this |
-| **Row** | One roadmap entry: one branch, one PR, one task spec (or brief). | ticket, story |
+| **Row** | One roadmap entry: one branch, one PR, one task spec (or brief). Under `/run-feature`, one merge into the integration branch instead of one PR. | ticket, story |
 | **Task spec** | The record `designing-tasks` writes for a row with no feature spec above it. | bare "spec" where both occur |
 | **Plan task** | One step of an implementation plan; ends in one green commit. | task, where a row is meant |
+| **Integration branch** | `feature/<slug>`: where `/run-feature` merges a feature's reviewed rows; it reaches main as one PR. | |
+| **Frontier** | The rows whose Depends on rows have all merged, computed from the roadmap and the feature ledger. | ready queue |
 | **Row note** | The short record of a row under an approved feature spec: the decisions the feature spec left open. Written by delta design. | task spec, for this |
 
 ### Issue tracker
@@ -83,7 +85,7 @@ The labels and mapping are defined once, in `templates/issue-tracker.md`;
 | **Rejection record** | `project/out-of-scope/<concept>.md`: why a requested concept is not built, and every issue that asked. | |
 | **Questionnaire** | A document that collects the facts a decision waits on from the one person who holds them; answered copies live in `project/research/`. | survey |
 | **Subagent execution** | Phase 4 run by one implementer subagent per plan task, each reviewed before the next; the main agent is the controller. Home: `start-task/subagent-execution.md`. | SDD |
-| **Ledger** | `plans/<task-slug>.ledger.md`: each task's completion, fix rounds and rulings; what a resumed controller trusts with `git log`. | progress file |
+| **Ledger** | `plans/<task-slug>.ledger.md`: each task's completion, fix rounds and rulings; what a resumed controller trusts with `git log`. `/run-feature` adds a feature ledger, `plans/<slug>.feature-ledger.md`: one line per row with its state. | progress file |
 | **Ruling** | A decision the controller makes without the partner, logged as `Ruling: what - why - cost if wrong`. Never for a must-ask item. | |
 | **Vertical slice** | A row or plan task that delivers one behavior through every module it needs, tested end to end. | horizontal layer, module-by-module rows |
 | **Walking skeleton** | Row 1: the thinnest input-to-output path through every module, tested end to end. ML: the whole pipeline on a sample, with a baseline. | |

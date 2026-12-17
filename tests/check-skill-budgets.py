@@ -66,6 +66,10 @@ FILE_BUDGETS = {
     "skills/triage/SKILL.md": 700,
     "skills/questionnaire/SKILL.md": 600,
     "skills/start-task/subagent-execution.md": 1100,
+    # run-feature (v1.14 row 15): the GREEN walk found 15 gaps in a 900-word
+    # draft (worktree ownership, merge order, held rows, deadlock stop); the
+    # fixes cost about 230 words. User-invoked, so it never sits in a bundle.
+    "skills/run-feature/SKILL.md": 1250,
     "skills/triage/triage-records.md": 600,
 }
 
