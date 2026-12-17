@@ -12,6 +12,8 @@ You write no production code yourself.
 
 **Nothing reaches main without review.** Implementers commit on this
 row's branch. Nobody merges; finishing-a-branch does that after Step 0.
+Under `/run-feature`, its merger folds the reviewed row into the
+feature's integration branch instead.
 
 ## Setup
 

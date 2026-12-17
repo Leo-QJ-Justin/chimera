@@ -91,3 +91,4 @@ rejected genesis phase.
 | `change-44` | **v1.14 T1, T3, T4** — /triage | triage, using-chimera, issue-tracker template |
 | `change-45` | **v1.14 Q1–Q3** — /questionnaire | questionnaire, design-project |
 | `change-46` | **v1.14 X1–X5, T2** — subagent execution | start-task, writing-plans |
+| `change-47` | **v1.14 P1–P3, X3** — /run-feature | run-feature, using-chimera, designing-tasks |

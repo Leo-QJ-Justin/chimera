@@ -7,6 +7,14 @@ follows [SemVer](https://semver.org/).
 ## [Unreleased]
 
 ### Added
+- **`/run-feature`**: runs every row of an approved feature spec. Delta
+  design for all rows in one sitting with the partner, then up to three
+  frontier rows at a time, each in its own worktree, executed by
+  subagents and reviewed (Step 0, mutation proof) before a merger folds
+  it into the `feature/<slug>` integration branch. Rows sharing a module
+  are serialised; one feature-level check (name drift, duplicated
+  mechanisms, stale documents), Step 0b once, and one PR to main that
+  the partner merges. Walked in `change-47`.
 - **Subagent execution** (`start-task/subagent-execution.md`): an
   option in `/start-task` Phase 4, offered for a long plan, an absent
   partner or a `ready-for-agent` issue. One implementer per task from a
