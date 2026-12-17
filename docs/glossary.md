@@ -51,3 +51,13 @@ vocabulary.
 |---|---|---|
 | **Grilling round** | One message asking, numbered, every question whose prerequisites are settled; each with a recommendation worded so "yes" accepts it. Format home: `designing-tasks` Step 3. | one question at a time |
 | **Three-gate test** | A decision becomes an ADR when it is hard to reverse, surprising without its context, and a real trade-off. Applied at `finishing-a-branch` Step 0b. | |
+
+### Levels of work
+
+| Term | Meaning | Avoid |
+|---|---|---|
+| **Feature** | One capability that spans several roadmap rows. | epic |
+| **Feature spec** | The record of a feature: problem, solution, new FRs, seams, decisions, rows. Template: `templates/feature-spec.md`. | PRD, for this |
+| **Row** | One roadmap entry: one branch, one PR, one task spec (or brief). | ticket, story |
+| **Task spec** | The record `designing-tasks` writes for one row; inherits a feature spec's seams and decisions when one exists. | bare "spec" where both occur |
+| **Plan task** | One step of an implementation plan; ends in one green commit. | task, where a row is meant |

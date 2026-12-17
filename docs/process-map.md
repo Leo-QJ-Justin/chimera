@@ -94,8 +94,13 @@ designing-tasks:
     accepted heuristic names an input it gets wrong (v1.10 A)
   a rule is presented as 3+ traced cases; a bulk artifact is
     produced one unit first and ruled on (v1.10 A)
-  spec carries: Decisions section (Ch. 1) + flow sketch against the
-    hop budget (Ch. 6)
+  scope check: work that spans several PRs is a feature → feature
+    spec (templates/feature-spec.md): new FRs, seams, decisions,
+    rows; on approval FRs go to the PRD, rows to the roadmap, and
+    each row gets a task spec that inherits its seams (v1.14)
+  task spec carries: Decisions section (Ch. 1) + flow sketch against
+    the hop budget (Ch. 6); Seams, confirmed with the human partner
+    before approval (v1.14)
   flow sketch answers grain, lifecycle owner, commit scope and
     failure policy before helpers; existing vocabulary read first;
     a safeguard the coding rules require is recorded with its
