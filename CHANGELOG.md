@@ -6,6 +6,17 @@ follows [SemVer](https://semver.org/).
 
 ## [Unreleased]
 
+### Changed
+- **`debugging-systematically` rewritten loop-first** (DB1, DB2):
+  redact secrets; Phase 1 builds one command that is red on the reported
+  symptom, deterministic, fast where tightening allows and
+  agent-runnable, before any theory; minimise; 3 to 5 ranked falsifiable
+  hypotheses; tagged one-variable probes; the correct output settled
+  (a value choice is asked) before the fix; a regression test at a
+  correct seam, or the missing seam raised; the three-failed-fixes stop
+  kept; the commit names the winning and ruled-out hypotheses; a
+  findings entry is offered. Walked in `change-50`.
+
 ### Added
 - **TDD named failures and the dependency table** (TD1, CD1, CD3): TDD
   names horizontal slicing and the tautological test, each with its
