@@ -39,6 +39,7 @@ todo per item.
 | Writing a genesis doc, spec, or text an agent must parse | chimera:writing-in-ste |
 | Profiling a corpus, comparing tools, analyzing logs — any many-instance investigation | chimera:writing-comparative-reports |
 | An effort with more open decisions than one sitting settles | `/wayfinding` |
+| Work spanning several PRs (a feature) | `/start-task`; its Scope Check writes the feature spec |
 | Run all rows of an approved feature spec | `/run-feature` |
 | Stress-testing a plan or idea outside the loop | `/grilling` |
 | Sorting issues other people filed | `/triage` |
@@ -47,7 +48,8 @@ todo per item.
 | A step only your partner can do | chimera:wizard |
 | Session ends mid-work | `/handoff` |
 | Your partner did not follow a reply | `/wait-what` |
-| Where to refactor: hot spots or a named area scored against the coding rules | `/architecture-survey` |
+| Where am I, what comes next | `/ask-chimera` |
+| Where to refactor | `/architecture-survey` |
 | Retrospective on how chimera itself performed; turning project friction into plugin improvements | `/retrospect` |
 
 Process skills come first; they set the approach.

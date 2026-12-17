@@ -64,7 +64,7 @@ FILE_BUDGETS = {
     # Entry points: user-invoked only (disable-model-invocation), so they load
     # on the /command and never sit in a bundle.
     "skills/design-project/SKILL.md": 2650,
-    "skills/start-task/SKILL.md": 950,  # v1.14 row 24: wizard offer at Phase 4
+    "skills/start-task/SKILL.md": 1100,  # v1.14 rows 24, 25: wizard offer, Session boundaries table
     # retrospect (v1.14 row 23): the project path table and overlap on both paths, ~410 words.
     "skills/retrospect/SKILL.md": 800,
     "skills/new-project/SKILL.md": 500,
@@ -81,6 +81,7 @@ FILE_BUDGETS = {
     # handoff and wait-what (v1.14 row 24): user-invoked.
     "skills/handoff/SKILL.md": 550,
     "skills/wait-what/SKILL.md": 400,
+    "skills/ask-chimera/SKILL.md": 450,
     "skills/start-task/subagent-execution.md": 1100,
     # run-feature (v1.14 row 15): the GREEN walk found 15 gaps in a 900-word
     # draft (worktree ownership, merge order, held rows, deadlock stop); the
