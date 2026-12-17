@@ -13,7 +13,7 @@ instead; nothing is unattributed.
 | [Superpowers](https://github.com/obra/superpowers) | Jesse Vincent | MIT | the majority of the skill set — see per-skill table below |
 | [Everything Claude Code](https://github.com/affaan-m/everything-claude-code) | affaan-m | MIT | the review agent, Pattern Grounding, the learn-eval quality gate |
 | [`danyuchn/asd-ste100-skill`](https://github.com/danyuchn/asd-ste100-skill) | danyuchn | MIT | `writing-in-ste`, ported whole |
-| [mattpocock/skills](https://github.com/mattpocock/skills) | Matt Pocock | MIT | writing-for-agents theory; the wait-what re-pitch behind `explaining-clearly`; the triage state machine, brief and out-of-scope records; the questionnaire; the feature run; wayfinding; the named TDD failures, dependency categories, deletion test and seam rules; the loop-first debugging phases |
+| [mattpocock/skills](https://github.com/mattpocock/skills) | Matt Pocock | MIT | writing-for-agents theory; the wait-what re-pitch behind `explaining-clearly`; the triage state machine, brief and out-of-scope records; the questionnaire; the feature run; wayfinding; the named TDD failures, dependency categories, deletion test and seam rules; the loop-first debugging phases; the reviewer's spec axis and fail-fast check |
 
 ## Per-file provenance
 

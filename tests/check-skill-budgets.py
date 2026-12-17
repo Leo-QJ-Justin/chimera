@@ -32,7 +32,7 @@ FILE_BUDGETS = {
     "skills/writing-plans/SKILL.md": 1050,
     "skills/test-driven-development/SKILL.md": 1200,
     "skills/verifying-before-done/SKILL.md": 750,
-    "skills/finishing-a-branch/SKILL.md": 1250,
+    "skills/finishing-a-branch/SKILL.md": 1300,
     # debugging (v1.14 row 18): rewritten loop-first, six phases, redaction
     # and the findings-entry offer. Loads only when a bug is in front of it.
     "skills/debugging-systematically/SKILL.md": 1400,
@@ -162,9 +162,13 @@ FILE_BUDGETS = {
 # tautological test, each with its tell) and writing-good-tests
 # 1500 -> 1750 (the dependency-category table, real-adapter tests, mock drift).
 # Same ruling.
+#
+# v1.14 row 19 raised build 6350 -> 6400, tabular-eda 8200 -> 8250 and
+# finishing-a-branch 1250 -> 1300: Step 0 routes the reviewer's
+# "Cannot review" and re-dispatches after a spec BLOCK. Same ruling.
 WORKFLOW_BUDGETS = {
     "build": (
-        6350,
+        6400,
         (
             "skills/using-chimera/SKILL.md",
             "skills/designing-tasks/SKILL.md",
@@ -175,7 +179,7 @@ WORKFLOW_BUDGETS = {
         ),
     ),
     "tabular-eda": (
-        8200,
+        8250,
         (
             "skills/using-chimera/SKILL.md",
             "skills/designing-tasks/SKILL.md",

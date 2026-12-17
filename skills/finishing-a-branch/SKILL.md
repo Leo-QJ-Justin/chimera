@@ -23,11 +23,16 @@ One review pass, before anything merges. No Stop-hook re-review.
 spec, Global Constraints, and every `## Deviations` item with its rationale
 as a question, plus `mode: build`.
 
-**Exploration:** pass `mode: exploration` and the findings path for the
+**Exploration:** pass the range, the Deviations as questions,
+`mode: exploration`, the findings path, the brief and the plan for the
 methodology rubric: leakage, look-ahead bias, snapshot, reproduced numbers,
 stopping rule, and decision line.
 
-Act by the reviewer's severity, in either mode:
+`Cannot review` (a range that does not resolve, a missing spec path):
+fix the dispatch and send it again; an empty diff means the work is not
+on this branch: find it first. No menu without a verdict. A BLOCK on a
+spec finding is fixed (an unrecorded mechanism removed, or asked), then
+the reviewer is re-dispatched over the fix commits only. Otherwise act by the reviewer's severity, in either mode:
 - CRITICAL → fix now, before proceeding
 - HIGH → fix before presenting the menu
 - MEDIUM, LOW → fix, or list each unfixed one above the menu

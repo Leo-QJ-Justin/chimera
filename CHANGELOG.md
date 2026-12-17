@@ -7,6 +7,14 @@ follows [SemVer](https://semver.org/).
 ## [Unreleased]
 
 ### Changed
+- **code-reviewer spec axis** (CR1, CR3): spec findings come first, in
+  their own section, each quoting the spec line as Missing, Extra or
+  Wrong; a Missing or Wrong at HIGH blocks, so clean code that builds
+  the wrong thing does not merge. The reviewer stops with `Cannot
+  review` on a base that does not resolve, an empty diff or a missing
+  spec path; Step 0 re-dispatches instead of showing a menu. Deviations
+  get an answer section; exploration reviews walk the brief. CR2: the
+  Fowler smell list stays out. Walked in `change-51`.
 - **`debugging-systematically` rewritten loop-first** (DB1, DB2):
   redact secrets; Phase 1 builds one command that is red on the reported
   symptom, deterministic, fast where tightening allows and
