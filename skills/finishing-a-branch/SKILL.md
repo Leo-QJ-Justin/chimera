@@ -50,7 +50,9 @@ system design; a new domain term, a PRD Terms row.
 **Decisions.** Walk the spec's Decisions. Mark each entry
 **task-local**, or rewrite the current statement and reason in its
 living document (system design, TRD, data model, README, CLAUDE.md,
-prompt contract). Living documents carry no amendment chains. A convention change
+prompt contract). A decision that is hard to reverse, surprising
+without its context, and a real trade-off also gets an ADR in
+`project/adr/`. Living documents carry no amendment chains. A convention change
 also gives every artifact holding the old answer a disposition
 ([post-loop-paths.md](post-loop-paths.md)). Present no menu until each
 decision has a home; a home that needs your human partner's answer is
