@@ -41,7 +41,7 @@ follows [SemVer](https://semver.org/).
   files the last 200 commits touched most, has one fresh subagent score
   it against the coding-rules checklist (hop budget, one home per
   meaning, no second mechanism, orchestrators without domain branches,
-  hypothetical seams (kept when a row, spec, ADR or test names the second adapter), testability, names), each candidate with a quoted
+  hypothetical seams (kept when a row, spec, ADR or test names the second adapter, else the partner is asked), testability, names), each candidate with a quoted
   `file:line` and a deletion test. The report is Markdown in
   `project/findings/` on a `survey/<slug>` branch. Picked candidates
   become refactor rows; rejected ones become rejection records; no
