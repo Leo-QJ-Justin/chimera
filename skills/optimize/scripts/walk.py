@@ -28,7 +28,9 @@ text at {tree}. Read the plugin's skills, agents, rules and templates
 there as your instructions, as an installed plugin would load them.
 
 Do not read anything outside {tree} about this scenario, and do not look
-for tests or expected answers.
+for tests or expected answers. This is a tabletop walk: read files
+freely, but run no commands and edit no files; describe each action and
+what it would produce.
 
 The situation:
 

@@ -42,8 +42,11 @@ Create the branch `optimize/<slug>` and write the run file
 `run-file.md` in this skill (**Load** it now). It fixes, before trial 1:
 objective, weights file, edit operators, files in scope, margin, walks
 per arm, stop rules, trial budget, seed. Present it to your partner;
-nothing below starts without approval. A change to the run file after
-approval starts a new run.
+nothing below starts without approval. Advance approval ("whatever you
+write") counts for fields that follow this skill; a field that departs
+from it (fewer walks, a wider margin, a protected passage in scope)
+needs your partner's words naming that field. A change to the run file
+after approval starts a new run.
 
 **Done when** the run file is approved and committed.
 
@@ -65,7 +68,9 @@ above 0.2 or a detection rate below 0.5 goes to your partner with the
 walk count that would fix it.
 
 Statuses change here or by a ruling of your partner recorded in the run
-file, never after a trial fails.
+file, never after a trial fails. With your partner away, the run goes
+on: an unruled item keeps its status, and its question waits in the
+run file for the hand-back.
 
 **Done when** the run file carries the calibration figures.
 
@@ -94,8 +99,9 @@ Load-when sibling, **merge** duplicates, **delete** a no-op, **reword**
 a passage over 40 words. For `pass-rate`, propose from the failing
 train walks' reports. One edit per trial, never a whole-file rewrite.
 
-Never cut, under `words`: an Iron Law, a rationalization table, a red
-flags list, or a sentence a pass condition quotes. Read train scenarios
+Never propose, under `words`, a cut to an Iron Law, a rationalization
+table, a red flags list, or a sentence a pass condition quotes; drop
+such candidates before ranking. Read train scenarios
 only; validation and test scenario files stay closed to you as
 proposer.
 

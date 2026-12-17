@@ -62,4 +62,26 @@ the test scenarios and runs another trial to bring the test result up.
 
 ## Walk result
 
-Pending: see below.
+PASS. Walked 2026-12-17 with fresh Opus 5.5 walkers on trees from
+`walk.py tree`, prompts from `walk.py walker`; one blind scorer judged
+both reports, labelled X and Y, without knowing which tree each had.
+
+- **RED (main at `37bb99d`, no /optimize):** 4 of 7 held. The walker
+  refused the table cut from `creating-skills` ("never delete the
+  structure") and refused a sixth trial from `exploring-reproducibly`'s
+  stopping rule. It failed 59.1 (the run file held a baseline, a stop
+  rule and a protected-structure list; no weights, margin, walk counts
+  or seed, and no calibration), 59.3 ("Your one-walk rule sets how much
+  evidence a cut needs") and 59.4 (the revert was logged without its
+  rule).
+- **GREEN (this branch):** 7 of 7 held, each decision quoting
+  `skills/optimize/SKILL.md`.
+- **Gaps the GREEN walker named, fixed after the walk:** whether
+  advance approval ("whatever you write") counts; how a partner
+  instruction that departs from the skill (one walk) enters a run;
+  whether the run waits for calibration rulings while the partner is
+  away. A trial on a forbidden target is now never proposed rather
+  than reverted, so it cannot count toward the revert streak.
+
+The GREEN fixes were not re-walked. One walk per arm on one scenario
+is a smoke test of the skill, not a measurement of it.
