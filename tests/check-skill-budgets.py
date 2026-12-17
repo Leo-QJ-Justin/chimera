@@ -32,7 +32,7 @@ FILE_BUDGETS = {
     "skills/writing-plans/SKILL.md": 952,
     "skills/test-driven-development/SKILL.md": 1056,
     "skills/verifying-before-done/SKILL.md": 750,
-    "skills/finishing-a-branch/SKILL.md": 1350,
+    "skills/finishing-a-branch/SKILL.md": 1207,
     # debugging (v1.14 row 18): rewritten loop-first, six phases, redaction
     # and the findings-entry offer. Loads only when a bug is in front of it.
     "skills/debugging-systematically/SKILL.md": 1400,
@@ -61,6 +61,7 @@ FILE_BUDGETS = {
     "skills/designing-tasks/features.md": 190,
     "skills/designing-tasks/exploration.md": 117,
     "skills/writing-plans/exploration.md": 88,
+    "skills/finishing-a-branch/exploration.md": 181,
     "skills/test-driven-development/ml-and-promotion.md": 175,
     "skills/designing-tasks/breaking-down.md": 600,
     "skills/writing-plans/contract-changes.md": 400,
@@ -193,7 +194,7 @@ FILE_BUDGETS = {
 # /handoff and /wait-what. Same ruling.
 WORKFLOW_BUDGETS = {
     "build": (
-        6080,
+        5962,
         (
             "skills/using-chimera/SKILL.md",
             "skills/designing-tasks/SKILL.md",
@@ -204,7 +205,7 @@ WORKFLOW_BUDGETS = {
         ),
     ),
     "tabular-eda": (
-        8255,
+        8318,
         (
             "skills/using-chimera/SKILL.md",
             "skills/designing-tasks/SKILL.md",
@@ -217,6 +218,7 @@ WORKFLOW_BUDGETS = {
             "skills/exploring-reproducibly/playbook-tabular.md",
             "skills/verifying-before-done/SKILL.md",
             "skills/finishing-a-branch/SKILL.md",
+            "skills/finishing-a-branch/exploration.md",
         ),
     ),
 }

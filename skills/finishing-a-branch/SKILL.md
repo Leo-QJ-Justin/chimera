@@ -23,10 +23,9 @@ One review pass, before anything merges. No Stop-hook re-review.
 spec, Global Constraints, and every `## Deviations` item with its rationale
 as a question, plus `mode: build`.
 
-**Exploration:** pass the range, the Deviations as questions,
-`mode: exploration`, the findings path, the brief and the plan for the
-methodology rubric: leakage, look-ahead bias, snapshot, reproduced numbers,
-stopping rule, and decision line.
+**Exploration:** load [exploration.md](exploration.md) now; it replaces
+this step's dispatch, Step 1's suite and Step 4's menu, and adds a
+Step 5 roadmap line.
 
 `Cannot review` (a range that does not resolve, a missing spec path):
 fix the dispatch and send it again; an empty diff means the work is not
@@ -65,8 +64,7 @@ asked for before the menu, not beside it.
 
 ## Step 1: Verify Tests
 
-Run the project's full test suite. **Exploration mode:** the "suite" is the
-clean rerun — findings numbers reproduce from the pinned snapshot.
+Run the project's full test suite.
 
 **If tests fail**, report the failures and stop — the menu comes after a
 green suite.
@@ -97,27 +95,13 @@ from <best guess> - is that correct?"
 
 ## Step 4: Present Options
 
-**Build mode — present exactly these 3 options:**
+**Present exactly these 3 options** (exploration: per exploration.md):
 
 ```
 Task complete and reviewed. What would you like to do?
 
 1. Merge back to <base-branch> locally
 2. Push and create a Pull Request
-3. Keep the branch as-is (I'll handle it later)
-
-Which option?
-```
-
-**Exploration mode — present exactly these 3 options:**
-
-```
-Analysis complete and reviewed. Findings and decision are recorded in
-project/findings/<file>. What would you like to do?
-
-1. Merge the findings doc to <base-branch>; archive the experiment code on
-   this branch (not merged - see the promotion rule)
-2. Push and create a Pull Request (findings + notebooks for reference)
 3. Keep the branch as-is (I'll handle it later)
 
 Which option?
@@ -147,8 +131,6 @@ Once green: clean up worktree (Step 6), then `git branch -d <branch>`.
 Where the branch closes an issue, its closing comment takes the
 [pr-body.md](pr-body.md) sections; with no issue, the merge commit body
 carries Decided without you.
-**Exploration:** if a promotion was decided, add the promotion task to
-`project/roadmap.md` before deleting the branch. Update the roadmap row status.
 
 ### Option 2: Push and Create PR
 
