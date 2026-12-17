@@ -15,7 +15,7 @@ decision, not code.
 ## The Iron Law
 
 ```
-NO ANALYSIS WITHOUT A BRIEF, NO RESULT WITHOUT A RERUN
+Every analysis starts from a brief; every result comes from a rerun.
 ```
 
 Opening a notebook without a brief is a stop. The brief names the question,
