@@ -13,7 +13,7 @@ instead; nothing is unattributed.
 | [Superpowers](https://github.com/obra/superpowers) | Jesse Vincent | MIT | the majority of the skill set — see per-skill table below |
 | [Everything Claude Code](https://github.com/affaan-m/everything-claude-code) | affaan-m | MIT | the review agent, Pattern Grounding, the learn-eval quality gate |
 | [`danyuchn/asd-ste100-skill`](https://github.com/danyuchn/asd-ste100-skill) | danyuchn | MIT | `writing-in-ste`, ported whole |
-| [mattpocock/skills](https://github.com/mattpocock/skills) | Matt Pocock | MIT | writing-for-agents theory; the wait-what re-pitch behind `explaining-clearly`; the triage state machine, brief and out-of-scope records; the questionnaire; the feature run |
+| [mattpocock/skills](https://github.com/mattpocock/skills) | Matt Pocock | MIT | writing-for-agents theory; the wait-what re-pitch behind `explaining-clearly`; the triage state machine, brief and out-of-scope records; the questionnaire; the feature run; wayfinding |
 
 ## Per-file provenance
 
@@ -31,6 +31,7 @@ instead; nothing is unattributed.
 | `skills/explaining-clearly` | mattpocock/skills `wait-what` | the re-pitch idea widened into a check run before sending; the eight causes are Chimera's |
 | `skills/triage` | mattpocock/skills `triage` (SKILL.md, AGENT-BRIEF.md, OUT-OF-SCOPE.md) | adapted: routes into Chimera's loop (new row, Amendment path, debugging, wontfix); records at `project/out-of-scope/`; labels from the tracker recipe |
 | `skills/questionnaire` | mattpocock/skills `to-questionnaire` | adapted: Chimera register; sent as a tracker issue or a `plans/` draft; answers filed in `project/research/` |
+| `skills/wayfinding` | mattpocock/skills `wayfinder` | adapted: destination always a Chimera document; answers written into one draft, not held on tickets; `task` type renamed `legwork` (`task` is the build-row label; `chore` is a commit type); no execution on the map; facts another person holds go through `/questionnaire` |
 | `skills/run-feature` | mattpocock/skills `implement-spec` | adapted: Chimera delta design for every row before dispatch, per-row review with mutation proof before merge, a capped frontier that serialises rows sharing a module, a shared context file against name drift, one feature-level check |
 | `skills/start-task/subagent-execution.md` | Superpowers `subagent-driven-development` (obra/superpowers @522986d); mattpocock/skills `implement-spec` | adapted: brief and report files, per-task spec and quality review, capped fix loop, ledger and rulings from Superpowers; Chimera's TDD evidence, Deviations and must-ask list; Step 0 as the one final review |
 | `agents/code-reviewer.md` | ECC code-reviewer; Superpowers reviewer template | attribution retained in-file |

@@ -21,7 +21,7 @@ another.
 | Operation | How |
 |---|---|
 | Create labels and milestones (once) | `gh label create <name> --description "<meaning>" --force` per label (`--force` updates a label that exists, such as `bug`); `gh api repos/<owner/repo>/milestones -f title="<phase>"` per roadmap phase |
-| Publish a roadmap row | `gh issue create --title "<row outcome>" --label <task\|spike\|gate>,<ready\|blocked> --milestone "<phase>" --body "<row text; FRs; Depends on #N>"` |
+| Publish a roadmap row | `gh issue create --title "<row outcome>" --label <type>,<ready or blocked> --milestone "<phase>" --body "<row text; FRs; Depends on #N>"` |
 | Link a row to its feature | `gh api repos/<owner/repo>/issues/<parent>/sub_issues -F sub_issue_id=<id>`; `<id>` is the row issue's numeric `id`, from `gh api repos/<owner/repo>/issues/<N> --jq .id`, not its number |
 | List ready work | `gh issue list --label ready` |
 | Start a row | `gh issue edit <N> --add-assignee @me --add-label in-progress --remove-label ready` |
@@ -33,6 +33,12 @@ another.
 | Comment on an issue | `gh issue comment <N> --body-file <file>` |
 | Add or remove a label | `gh issue edit <N> --add-label <a> --remove-label <b>` |
 | Close as wontfix | `gh issue edit <N> --add-label wontfix` then `gh issue close <N> --reason "not planned" --comment "<why>"` |
+| Create a map | `gh issue create --title "<effort>" --label wayfinding:map --body-file <map body>` |
+| Add a ticket to a map | `gh issue create --title "<question>" --label wayfinding:<type> --body-file <file>`, then link it as a sub-issue of the map, as in "Link a row to its feature" |
+| Block a ticket | `gh api -X POST repos/<owner/repo>/issues/<N>/dependencies/blocked_by -F issue_id=<id>`; `<id>` is the blocker's numeric `id`, not its number. Without dependencies: a `Blocked by: #<M>` line at the top of the body |
+| List a map's frontier | `gh api "repos/<owner/repo>/issues/<map>/sub_issues?per_page=100" --jq 'map(select(.state=="open" and .assignees==[]))[].number'`, then keep each ticket for which `gh api repos/<owner/repo>/issues/<N>/dependencies/blocked_by --jq 'map(select(.state=="open")) == []'` prints `true`; lowest number first |
+| Claim a ticket | `gh issue edit <N> --add-assignee @me` and `gh issue comment <N> --body "claimed <date and time>"`, the session's first writes |
+| Resolve a ticket | `gh issue comment <N> --body-file <gist and commit link>`, `gh issue close <N>`, then `gh issue edit <map> --body-file <map body with the new line>` |
 
 ## GitLab (`glab`)
 
@@ -51,6 +57,12 @@ another.
 | Comment on an issue | `glab issue note <N> -m "<text>"` |
 | Add or remove a label | `glab issue update <N> --label <a> --unlabel <b>` |
 | Close as wontfix | `glab issue update <N> --label wontfix`, a note with the reason, then `glab issue close <N>` |
+| Create a map | `glab issue create --title "<effort>" --label wayfinding:map --description "<map body>"` |
+| Add a ticket to a map | `glab issue create --title "<question>" --label wayfinding:<type> --description "Part of #<map>\n\n<body>" --linked-issues <map> --link-type relates_to` |
+| Block a ticket | `glab issue note <N> -m "/blocked_by #<M>"` (Premium); on the free tier, a `Blocked by: #<M>` line at the top of the description |
+| List a map's frontier | `glab api projects/:id/issues/<map>/links`: keep open, unassigned issues with a `wayfinding:` label, then drop each with an open blocker |
+| Claim a ticket | `glab issue update <N> --assignee @me` and `glab issue note <N> -m "claimed <date and time>"`, the session's first writes |
+| Resolve a ticket | `glab issue note <N> -m "<gist and commit link>"`, `glab issue close <N>`, then `glab issue update <map> --description "<map body with the new line>"` |
 
 ## Described (Jira, Linear, other)
 
@@ -91,3 +103,9 @@ blocked_by: []
 | Comment on an issue | append a dated `## Comment` section |
 | Add or remove a label | edit `labels:` |
 | Close as wontfix | set `labels:` to `[<type>, wontfix, closed]` and add the reason |
+| Create a map | write the next numbered file with `labels: [wayfinding:map]` and the map body |
+| Add a ticket to a map | write the next numbered file with `labels: [wayfinding:<type>]` and `parent:` set to the map's `id` |
+| Block a ticket | add the blocker's `id` to `blocked_by:` |
+| List a map's frontier | files with the map's `parent:`, not `closed`, no `assignee:`, and every `blocked_by:` file `closed` |
+| Claim a ticket | add `assignee: <you>` and a dated `## Claimed` line, and save, before any other work |
+| Resolve a ticket | append a dated `## Answer` section with the gist and commit link, add `closed` to `labels:`, then add the line to the map file |

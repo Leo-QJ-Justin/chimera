@@ -41,6 +41,7 @@ You MUST create a todo for each item and complete them in order:
    only decisions. When an answer uses a word that conflicts with Terms or
    Concepts, or states behavior the code contradicts, say so next round.
    Write each settled decision into the task spec's Decisions as it lands.
+   When the open decisions outrun one sitting, offer `/wayfinding`.
 4. **Propose 2-3 approaches** — with trade-offs; lead with your
    recommendation and reasoning. YAGNI ruthlessly: start from the
    simplest model; each mechanism beyond it names what forced it.

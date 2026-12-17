@@ -7,6 +7,15 @@ follows [SemVer](https://semver.org/).
 ## [Unreleased]
 
 ### Added
+- **`/wayfinding`**: for an effort with more open decisions than one
+  sitting settles. `/wayfinding <idea>` grills the destination (a
+  feature spec or the genesis set) and charts a map issue with decision
+  tickets (`research`, `grilling`, `prototype`, `legwork`) and blocking
+  edges; `/wayfinding #N` resolves one ticket per session, writing its
+  answer into the draft destination. Changed decisions supersede by new
+  ticket. Nothing is built on the map. Tracker template and recipes gain
+  `wayfinding:` labels and six operations; `/design-project` Phase 1 and
+  designing-tasks Step 3 offer it. Walked in `change-48`.
 - **`/run-feature`**: runs every row of an approved feature spec. Delta
   design for all rows in one sitting with the partner, then up to three
   frontier rows at a time, each in its own worktree, executed by

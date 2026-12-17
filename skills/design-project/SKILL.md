@@ -50,7 +50,9 @@ Brainstorm the idea conversationally — the problem, who it's for, who
 consumes the output, what success looks like, in grilling rounds; write
 each settled decision into the draft as it lands. Consumer discovery
 is conversation, not profiling; it happens here, because Phase 1b reads
-the answer.
+the answer. When the open decisions outrun one sitting, or hang on
+answers nobody has yet, offer `/wayfinding` with genesis as its
+destination.
 
 ## Phase 1a — DATA-CONTACT SPIKE
 
