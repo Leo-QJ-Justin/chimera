@@ -32,7 +32,7 @@ FILE_BUDGETS = {
     "skills/writing-plans/SKILL.md": 1050,
     "skills/test-driven-development/SKILL.md": 1200,
     "skills/verifying-before-done/SKILL.md": 750,
-    "skills/finishing-a-branch/SKILL.md": 1300,
+    "skills/finishing-a-branch/SKILL.md": 1350,
     # debugging (v1.14 row 18): rewritten loop-first, six phases, redaction
     # and the findings-entry offer. Loads only when a bug is in front of it.
     "skills/debugging-systematically/SKILL.md": 1400,
@@ -51,6 +51,7 @@ FILE_BUDGETS = {
     "skills/exploring-reproducibly/playbook-images.md": 1100,
     "skills/exploring-reproducibly/playbook-time-series.md": 1250,
     "skills/finishing-a-branch/post-loop-paths.md": 600,
+    "skills/finishing-a-branch/pr-body.md": 700,
     "skills/designing-tasks/shaping-workflows.md": 900,
     "skills/designing-tasks/process-notebook.md": 900,
     "skills/designing-tasks/design-aids.md": 700,
@@ -166,9 +167,14 @@ FILE_BUDGETS = {
 # v1.14 row 19 raised build 6350 -> 6400, tabular-eda 8200 -> 8250 and
 # finishing-a-branch 1250 -> 1300: Step 0 routes the reviewer's
 # "Cannot review" and re-dispatches after a spec BLOCK. Same ruling.
+#
+# v1.14 row 20 raised build 6400 -> 6450, tabular-eda 8250 -> 8300 and
+# finishing-a-branch 1300 -> 1350: Step 1 puts size, unrequested
+# changes and weakened checks to the partner before the menu; the PR
+# body moves to pr-body.md (700). Same ruling.
 WORKFLOW_BUDGETS = {
     "build": (
-        6400,
+        6450,
         (
             "skills/using-chimera/SKILL.md",
             "skills/designing-tasks/SKILL.md",
@@ -179,7 +185,7 @@ WORKFLOW_BUDGETS = {
         ),
     ),
     "tabular-eda": (
-        8250,
+        8300,
         (
             "skills/using-chimera/SKILL.md",
             "skills/designing-tasks/SKILL.md",

@@ -96,3 +96,4 @@ rejected genesis phase.
 | `change-49` | **v1.14 TD1, CD1, CD3** — named TDD failures, dependency table | test-driven-development, rules/common/coding-style |
 | `change-50` | **v1.14 DB1, DB2** — loop-first debugging | debugging-systematically, test-driven-development |
 | `change-51` | **v1.14 CR1–CR3** — reviewer spec axis, fail fast | code-reviewer agent, finishing-a-branch |
+| `change-52` | **v1.14 PR1–PR5** — PR shape | finishing-a-branch |
