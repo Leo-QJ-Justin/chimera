@@ -96,4 +96,5 @@ Report what was created and what was skipped (already existed).
 
 This command does NOT: generate PRDs or design docs (that's
 /design-project), pick architecture, install dependencies, create
-application code, or publish roadmap rows as issues.
+application code, or publish roadmap rows as issues (that is
+`designing-tasks/breaking-down.md`).

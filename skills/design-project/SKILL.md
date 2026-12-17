@@ -318,6 +318,9 @@ every session opens with: what is blocking, and what can run now.
   rows via the promotion rule. Modeling rows inherit both the ML metric
   and the guard metric as their stopping-rule inputs.
 
+Order the rows and quiz your human partner on their size and edges per
+`${CLAUDE_PLUGIN_ROOT}/skills/designing-tasks/breaking-down.md`.
+
 **The roadmap is a queue, not a plan**: rows carry no specs or task
 breakdowns — each row later gets its own `/start-task` run with full
 discipline. Reorderable; outcomes insert and remove rows.
@@ -346,6 +349,9 @@ Then invoke `/new-project` (it will detect the existing docs and fill the
 project CLAUDE.md from them). If the repo already existed, just commit the
 genesis docs: `git add project/ && git commit -m "docs: project genesis - prd,
 architecture, system design, roadmap"`.
+
+If `/new-project` wrote `project/issue-tracker.md`, publish the roadmap
+rows per breaking-down.md step 3, on your human partner's yes.
 
 Close by pointing at the first roadmap row: "Genesis complete. Start with
 `/start-task` on row 1."

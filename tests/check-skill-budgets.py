@@ -28,7 +28,7 @@ ROOT = Path(__file__).resolve().parents[1]
 # without ever having said anything.
 FILE_BUDGETS = {
     "skills/using-chimera/SKILL.md": 500,
-    "skills/designing-tasks/SKILL.md": 1550,
+    "skills/designing-tasks/SKILL.md": 1600,
     "skills/writing-plans/SKILL.md": 1050,
     "skills/test-driven-development/SKILL.md": 1050,
     "skills/verifying-before-done/SKILL.md": 750,
@@ -52,11 +52,12 @@ FILE_BUDGETS = {
     "skills/designing-tasks/shaping-workflows.md": 900,
     "skills/designing-tasks/process-notebook.md": 900,
     "skills/designing-tasks/design-aids.md": 700,
+    "skills/designing-tasks/breaking-down.md": 600,
     "skills/writing-plans/contract-changes.md": 400,
     "skills/creating-skills/writing-for-agents.md": 1500,
     # Entry points: user-invoked only (disable-model-invocation), so they load
     # on the /command and never sit in a bundle.
-    "skills/design-project/SKILL.md": 2600,
+    "skills/design-project/SKILL.md": 2650,
     "skills/start-task/SKILL.md": 800,
     "skills/retrospect/SKILL.md": 400,
     "skills/new-project/SKILL.md": 500,
@@ -116,9 +117,15 @@ FILE_BUDGETS = {
 # v1.14 row 9 raised new-project 400 -> 500 for Phase 4b, which writes
 # project/issue-tracker.md; per-tracker recipes live in the new
 # new-project/trackers.md sibling. Same ruling.
+#
+# v1.14 row 10 raised four more (build 6050 -> 6150, tabular-eda 8000 ->
+# 8100, designing-tasks 1550 -> 1600, design-project 2600 -> 2650): both
+# point to the new designing-tasks/breaking-down.md, which drafts rows,
+# quizzes their size and edges, and publishes them to the tracker.
+# Same ruling.
 WORKFLOW_BUDGETS = {
     "build": (
-        6050,
+        6150,
         (
             "skills/using-chimera/SKILL.md",
             "skills/designing-tasks/SKILL.md",
@@ -129,7 +136,7 @@ WORKFLOW_BUDGETS = {
         ),
     ),
     "tabular-eda": (
-        8000,
+        8100,
         (
             "skills/using-chimera/SKILL.md",
             "skills/designing-tasks/SKILL.md",

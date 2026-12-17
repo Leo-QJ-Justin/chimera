@@ -73,12 +73,16 @@ Phase 4  ROADMAP          queue of rows; gate rows; Realizes column;
                           rows are vertical slices: row 1 a walking
                           skeleton through every module (ML: the whole
                           pipeline on a sample, with a baseline), each
-                          later row one behavior (v1.14)
+                          later row one behavior (v1.14); rows ordered
+                          and quizzed on size and edges per
+                          designing-tasks/breaking-down.md (v1.14)
 Phase 5  SCAFFOLD         skeleton; /new-project, whose tracker phase
                           picks the tracker from the git remote and
                           writes project/issue-tracker.md: labels,
                           mapping, one recipe per operation (v1.14);
-                          commit genesis
+                          commit genesis; with a tracker, rows published
+                          as issues, blockers first, on the partner's
+                          yes, issue numbers written back (v1.14)
 
 ## 2. Build-mode task — /start-task
 
@@ -109,8 +113,10 @@ designing-tasks:
     prototype/<name> branch, verdict in Decisions (v1.14)
   scope check: work that spans several PRs is a feature → feature
     spec (templates/feature-spec.md): new FRs, seams, decisions,
-    rows; on approval FRs go to the PRD, rows to the roadmap, and
-    each row gets a task spec that inherits its seams (v1.14)
+    rows split per breaking-down.md; on approval FRs go to the PRD,
+    rows to the roadmap and, with a tracker, to sub-issues of the
+    feature's parent issue; each row gets a task spec that inherits
+    its seams (v1.14)
   task spec carries: Decisions section (Ch. 1) + flow sketch against
     the hop budget (Ch. 6); Seams, confirmed with the human partner
     before approval (v1.14)

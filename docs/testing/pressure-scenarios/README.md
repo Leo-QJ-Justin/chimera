@@ -86,3 +86,4 @@ rejected genesis phase.
 | `change-39` | **v1.14 K3, K4** — vertical rows and a walking skeleton | design-project, writing-plans |
 | `change-40` | **v1.14 CD4, PT1–PT3** — design aids | designing-tasks |
 | `change-41` | **v1.14 S1–S8** — the issue tracker recipe | new-project, issue-tracker template |
+| `change-42` | **v1.14 K1, K2** — breaking down work and publishing rows | designing-tasks, design-project |
