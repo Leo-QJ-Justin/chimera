@@ -11,8 +11,8 @@ disable-model-invocation: true
 input is the text typed after the command.
 
 Project genesis: the altitude above the loop. Produces the documents
-`/start-task` consumes. Ask questions one at a time; get approval at each
-gate. All genesis artifacts are committed.
+`/start-task` consumes. Ask in grilling rounds (chimera:designing-tasks,
+Step 3); get approval at each gate. All genesis artifacts are committed.
 
 **The genesis-vs-loop decision rule (apply throughout):**
 
@@ -25,7 +25,7 @@ orchestration is the canonical genesis-side one.
 
 ## Phase 0 — TYPE
 
-Ask two questions (one message each):
+Ask two questions in one round:
 1. Project type: **application** | **ML/data** | **hybrid**?
 2. Does a repo already exist for this? (If yes, Phase 5 just commits docs.)
 
@@ -47,8 +47,8 @@ rewritten in another is a second document that nobody approved.
 ## Phase 1 — DISCOVER
 
 Brainstorm the idea conversationally — the problem, who it's for, who
-consumes the output, what success looks like. One question at a time;
-propose options with a recommendation where useful. Consumer discovery
+consumes the output, what success looks like, in grilling rounds; write
+each settled decision into the draft as it lands. Consumer discovery
 is conversation, not profiling; it happens here, because Phase 1b reads
 the answer.
 

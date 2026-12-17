@@ -44,3 +44,10 @@ vocabulary.
 | **Sediment** | Stale text that settles because adding feels safe and removing feels risky. | |
 | **Confusion cause** | One of the eight reasons a message fails its reader, checked by `explaining-clearly`. | |
 | **Content layer / style layer** | What the reader is given (`explaining-clearly`) and how each sentence is built (`writing-in-ste`). | |
+
+## Process
+
+| Term | Meaning | Avoid |
+|---|---|---|
+| **Grilling round** | One message asking, numbered, every question whose prerequisites are settled; each with a recommendation worded so "yes" accepts it. Format home: `designing-tasks` Step 3. | one question at a time |
+| **Three-gate test** | A decision becomes an ADR when it is hard to reverse, surprising without its context, and a real trade-off. Applied at `finishing-a-branch` Step 0b. | |

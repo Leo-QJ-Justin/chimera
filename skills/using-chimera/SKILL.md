@@ -38,6 +38,7 @@ todo per item.
 | Writing a question, spec or PR body a person must follow | chimera:explaining-clearly |
 | Writing a genesis doc, spec, or text an agent must parse | chimera:writing-in-ste |
 | Profiling a corpus, comparing tools, analyzing logs — any many-instance investigation | chimera:writing-comparative-reports |
+| Stress-testing a plan or idea outside the loop | `/grilling` |
 | Retrospective on how chimera itself performed; turning project friction into plugin improvements | `/retrospect` |
 
 Process skills come first; they set the approach.

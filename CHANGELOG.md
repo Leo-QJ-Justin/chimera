@@ -7,6 +7,16 @@ follows [SemVer](https://semver.org/).
 ## [Unreleased]
 
 ### Added
+- **Grilling rounds** replace one-question-per-message in
+  `designing-tasks` Step 3 and `/design-project`: each round asks every
+  question whose prerequisites are settled, numbered, with a
+  recommendation "yes" accepts. Facts are looked up, not asked; a word
+  that conflicts with Terms or Concepts is challenged next round;
+  decisions are written to the spec as they land. Walked in `change-37`.
+- **`/grilling`**: the same rounds on any plan or idea outside the loop;
+  nothing is saved.
+- **ADR promotion at Step 0b:** a decision that is hard to reverse,
+  surprising without its context and a real trade-off also gets an ADR.
 - **`explaining-clearly`** (model-invoked): before a person reads a
   question, decision request, spec, PR body or report, the agent checks
   it against eight confusion causes and applies one fix per cause. It is

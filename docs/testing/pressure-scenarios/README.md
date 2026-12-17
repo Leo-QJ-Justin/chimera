@@ -29,7 +29,7 @@ record.
 `change-33` and `change-34` are keyed to the **v1.13 changes**, R and S
 (`docs/specs/2026-12-13-process-notebook-and-app-shape.md`).
 
-`change-35` and `change-36` are keyed to the **v1.14** mattpocock/skills
+`change-35` to `change-37` are keyed to the **v1.14** mattpocock/skills
 integration decisions; each file carries the whole record.
 
 `change-01` to `change-13` are keyed to the **v2 spec's** change
@@ -80,4 +80,5 @@ rejected genesis phase.
 | `change-33` | **v1.13 R** — a process notebook before the spec | designing-tasks, test-driven-development, design-project |
 | `change-34` | **v1.13 S** — application code gets use cases and ports | design-project, system-design template |
 | `change-35` | **v1.14 WW3** — the content layer: eight confusion causes | explaining-clearly |
+| `change-37` | **v1.14 G1–G3, D1, D2, M3** — grilling rounds | designing-tasks, design-project, finishing-a-branch, grilling |
 | `change-36` | **v1.14 WA3** — Iron Laws stated as positive targets | test-driven-development, verifying-before-done, debugging-systematically, exploring-reproducibly, creating-skills |

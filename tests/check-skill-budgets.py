@@ -28,11 +28,11 @@ ROOT = Path(__file__).resolve().parents[1]
 # without ever having said anything.
 FILE_BUDGETS = {
     "skills/using-chimera/SKILL.md": 500,
-    "skills/designing-tasks/SKILL.md": 1300,
+    "skills/designing-tasks/SKILL.md": 1400,
     "skills/writing-plans/SKILL.md": 950,
     "skills/test-driven-development/SKILL.md": 1050,
     "skills/verifying-before-done/SKILL.md": 750,
-    "skills/finishing-a-branch/SKILL.md": 1200,
+    "skills/finishing-a-branch/SKILL.md": 1250,
     "skills/debugging-systematically/SKILL.md": 1050,
     "skills/exploring-reproducibly/SKILL.md": 760,
     "skills/creating-skills/SKILL.md": 900,
@@ -59,6 +59,7 @@ FILE_BUDGETS = {
     "skills/start-task/SKILL.md": 800,
     "skills/retrospect/SKILL.md": 400,
     "skills/new-project/SKILL.md": 400,
+    "skills/grilling/SKILL.md": 400,
 }
 
 # v1.12 raised four ceilings (build 5300 -> 5600, tabular-eda 7500 -> 7600,
@@ -87,9 +88,15 @@ FILE_BUDGETS = {
 # CLAUDE.md and rules-pack edits skip the gate. The project owner ruled on
 # 2026-12-17 that the mattpocock/skills integration captures the essence
 # first and a compression pass closes the roadmap.
+#
+# v1.14 row 5 raised four more (build 5700 -> 5850, tabular-eda 7700 ->
+# 7850, designing-tasks 1300 -> 1400, finishing-a-branch 1200 -> 1250):
+# designing-tasks Step 3 now carries the grilling-round format that
+# /design-project and /grilling point to, and Step 0b names when a
+# decision becomes an ADR. Same ruling; the compression pass is last.
 WORKFLOW_BUDGETS = {
     "build": (
-        5700,
+        5850,
         (
             "skills/using-chimera/SKILL.md",
             "skills/designing-tasks/SKILL.md",
@@ -100,7 +107,7 @@ WORKFLOW_BUDGETS = {
         ),
     ),
     "tabular-eda": (
-        7700,
+        7850,
         (
             "skills/using-chimera/SKILL.md",
             "skills/designing-tasks/SKILL.md",

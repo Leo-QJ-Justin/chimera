@@ -12,7 +12,8 @@
 ## 1. Project genesis — /design-project
 
 Phase 0  TYPE             project type; existing repo?; brainstorm/distill
-Phase 1  DISCOVER         brainstorm: problem, users, consumers
+Phase 1  DISCOVER         brainstorm: problem, users, consumers, in
+                          grilling rounds (v1.14)
    ↓
 Phase 1a DATA-CONTACT SPIKE   (Ch. 2) fires when a real corpus or
    artifact format exists, or a system the project runs against
@@ -84,7 +85,11 @@ designing-tasks:
     approved → notebook run against the real systems, outputs kept,
     no project imports → findings + stage-output fixtures; a premise
     it cannot settle is an open live check (v1.13 R)
-  clarifying questions → correctness-path heuristics and scope
+  grilling rounds: every question whose prerequisites are settled,
+    numbered, each with a recommendation "yes" accepts; facts looked
+    up, only decisions asked; conflicting words challenged next
+    round; decisions written to the spec as they land (v1.14)
+  correctness-path heuristics and scope
     renegotiations are ASKED, never only recorded (Ch. 7); an
     accepted heuristic names an input it gets wrong (v1.10 A)
   a rule is presented as 3+ traced cases; a bulk artifact is
@@ -134,7 +139,9 @@ finishing-a-branch:
   Step 0b documents the diff made stale are updated once, from the
     reviewer's stale-document list plus a walk of the diff; tasks
     leave them alone (v1.12 P); then every Decisions entry marked
-    task-local or written into its living document; a convention
+    task-local or written into its living document, plus an ADR
+    when hard to reverse, surprising and a real trade-off (v1.14);
+    a convention
     change gives every artifact holding the old answer a
     disposition (v1.10 D)
   Step 1  green suite → menu (merge / PR / keep)

@@ -32,8 +32,15 @@ You MUST create a todo for each item and complete them in order:
      [process-notebook.md](process-notebook.md) now.
 2. **Determine mode** — confirm build | exploration (set at /start-task);
    it decides what Step 4 produces.
-3. **Ask clarifying questions** — one at a time, one per message; prefer
-   multiple choice; focus on purpose, constraints, success criteria.
+3. **Grill in rounds** — on purpose, constraints, success criteria. A
+   round asks, numbered in one message, every question whose
+   prerequisites are settled; a question that depends on an answer waits
+   for the next round. Each is `❓ Qn - title` then `➡️ recommendation`,
+   worded so "yes" accepts it; multiple choice only for a closed choice.
+   Look facts up yourself (a subagent for more than a quick lookup); ask
+   only decisions. When an answer uses a word that conflicts with Terms or
+   Concepts, or states behavior the code contradicts, say so next round.
+   Write each settled decision into the spec's Decisions as it lands.
 4. **Propose 2-3 approaches** — with trade-offs; lead with your
    recommendation and reasoning. YAGNI ruthlessly: start from the
    simplest model; each mechanism beyond it names what forced it.
