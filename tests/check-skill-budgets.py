@@ -28,7 +28,7 @@ ROOT = Path(__file__).resolve().parents[1]
 # without ever having said anything.
 FILE_BUDGETS = {
     "skills/using-chimera/SKILL.md": 500,
-    "skills/designing-tasks/SKILL.md": 1500,
+    "skills/designing-tasks/SKILL.md": 1550,
     "skills/writing-plans/SKILL.md": 1050,
     "skills/test-driven-development/SKILL.md": 1050,
     "skills/verifying-before-done/SKILL.md": 750,
@@ -51,6 +51,7 @@ FILE_BUDGETS = {
     "skills/finishing-a-branch/post-loop-paths.md": 600,
     "skills/designing-tasks/shaping-workflows.md": 900,
     "skills/designing-tasks/process-notebook.md": 900,
+    "skills/designing-tasks/design-aids.md": 700,
     "skills/writing-plans/contract-changes.md": 400,
     "skills/creating-skills/writing-for-agents.md": 1500,
     # Entry points: user-invoked only (disable-model-invocation), so they load
@@ -106,6 +107,10 @@ FILE_BUDGETS = {
 # replaces module-order rows with vertical slices and a walking skeleton,
 # and writing-plans sizes a plan task as a green, committed resume
 # checkpoint. Same ruling.
+#
+# v1.14 row 8 raised designing-tasks 1500 -> 1550 for the Step 4 pointer
+# to the new design-aids.md sibling (design it twice, logic demo, show
+# it, prototype branch). Same ruling.
 WORKFLOW_BUDGETS = {
     "build": (
         6050,

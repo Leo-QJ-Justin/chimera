@@ -7,6 +7,12 @@ follows [SemVer](https://semver.org/).
 ## [Unreleased]
 
 ### Added
+- **Design aids** (`designing-tasks/design-aids.md`, loaded on demand):
+  design it twice for a public, hard-to-change interface; a logic demo
+  (pure module plus a double-click HTML page) for a rule the partner
+  must try; variants or a mockup for a UI where `frontend/` exists. All
+  live on a never-merged `prototype/<name>` branch with the verdict in
+  Decisions. Walked in `change-40`.
 - **Vertical rows:** `/design-project` Phase 4 makes row 1 a walking
   skeleton through every module (ML: the whole pipeline on a small sample,
   with a baseline); each later row adds one behavior. Replaces "rows from

@@ -98,6 +98,11 @@ designing-tasks:
     accepted heuristic names an input it gets wrong (v1.10 A)
   a rule is presented as 3+ traced cases; a bulk artifact is
     produced one unit first and ruled on (v1.10 A)
+  design aids, on demand: a public hard-to-change interface is
+    designed twice by parallel subagents; a rule gets a logic demo
+    (pure module + double-click HTML page); a UI, where frontend/
+    exists, gets variants or a mockup; all on a never-merged
+    prototype/<name> branch, verdict in Decisions (v1.14)
   scope check: work that spans several PRs is a feature → feature
     spec (templates/feature-spec.md): new FRs, seams, decisions,
     rows; on approval FRs go to the PRD, rows to the roadmap, and
