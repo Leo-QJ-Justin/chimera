@@ -29,6 +29,7 @@ another.
 | Close a row | `Closes #<N>` in the PR body; on merge, `gh issue edit <M> --add-label ready --remove-label blocked` for each row it unblocks |
 | Close a gate | `gh issue close <N> --comment "Go/no-go: <link to note>"`; then the same `gh issue edit` for each issue in the next milestone |
 | List issues needing triage | `gh issue list --search "no:label"` and `gh issue list --label needs-triage,needs-info` |
+| Create an issue | `gh issue create --title "<title>" --body-file <file> --assignee <login>` |
 | Comment on an issue | `gh issue comment <N> --body-file <file>` |
 | Add or remove a label | `gh issue edit <N> --add-label <a> --remove-label <b>` |
 | Close as wontfix | `gh issue edit <N> --add-label wontfix` then `gh issue close <N> --reason "not planned" --comment "<why>"` |
@@ -46,6 +47,7 @@ another.
 | Close a row | `Closes #<N>` in the merge request description; `glab issue update <M> --label ready --unlabel blocked` for each row it unblocks |
 | Close a gate | `glab issue note <N> -m "Go/no-go: <link>"` then `glab issue close <N>` |
 | List issues needing triage | `glab issue list --label needs-triage` and `glab issue list --label needs-info` |
+| Create an issue | `glab issue create --title "<title>" --description "<text>" --assignee <login>` |
 | Comment on an issue | `glab issue note <N> -m "<text>"` |
 | Add or remove a label | `glab issue update <N> --label <a> --unlabel <b>` |
 | Close as wontfix | `glab issue update <N> --label wontfix`, a note with the reason, then `glab issue close <N>` |
@@ -85,6 +87,7 @@ blocked_by: []
 | Close a row | set `labels:` to `[<type>, closed]` and add the PR or commit link |
 | Close a gate | close it with a link to its go/no-go note; move dependents from `blocked` to `ready` |
 | List issues needing triage | `grep -lE "needs-triage\|needs-info" project/issues/*.md` |
+| Create an issue | write the next numbered file, with `assignee:` |
 | Comment on an issue | append a dated `## Comment` section |
 | Add or remove a label | edit `labels:` |
 | Close as wontfix | set `labels:` to `[<type>, wontfix, closed]` and add the reason |

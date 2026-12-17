@@ -7,6 +7,13 @@ follows [SemVer](https://semver.org/).
 ## [Unreleased]
 
 ### Added
+- **`/questionnaire`**: when a decision waits on facts another person
+  holds, grill your partner about the send (who receives it, what must
+  come back), then write one-question-per-item, most-important-first.
+  Sent as an assigned tracker issue on the partner's yes, or drafted in
+  `plans/`; the answered copy is committed to `project/research/`.
+  `/design-project` Phase 1b routes waiting commitments to it. Walked in
+  `change-45`.
 - **`/triage`**: sorts issues other people filed. It reads, searches the
   code by concept and `project/out-of-scope/`, verifies (reproduces a
   bug), then routes on the partner's choice: new row, Amendment path,

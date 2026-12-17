@@ -104,7 +104,10 @@ Commitments come in three kinds:
    file.
 
 An entry whose implications name no design consequence is a finding,
-not a commitment; it stays in the spike report.
+not a commitment; it stays in the spike report. A commitment that waits
+on facts only another person holds (a data owner, an operator) goes to
+`/questionnaire`; it stays open until the answers are in
+`project/research/`.
 
 **Ordering:** Phase 1b needs two inputs that must exist first — the
 spike's evidence and the brainstorm's answer to "who is this for and
