@@ -27,7 +27,7 @@ ROOT = Path(__file__).resolve().parents[1]
 # word count freezes the file instead of constraining it, and passes forever
 # without ever having said anything.
 FILE_BUDGETS = {
-    "skills/using-chimera/SKILL.md": 575,  # v1.14 row 21: /architecture-survey route
+    "skills/using-chimera/SKILL.md": 600,  # v1.14 rows 21, 24: survey, handoff, wait-what routes
     "skills/designing-tasks/SKILL.md": 1650,
     "skills/writing-plans/SKILL.md": 1050,
     "skills/test-driven-development/SKILL.md": 1200,
@@ -75,6 +75,9 @@ FILE_BUDGETS = {
     # architecture-survey (v1.14 row 21): user-invoked; upstream
     # improve-codebase-architecture is ~900 plus a 920-word HTML guide.
     "skills/architecture-survey/SKILL.md": 1000,
+    # handoff and wait-what (v1.14 row 24): user-invoked.
+    "skills/handoff/SKILL.md": 550,
+    "skills/wait-what/SKILL.md": 400,
     "skills/start-task/subagent-execution.md": 1100,
     # run-feature (v1.14 row 15): the GREEN walk found 15 gaps in a 900-word
     # draft (worktree ownership, merge order, held rows, deadlock stop); the
@@ -176,9 +179,13 @@ FILE_BUDGETS = {
 # finishing-a-branch 1300 -> 1350: Step 1 puts size, unrequested
 # changes and weakened checks to the partner before the menu; the PR
 # body moves to pr-body.md (700). Same ruling.
+#
+# v1.14 rows 21-24 raised build 6450 -> 6500 and tabular-eda 8300 -> 8350:
+# using-chimera routes /architecture-survey, the researcher agent,
+# /handoff and /wait-what. Same ruling.
 WORKFLOW_BUDGETS = {
     "build": (
-        6450,
+        6500,
         (
             "skills/using-chimera/SKILL.md",
             "skills/designing-tasks/SKILL.md",
@@ -189,7 +196,7 @@ WORKFLOW_BUDGETS = {
         ),
     ),
     "tabular-eda": (
-        8300,
+        8350,
         (
             "skills/using-chimera/SKILL.md",
             "skills/designing-tasks/SKILL.md",

@@ -44,6 +44,8 @@ todo per item.
 | Sorting issues other people filed | `/triage` |
 | A decision waits on facts another person holds | `/questionnaire` |
 | A decision waits on outside facts | `researcher` agent |
+| Session ends mid-work | `/handoff` |
+| Your partner did not follow a reply | `/wait-what` |
 | Where to refactor: hot spots or a named area scored against the coding rules | `/architecture-survey` |
 | Retrospective on how chimera itself performed; turning project friction into plugin improvements | `/retrospect` |
 

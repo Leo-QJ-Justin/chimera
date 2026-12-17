@@ -320,6 +320,19 @@ Where to refactor
      with a tracker), reject (rejection record), not now; no interfaces
      proposed
 
+A session ends mid-work
+   → /handoff (v1.14): repository state read, not recalled; Next,
+     Where we are, Records (pointers, never copies), Open (failed
+     attempts, unanswered questions, from the conversation), Load;
+     timestamped, secrets searched for and redacted → a comment on the
+     work's issue on the partner's yes, else plans/handoff-<branch>.md
+
+A reply the partner did not follow
+   → /wait-what (v1.14): diagnose by explaining-clearly's eight causes
+     → re-pitch: where we are, the point, words defined, one real
+     example, the assumption; about three items, nothing new decided;
+     "simpler" swaps the example for an outside analogy
+
 Part of a task moves to a later row
    → Split path in finishing-a-branch/post-loop-paths.md: a named
      branch, never a stash; named in the inheriting row, the
