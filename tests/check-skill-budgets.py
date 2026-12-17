@@ -27,7 +27,7 @@ ROOT = Path(__file__).resolve().parents[1]
 # word count freezes the file instead of constraining it, and passes forever
 # without ever having said anything.
 FILE_BUDGETS = {
-    "skills/using-chimera/SKILL.md": 600,  # v1.14 rows 21, 24: survey, handoff, wait-what routes
+    "skills/using-chimera/SKILL.md": 625,  # v1.14 rows 21, 24: survey, handoff, wait-what, wizard routes
     "skills/designing-tasks/SKILL.md": 1650,
     "skills/writing-plans/SKILL.md": 1050,
     "skills/test-driven-development/SKILL.md": 1200,
@@ -42,6 +42,9 @@ FILE_BUDGETS = {
     "skills/explaining-clearly/SKILL.md": 700,
     "skills/writing-comparative-reports/SKILL.md": 900,
     "skills/persistent-model-discovery/SKILL.md": 600,
+    # wizard (v1.14 row 24): model-invoked, loads only when a step needs the
+    # partner's hands; template.sh is a script, not context.
+    "skills/wizard/SKILL.md": 750,
     "skills/test-driven-development/writing-good-tests.md": 1750,
     "skills/exploring-reproducibly/analysis-style.md": 800,
     "skills/exploring-reproducibly/playbook-generic.md": 800,
@@ -61,7 +64,7 @@ FILE_BUDGETS = {
     # Entry points: user-invoked only (disable-model-invocation), so they load
     # on the /command and never sit in a bundle.
     "skills/design-project/SKILL.md": 2650,
-    "skills/start-task/SKILL.md": 900,
+    "skills/start-task/SKILL.md": 950,  # v1.14 row 24: wizard offer at Phase 4
     # retrospect (v1.14 row 23): the project path table and overlap on both paths, ~410 words.
     "skills/retrospect/SKILL.md": 800,
     "skills/new-project/SKILL.md": 500,

@@ -101,3 +101,4 @@ rejected genesis phase.
 | `change-54` | **v1.14 RS1–RS2** — researcher agent | researcher agent, wayfinding, using-chimera |
 | `change-55` | **v1.14 RT1–RT3** — /retrospect project path | retrospect |
 | `change-56` | **v1.14 HO1–HO2, WW1–WW2** — /handoff, /wait-what | handoff, wait-what, using-chimera |
+| `change-57` | **v1.14 WZ1–WZ2** — wizard | wizard, start-task, using-chimera |

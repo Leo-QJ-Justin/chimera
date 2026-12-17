@@ -177,7 +177,10 @@ writing-plans:
   each open live check becomes a ## Preconditions row (v1.13 R)
    ↓
 Phase 4 opens (both modes): preconditions run BEFORE task 1; a
-  failure stops the phase — renew / reorder / split (v1.10 E)
+  failure stops the phase — renew / reorder / split (v1.10 E); a
+  renewal only the partner can do gets a wizard offer: a bash script
+  from wizard/template.sh, one-off in plans/ or repeatable in scripts/,
+  traced not run by the agent, then the preconditions rerun (v1.14)
    ↓
 execution, inline by default; subagent execution on offer for a long
   plan, an absent partner or a ready-for-agent issue: one implementer

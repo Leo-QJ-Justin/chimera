@@ -48,6 +48,16 @@ follows [SemVer](https://semver.org/).
   findings entry is offered. Walked in `change-50`.
 
 ### Added
+- **`wizard`** (WZ1, WZ2): a model-invoked skill for steps only the
+  partner can do (a dashboard click, a new token, a CI secret, a one-off
+  migration). It scopes the stages from `.env`, workflows and docs,
+  maps each to concrete clicks, and fills `wizard/template.sh` (copied
+  from mattpocock/skills, MIT). A one-off wizard lives in git-ignored
+  `plans/` and is deleted after the run; a repeatable one is committed
+  to `scripts/` and linked from the README. The agent traces it and
+  never runs it; shared secrets are set only behind a confirm. A Phase 4
+  precondition only the partner can renew offers one. Walked in
+  `change-57`.
 - **`/handoff` and `/wait-what`** (HO1, HO2, WW1, WW2): `/handoff`
   reads the repository state, writes Next / Where we are / Records /
   Open / Load with a timestamp and a recheck warning, points to records
