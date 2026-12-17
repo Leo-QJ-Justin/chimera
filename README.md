@@ -1,26 +1,30 @@
-# chimera
+# Chimera
 
-Chimera is a personal ADLC (Agentic Development Life Cycle) framework for
-Claude Code and GitHub Copilot (VS Code, CLI): the phases an agent and its
-human partner take a piece of work through, from project genesis to a
-merged branch. It is a mode-aware development loop, with entry points
-for genesis, scaffolding, issue triage, feature runs and measured skill
-edits.
+**An agentic development life cycle (ADLC) framework for Claude Code and GitHub Copilot.**
 
-The name is literal: like the chimera of myth, built from parts of
-several animals, it is assembled from parts of other harnesses. It
-adapts MIT-licensed material from
-[Superpowers](https://github.com/obra/superpowers),
-[Everything Claude Code](https://github.com/affaan-m/everything-claude-code),
-[`danyuchn/asd-ste100-skill`](https://github.com/danyuchn/asd-ste100-skill)
-and [mattpocock/skills](https://github.com/mattpocock/skills), cut down
-to a bare-minimum workflow set, made mode-aware for mixed software/ML
-work, and joined into one loop. Provenance per file:
-[NOTICE.md](NOTICE.md).
+Chimera gives an AI coding agent the same process every time: design
+the work, plan it, build it test-first, verify it, review it, then
+merge. The agent asks you the decisions that matter, and it can't call
+work done without evidence. It covers software and ML work, from a
+blank repository to a merged pull request.
 
-**Posture: strict inside the loop, frictionless outside it.** Chimera never
-blocks work done directly on `main` (docs, chores, quick fixes). Discipline
-is opt-in by entering the loop — and enforced once inside.
+- **Two altitudes.** `/design-project` turns an idea into requirements,
+  a system design and a roadmap. `/start-task` builds the roadmap one
+  row at a time.
+- **Two modes.** Build mode ships code we'll keep. Exploration mode
+  produces an answer we'll act on: pinned data, seeds and a recorded
+  decision.
+- **Strict inside the loop, frictionless outside it.** Quick fixes on
+  `main` are never blocked. Discipline starts when you enter the loop.
+
+```bash
+/plugin marketplace add Leo-QJ-Justin/chimera
+/plugin install chimera@chimera
+/chimera:design-project     # new project
+/chimera:start-task         # next row of an existing one
+```
+
+Copilot hosts: see [Install](#install).
 
 ## The model
 
@@ -270,9 +274,22 @@ Unreleased:
 - **Further language rules packs** — `common/` and `python/` ship today;
   more when a project needs one.
 
+## Acknowledgements
+
+The name comes from the chimera of myth, one creature made of several.
+Chimera combines ideas from several open projects and methods into a
+single loop of its own design, with its own mode split, gates and rules.
+
+- **Adapted under the MIT license:**
+  [Superpowers](https://github.com/obra/superpowers) (Jesse Vincent),
+  [Everything Claude Code](https://github.com/affaan-m/everything-claude-code)
+  (affaan-m),
+  [`danyuchn/asd-ste100-skill`](https://github.com/danyuchn/asd-ste100-skill)
+  (danyuchn) and [mattpocock/skills](https://github.com/mattpocock/skills)
+  (Matt Pocock). Each adapted file is credited in [NOTICE.md](NOTICE.md).
+- **Methods it builds on:** BMAD-METHOD, agile delivery practice,
+  CRISP-DM, ADRs, ASD-STE100 and Conventional Commits.
+
 ## License
 
-MIT. Chimera adapts MIT-licensed material from Superpowers (Jesse Vincent),
-Everything Claude Code (affaan-m), `danyuchn/asd-ste100-skill`
-(danyuchn) and mattpocock/skills (Matt Pocock). Per-file provenance and
-the full attribution: [NOTICE.md](NOTICE.md).
+MIT. Per-file provenance and the full attribution: [NOTICE.md](NOTICE.md).
