@@ -48,6 +48,16 @@ follows [SemVer](https://semver.org/).
   findings entry is offered. Walked in `change-50`.
 
 ### Added
+- **`/ask-chimera` and session boundaries** (A1–A3): `/ask-chimera`
+  reads the branch, plan, `git log`, ledger, handoffs and the claimed
+  issue, places them on the process map with evidence, and names the
+  next command; a question is answered from the map and the routing
+  table, or "the map has no step for this". `/start-task` gains a
+  Session boundaries table (continue, `/clear`, `/handoff`, subagent,
+  `/compact` with an instruction, per boundary). The using-chimera
+  routing table now has rows for every v1.14 entry point, the
+  researcher agent, the wizard and the feature-spec Scope Check.
+  Walked in `change-58`.
 - **`wizard`** (WZ1, WZ2): a model-invoked skill for steps only the
   partner can do (a dashboard click, a new token, a CI secret, a one-off
   migration). It scopes the stages from `.env`, workflows and docs,

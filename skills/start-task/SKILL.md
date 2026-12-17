@@ -120,3 +120,19 @@ task renegotiated a requirement it realized, amend `project/requirements.md` in 
 same commit — an `FR-N` that no longer matches shipped behavior is a
 stale label. Genesis-level changes (a new module interface, a new requirement)
 stay `/design-project` work.
+
+## Session boundaries
+
+At each boundary, take the first option that fits: continue in this
+session; `/clear` and resume from the files; `/handoff`, then a new
+session; hand the step to a subagent; `/compact` with an instruction
+naming what to keep.
+
+| Boundary | Take |
+|---|---|
+| Spec approved → plan | continue |
+| Plan → execute | continue if the context has room; else `/compact`, keeping the plan path and the spec's Decisions |
+| Plan task committed → next task | continue; `/clear` is safe, the plan and `git log` resume it |
+| Mid-task, context past about three quarters | `/handoff`, then a new session |
+| Review (Step 0) | a subagent: the code-reviewer runs in a fresh context |
+| Row merged → next row | `/clear` |

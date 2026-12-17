@@ -323,6 +323,17 @@ Where to refactor
      with a tracker), reject (rejection record), not now; no interfaces
      proposed
 
+Where am I, what comes next, or how Chimera handles a situation
+   → /ask-chimera (v1.14): state read (branch, plan, git log, ledger,
+     handoffs, the claimed issue) → placed on this map with evidence →
+     the next command; a question is answered from this map and the
+     routing table, or "the map has no step for this"
+   session boundaries (start-task): continue → /clear → /handoff →
+     subagent → /compact with an instruction; spec → plan continue,
+     plan → execute continue or /compact keeping plan and Decisions,
+     between plan tasks continue (/clear safe), mid-task and full
+     /handoff, review a subagent, row merged /clear (v1.14)
+
 A session ends mid-work
    → /handoff (v1.14): repository state read, not recalled; Next,
      Where we are, Records (pointers, never copies), Open (failed

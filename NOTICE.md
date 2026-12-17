@@ -13,7 +13,7 @@ instead; nothing is unattributed.
 | [Superpowers](https://github.com/obra/superpowers) | Jesse Vincent | MIT | the majority of the skill set — see per-skill table below |
 | [Everything Claude Code](https://github.com/affaan-m/everything-claude-code) | affaan-m | MIT | the review agent, Pattern Grounding, the learn-eval quality gate |
 | [`danyuchn/asd-ste100-skill`](https://github.com/danyuchn/asd-ste100-skill) | danyuchn | MIT | `writing-in-ste`, ported whole |
-| [mattpocock/skills](https://github.com/mattpocock/skills) | Matt Pocock | MIT | writing-for-agents theory; the wait-what re-pitch behind `explaining-clearly`; the triage state machine, brief and out-of-scope records; the questionnaire; the feature run; wayfinding; the named TDD failures, dependency categories, deletion test and seam rules; the loop-first debugging phases; the reviewer's spec axis and fail-fast check; the PR shape; the architecture survey; the researcher agent; the retrospect project-path categories; the handoff and wait-what commands; the wizard skill and its template |
+| [mattpocock/skills](https://github.com/mattpocock/skills) | Matt Pocock | MIT | writing-for-agents theory; the wait-what re-pitch behind `explaining-clearly`; the triage state machine, brief and out-of-scope records; the questionnaire; the feature run; wayfinding; the named TDD failures, dependency categories, deletion test and seam rules; the loop-first debugging phases; the reviewer's spec axis and fail-fast check; the PR shape; the architecture survey; the researcher agent; the retrospect project-path categories; the handoff and wait-what commands; the wizard skill and its template; the ask-chimera command and the phase-boundary order |
 
 ## Per-file provenance
 
@@ -31,6 +31,7 @@ instead; nothing is unattributed.
 | `skills/handoff` | mattpocock/skills `handoff` | adapted: Chimera's records and ledgers, an Open section from the conversation, saved to the work's issue or git-ignored `plans/` instead of the OS temp directory |
 | `skills/wait-what` | mattpocock/skills `wait-what` | widened: diagnosis by explaining-clearly's causes before the re-pitch; Terms and Concepts tables instead of GLOSSARY.md; a `simpler` mode |
 | `skills/wizard` | mattpocock/skills `wizard` (SKILL.md and `template.sh`) | `template.sh` copied unchanged (MIT, Copyright (c) 2026 Matt Pocock); SKILL.md adapted: `plans/` vs `scripts/` placement, the Phase 4 precondition offer, `.gitignore` and shared-secret guards |
+| `skills/ask-chimera` | mattpocock/skills `ask-matt` | adapted: answered from Chimera's shipped process map and the project's state; the phase-boundary order (continue, /clear, handoff, subagent, /compact) feeds the start-task Session boundaries table |
 | `skills/creating-skills` | Anthropic skill-creator guidance; Superpowers `writing-skills`; ECC learn-eval quality gate | synthesized |
 | `skills/writing-in-ste` | `danyuchn/asd-ste100-skill` | ported |
 | `skills/creating-skills/writing-for-agents.md` | mattpocock/skills `writing-for-agents` (SKILL.md and SKILL-MECHANICS.md, commit `0cf239c`) | adapted: Chimera vocabulary, positive targets paired with Chimera's discipline guardrails, pruning tied to Step 4 |
