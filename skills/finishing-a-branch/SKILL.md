@@ -71,6 +71,10 @@ clean rerun — findings numbers reproduce from the pinned snapshot.
 **If tests fail**, report the failures and stop — the menu comes after a
 green suite.
 
+Then check size and scope per [pr-body.md](pr-body.md) "Size first": a
+split, an unrequested change or a weakened check is put to your partner
+here, before the menu.
+
 ## Step 2: Detect Environment
 
 ```bash
@@ -140,6 +144,9 @@ If tests fail on the merged result: stop, leave everything in place,
 investigate — nothing is pushed, the merge is recoverable.
 
 Once green: clean up worktree (Step 6), then `git branch -d <branch>`.
+Where the branch closes an issue, its closing comment takes the
+[pr-body.md](pr-body.md) sections; with no issue, the merge commit body
+carries Decided without you.
 **Exploration:** if a promotion was decided, add the promotion task to
 `project/roadmap.md` before deleting the branch. Update the roadmap row status.
 
@@ -149,9 +156,8 @@ Once green: clean up worktree (Step 6), then `git branch -d <branch>`.
 git push -u origin <feature-branch>
 ```
 
-Create the PR against <base-branch> with a conventional title and the repo
-template. Add no generated or co-author footer. Report the URL and keep the
-worktree for feedback. On rejection, investigate; force-push only by
+Create the PR against <base-branch>, title and body per
+[pr-body.md](pr-body.md). Report the URL and keep the worktree for feedback. On rejection, investigate; force-push only by
 explicit request, with `--force-with-lease`.
 
 ### Option 3: Keep As-Is

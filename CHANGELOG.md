@@ -7,6 +7,17 @@ follows [SemVer](https://semver.org/).
 ## [Unreleased]
 
 ### Changed
+- **PR shape** (PR1, PR2, PR4, PR5): `finishing-a-branch/pr-body.md`
+  gives the PR a Conventional Commits title and five sections: Why,
+  Summary (one smallest view), Evidence (real before/after output and
+  the rerun command), Decided without you (every ruling and
+  Deviation), Review focus (changed tests, CI and config first, then
+  the judgment hunks) with a one-way/two-way Risk line. The repo
+  template stays the outer frame; an item asking for credentials is
+  left out. Before the menu, Step 1 puts size (aim under 200 lines,
+  split offered over 400), unrequested changes and weakened checks to
+  the partner. A local merge leaves the same record on the issue, or in
+  the merge commit body. PR3 needed no change. Walked in `change-52`.
 - **code-reviewer spec axis** (CR1, CR3): spec findings come first, in
   their own section, each quoting the spec line as Missing, Extra or
   Wrong; a Missing or Wrong at HIGH blocks, so clean code that builds

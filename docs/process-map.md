@@ -221,8 +221,14 @@ finishing-a-branch:
     a convention
     change gives every artifact holding the old answer a
     disposition (v1.10 D)
-  Step 1  green suite → menu (merge / PR / keep); after
-    integration the issue is closed per the tracker recipe (v1.14)
+  Step 1  green suite → size and scope asked before the menu: over
+    400 lines a split offered, an unrequested change kept or moved out
+    by the Split path, a weakened check asked; a removed commit reruns
+    Step 0 and Step 1 (v1.14) → menu (merge / PR / keep); a PR gets a
+    conventional title and Why / Summary / Evidence / Decided without
+    you / Review focus + Risk, inside the repo template; a local merge
+    leaves the same record on the issue (v1.14); after integration the
+    issue is closed per the tracker recipe (v1.14)
 
 Feature run — /run-feature (v1.14), build rows of an approved feature
   spec of three or more rows; the main session is the controller:
