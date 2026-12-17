@@ -40,6 +40,7 @@ todo per item.
 | Profiling a corpus, comparing tools, analyzing logs — any many-instance investigation | chimera:writing-comparative-reports |
 | Stress-testing a plan or idea outside the loop | `/grilling` |
 | Sorting issues other people filed | `/triage` |
+| A decision waits on facts another person holds | `/questionnaire` |
 | Retrospective on how chimera itself performed; turning project friction into plugin improvements | `/retrospect` |
 
 Process skills come first; they set the approach.

@@ -42,6 +42,10 @@ Phase 1b BIND             (Ch. 8) convert evidence into commitments,
      seven questions: grain, immutability, corrections, consumers,
      scope, failure modes, acceptance — what an absence does, to
      which unit, and whether the source can supply it (v1.10 G)
+   a commitment waiting on facts another person holds →
+   /questionnaire: grill the send (who, what must come back), not
+   the subject; sent as an assigned issue or a plans/ draft;
+   answers committed to project/research/ (v1.14)
    self-check: commitments trace to evidence; violators have
    dispositions (Ch. 11)
    ↓

@@ -53,6 +53,7 @@ types, so these are labels everywhere.
 | Close a row | {{command or steps}} |
 | Close a gate | {{command or steps, with a link to its go/no-go note}} |
 | List issues needing triage | {{command or steps}} |
+| Create an issue | {{command or steps}} |
 | Comment on an issue | {{command or steps}} |
 | Add or remove a label | {{command or steps}} |
 | Close as wontfix | {{command or steps}} |

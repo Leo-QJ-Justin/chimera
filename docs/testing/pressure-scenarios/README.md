@@ -89,3 +89,4 @@ rejected genesis phase.
 | `change-42` | **v1.14 K1, K2** — breaking down work and publishing rows | designing-tasks, design-project |
 | `change-43` | **v1.14 I1–I3** — /start-task #N, delta design, test cadence | start-task, designing-tasks, test-driven-development |
 | `change-44` | **v1.14 T1, T3, T4** — /triage | triage, using-chimera, issue-tracker template |
+| `change-45` | **v1.14 Q1–Q3** — /questionnaire | questionnaire, design-project |

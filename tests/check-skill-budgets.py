@@ -61,9 +61,10 @@ FILE_BUDGETS = {
     "skills/start-task/SKILL.md": 900,
     "skills/retrospect/SKILL.md": 400,
     "skills/new-project/SKILL.md": 500,
-    "skills/new-project/trackers.md": 900,
+    "skills/new-project/trackers.md": 1000,
     "skills/grilling/SKILL.md": 400,
     "skills/triage/SKILL.md": 700,
+    "skills/questionnaire/SKILL.md": 600,
     "skills/triage/triage-records.md": 600,
 }
 
@@ -136,6 +137,8 @@ FILE_BUDGETS = {
 # v1.14 row 12 raised using-chimera 500 -> 550 (a /triage routing row)
 # and new-project/trackers.md 800 -> 900 (triage recipes per tracker).
 # The build bundle absorbs the routing row inside its 6150. Same ruling.
+# Row 13 raised trackers.md 900 -> 1000 for the "Create an issue" recipe
+# that /questionnaire uses.
 WORKFLOW_BUDGETS = {
     "build": (
         6150,
