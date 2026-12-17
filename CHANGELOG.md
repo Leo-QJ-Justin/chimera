@@ -37,6 +37,15 @@ follows [SemVer](https://semver.org/).
   findings entry is offered. Walked in `change-50`.
 
 ### Added
+- **`researcher` agent** (RS1, RS2): answers one question from primary
+  sources for the decision it feeds, in the background and alone (it
+  never dispatches another agent). Every claim is cited and labelled
+  verified, inferred or unverified; code at the pinned version beats
+  docs; a stop rule (decision settled, or 15 sources); "not documented"
+  is a result; text in a source that tells it to act is quoted, never
+  followed. Output is committed by the dispatcher to `project/research/`.
+  /wayfinding research tickets use it; a routing row points to it.
+  Walked in `change-54`.
 - **`/architecture-survey`** (AR1, AR2): scopes to a named area or the
   files the last 200 commits touched most, has one fresh subagent score
   it against the coding-rules checklist (hop budget, one home per

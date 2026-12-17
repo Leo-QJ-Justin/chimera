@@ -18,7 +18,9 @@ More open decisions than one sitting settles, at genesis or mid-project:
   Out of scope) + empty draft of the destination →
   decision tickets as child issues (research / grilling / prototype /
   legwork), blocking wired in a second pass → research tickets resolved
-  by parallel subagents into project/research/
+  by parallel researcher agents (one question, primary sources, a
+  citation per claim, a stop rule, no further agents) into
+  project/research/ (v1.14)
   work: one ticket per session (research excepted): claim → resolve by
   type, with the partner for grilling and prototype; facts another
   person holds via /questionnaire → answer written into the draft and
