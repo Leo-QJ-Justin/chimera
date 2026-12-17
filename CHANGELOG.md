@@ -7,6 +7,17 @@ follows [SemVer](https://semver.org/).
 ## [Unreleased]
 
 ### Changed
+- **`/retrospect` project path** (RT1–RT3): the gate "would this bite
+  a different project?" now routes a "no" to suggested project fixes by
+  lesson type: a fact or preference to memory or CLAUDE.md; a
+  repeatable mechanical mistake to a check plus whatever runs it (an
+  unwired existing check is the finding); a missing guardrail; a
+  judgment mistake to a `.claude/rules/` rule; tool economy;
+  information access. The overlap grep covers both paths, and coverage
+  that existed but did not fire is the finding. Picked fixes become an
+  Amendment or a `task` issue; they are recorded under `## Project
+  fixes`. RT4 (reviewer-only rules) stays deferred. Walked in
+  `change-55`.
 - **PR shape** (PR1, PR2, PR4, PR5): `finishing-a-branch/pr-body.md`
   gives the PR a Conventional Commits title and five sections: Why,
   Summary (one smallest view), Evidence (real before/after output and

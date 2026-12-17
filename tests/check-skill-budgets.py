@@ -62,7 +62,8 @@ FILE_BUDGETS = {
     # on the /command and never sit in a bundle.
     "skills/design-project/SKILL.md": 2650,
     "skills/start-task/SKILL.md": 900,
-    "skills/retrospect/SKILL.md": 400,
+    # retrospect (v1.14 row 23): the project path table and overlap on both paths, ~410 words.
+    "skills/retrospect/SKILL.md": 800,
     "skills/new-project/SKILL.md": 500,
     # trackers.md (v1.14 row 16): six wayfinding operations per tracker,
     # ~430 words; loads only when Phase 4b or a recipe-less /wayfinding

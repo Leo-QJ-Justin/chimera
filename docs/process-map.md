@@ -329,10 +329,15 @@ Part of a task moves to a later row
 
 Field use accumulates friction
    → /retrospect (Ch. 12): collect friction events → quality-gate
-     (observed, reusable, overlap grep, form check) → verdicts →
-     improvement spec in the project's project/findings/; steering
-     text judged against creating-skills' writing-for-agents
-     reference (v1.14)
+     (observed, reusable, overlap grep on both paths, form check) →
+     verdicts → improvement spec in the project's project/findings/;
+     steering text judged against creating-skills' writing-for-agents
+     reference (v1.14); a lesson that would not bite another project
+     takes the project path: fact or preference → memory or CLAUDE.md,
+     mechanical mistake → a check and what runs it, missing guardrail,
+     judgment mistake → a .claude/rules/ rule, tool economy,
+     information access; only suggested, a picked fix is an Amendment
+     or a task issue (v1.14)
    → implement in the chimera repo: each change pressure-tested
      against its own failure story before landing (Ch. 10)
    → context cost is a gate too: tests/check-skill-budgets.py
