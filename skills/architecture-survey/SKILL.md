@@ -61,8 +61,9 @@ meaning; no second mechanism for one job; orchestrators without domain
 branches; a port with one adapter (a hypothetical seam); code not
 testable at its seams (it constructs its dependencies or mutates its
 inputs); a name that claims more or less than its value. A port with
-one adapter is proposed for removal, unless a test needs the second
-adapter; then the candidate names that test.
+one adapter is kept when a test, a roadmap row, a spec or an ADR names
+its second adapter; the candidate cites it. Otherwise it is proposed
+for removal: a second adapter someone may want later does not count.
 
 Check each returned candidate against its quoted line before it goes in
 the report. A candidate whose evidence does not hold is dropped.
