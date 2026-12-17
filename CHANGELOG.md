@@ -48,6 +48,10 @@ follows [SemVer](https://semver.org/).
   findings entry is offered. Walked in `change-50`.
 
 ### Added
+- **Held-out test variants** (`change-60` to `change-71`): twelve
+  scenarios written blind to the v1.14 compression branch, in new
+  domains, `split: test`, one of them a stays-quiet control. First used
+  to judge that branch: `docs/testing/optimizer-runs/2026-12-17-pr31-exam.md`.
 - **`/optimize`** (v1.15): a measured edit loop for skill text. A run
   file is pre-registered and approved first (objective, weights,
   margin, walks, stop rules, seed). Calibration walks validation 3

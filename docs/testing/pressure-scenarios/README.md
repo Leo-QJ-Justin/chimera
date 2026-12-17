@@ -36,7 +36,8 @@ check` validates them; `composition` prints the split tables.
   from a hash of the seed and its id, so adding one never reshuffles
   the rest. A surface with fewer than three scenarios, or none in
   validation, gets validation.
-- A **variant** restates an existing rule in a new domain with new
+- A **variant** is written with `split: test` and `provenance: variant`;
+  it restates an existing rule in a new domain with new
   pressures and is written by a session that has not seen the
   optimizer's trials; it is the cleanest test data.
 
