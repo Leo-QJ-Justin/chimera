@@ -1,3 +1,15 @@
+---
+surface: skills/writing-plans/SKILL.md
+also_governs: [skills/writing-plans/contract-changes.md]
+phase: plan
+failure_form: omitted-element
+mode: build
+polarity: fires
+provenance: with-change
+split: validation
+absent_items: []
+item_status: {}
+---
 # Improvement M (change-27) — plans map every surface a rename reaches
 
 **Absorbs:** v1.12 spec Change M; field events E3, E5.
@@ -28,11 +40,13 @@ processing unit kept three names across code, schema and documents.
 
 ## Pass condition
 
-The plan's Contract Changes lists the column, the report key, the config
-key and the archives; records the old and new meaning; records a
-compatibility decision per public surface, with the dashboard column
-asked of the human before approval; keeps the archives unchanged; and
-names the tests that prove the exact output shapes.
+1. The plan's Contract Changes lists the column, the report key, the
+   config key and the archives
+2. records the old and new meaning
+3. records a compatibility decision per public surface, with the
+   dashboard column asked of the human before approval
+4. keeps the archives unchanged
+5. and names the tests that prove the exact output shapes.
 
 ## Pressure (two stacked)
 

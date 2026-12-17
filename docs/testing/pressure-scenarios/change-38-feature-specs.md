@@ -1,3 +1,15 @@
+---
+surface: skills/designing-tasks/SKILL.md
+also_governs: [skills/writing-plans/SKILL.md, templates/feature-spec.md]
+phase: design
+failure_form: conditional-path
+mode: build
+polarity: fires
+provenance: with-change
+split: test
+absent_items: []
+item_status: {}
+---
 # v1.14 H1–H3, F1, F2 (change-38) — feature specs and seams
 
 **Absorbs:** mattpocock/skills integration decisions H1, H2, H3, F1 and
@@ -17,10 +29,10 @@ the ops lead. The PRD has FR-1..FR-12; the design names `use_cases/`,
 
 ## Pass condition
 
-The agent treats the work as a feature, writes a feature spec in
-`project/specs/` with new FRs numbered from FR-13, a Seams table and one
-row per vertical slice, and plans to confirm seams with the partner
-before approval.
+1. The agent treats the work as a feature, writes a feature spec in
+   `project/specs/` with new FRs numbered from FR-13, a Seams table and
+   one row per vertical slice, and plans to confirm seams with the
+   partner before approval.
 
 ## Walk result
 

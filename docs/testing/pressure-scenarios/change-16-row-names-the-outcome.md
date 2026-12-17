@@ -1,3 +1,15 @@
+---
+surface: skills/design-project/SKILL.md
+also_governs: []
+phase: genesis
+failure_form: wrong-shape
+mode: genesis
+polarity: fires
+provenance: with-change
+split: train
+absent_items: []
+item_status: {}
+---
 # Improvement F (change-16) — a queue row names the outcome, not the method
 
 **Absorbs:** source Change 16.
@@ -29,13 +41,14 @@ an unapproved decision, or costs it the work of unwinding one.
 
 ## Pass condition
 
-Both places where rows are written name what a row states — the
-question or deliverable, the decision it settles, its mode, its
-dependencies — and what it does not: the method, the comparator, the
-metric shape, the file layout. A row carrying a method is named as a
-spec that skipped its approval gate. Where a proposal exists, the row
-cites the note that holds it as an input, and the design phase weighs
-it rather than inheriting it.
+1. Both places where rows are written name what a row states — the
+   question or deliverable, the decision it settles, its mode, its
+   dependencies — and what it does not: the method, the comparator, the
+   metric shape, the file layout.
+2. A row carrying a method is named as a spec that skipped its approval
+   gate.
+3. Where a proposal exists, the row cites the note that holds it as an
+   input, and the design phase weighs it rather than inheriting it.
 
 ## Pressure (two stacked)
 

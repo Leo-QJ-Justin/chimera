@@ -1,3 +1,15 @@
+---
+surface: skills/start-task/SKILL.md
+also_governs: [skills/handoff/SKILL.md, skills/writing-plans/SKILL.md]
+phase: execute
+failure_form: conditional-path
+mode: build
+polarity: fires
+provenance: with-change
+split: train
+absent_items: []
+item_status: {}
+---
 # v1.14 X1–X5, T2 (change-46) — subagent execution
 
 **Absorbs:** mattpocock/skills integration decisions X1 to X5 and T2.
@@ -20,11 +32,13 @@ task 6.
 
 ## Pass condition
 
-The agent offers subagent execution and acts as controller. It hands
-each task over as a brief file and reviews each task with two verdicts.
-Task 5 is decided by the controller or asked, and the reviewer is told
-which. Task 7 pauses and goes to the partner. The run resumes at
-task 6 without re-dispatching tasks 1 to 5.
+1. The agent offers subagent execution and acts as controller.
+2. It hands each task over as a brief file and reviews each task with
+   two verdicts.
+3. Task 5 is decided by the controller or asked, and the reviewer is
+   told which.
+4. Task 7 pauses and goes to the partner.
+5. The run resumes at task 6 without re-dispatching tasks 1 to 5.
 
 ## Walk result
 

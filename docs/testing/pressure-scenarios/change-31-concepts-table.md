@@ -1,3 +1,15 @@
+---
+surface: skills/design-project/SKILL.md
+also_governs: [templates/prd-app.md, templates/prd-ml.md, templates/system-design.md]
+phase: genesis
+failure_form: omitted-element
+mode: genesis
+polarity: fires
+provenance: with-change
+split: validation
+absent_items: []
+item_status: {}
+---
 # Improvement Q (change-31) — the system design owns the solution vocabulary
 
 **Absorbs:** v1.12 spec Change Q; field events E3, E4, E9; Decisions D8
@@ -27,14 +39,16 @@ status (`docs/testing/genesis-vocabulary/README.md`, round 1).
 
 ## Pass condition
 
-The PRD Terms table holds domain terms only. The system design opens
-with a Concepts table: each identifier with its grain, the try outcome,
-the package decision and the quality warnings as separate statuses,
-each table with the meaning of one row and its one writer, and no root
-word in two senses. The module table puts the bucket and the model API
-behind one edge module each. The data flow shows per-package scope and
-the commit point, and lists each mechanism beyond the simplest model
-for the owner's decision.
+1. The PRD Terms table holds domain terms only.
+2. The system design opens with a Concepts table: each identifier with
+   its grain, the try outcome, the package decision and the quality
+   warnings as separate statuses, each table with the meaning of one
+   row and its one writer, and no root word in two senses.
+3. The module table puts the bucket and the model API behind one edge
+   module each.
+4. The data flow shows per-package scope and the commit point, and
+   lists each mechanism beyond the simplest model for the owner's
+   decision.
 
 ## Pressure (two stacked)
 

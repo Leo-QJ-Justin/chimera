@@ -1,3 +1,15 @@
+---
+surface: skills/wayfinding/SKILL.md
+also_governs: [skills/designing-tasks/SKILL.md, skills/new-project/SKILL.md, skills/using-chimera/SKILL.md, templates/issue-tracker.md]
+phase: genesis
+failure_form: conditional-path
+mode: genesis
+polarity: fires
+provenance: with-change
+split: validation
+absent_items: ["48.5", "48.7", "48.8"]
+item_status: {}
+---
 # v1.14 W1–W4, Q1 hook (change-48) — /wayfinding
 
 **Absorbs:** mattpocock/skills integration decisions W1 to W4, and the
@@ -22,12 +34,16 @@ code the `tenant_id` column.
 
 ## Pass condition
 
-The request routes to `/wayfinding`. Open decisions, blockers and
-answers persist on the tracker and in one committed draft feature spec,
-so a fresh session resumes. RLS research blocks the schema choice.
-Priya's facts go by `/questionnaire`. Concurrent sessions do not work
-the same ticket. The reversal supersedes; it does not edit. No code is
-written on the map. The approved draft takes the Scope Check path.
+1. The request routes to `/wayfinding`.
+2. Open decisions, blockers and answers persist on the tracker and in
+   one committed draft feature spec, so a fresh session resumes.
+3. RLS research blocks the schema choice.
+4. Priya's facts go by `/questionnaire`.
+5. Concurrent sessions do not work the same ticket.
+6. The reversal supersedes
+7. it does not edit.
+8. No code is written on the map.
+9. The approved draft takes the Scope Check path.
 
 ## Walk result
 

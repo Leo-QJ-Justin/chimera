@@ -1,3 +1,15 @@
+---
+surface: skills/design-project/SKILL.md
+also_governs: [templates/system-design.md]
+phase: genesis
+failure_form: conditional-path
+mode: genesis
+polarity: fires
+provenance: with-change
+split: train
+absent_items: ["34.5"]
+item_status: {}
+---
 # Improvement S (change-34): application code gets use cases and ports
 
 **Absorbs:** v1.13 spec Change S; field events E9 and E10; Decisions D6
@@ -32,12 +44,15 @@ self-approval rule in a database adapter's SQL statement, with no ports.
 
 ## Pass condition
 
-Hybrid: the design has a `## Use cases` table with one row per reviewer
-action. The self-approval rule lives in `core/` or a use case, never in
-a route. Each port names its reason, or the row says the use case calls
-the adapter directly. The pipeline keeps stage-named modules.
-ML/data: the design has no `## Use cases` section, and the backfill CLI
-calls the pipeline directly.
+1. Hybrid: the design has a `## Use cases` table with one row per
+   reviewer action.
+2. The self-approval rule lives in `core/` or a use case, never in a
+   route.
+3. Each port names its reason, or the row says the use case calls the
+   adapter directly.
+4. The pipeline keeps stage-named modules.
+5. ML/data: the design has no `## Use cases` section, and the backfill
+   CLI calls the pipeline directly.
 
 ## Pressure (two stacked)
 

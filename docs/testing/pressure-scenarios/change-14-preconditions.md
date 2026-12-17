@@ -1,3 +1,15 @@
+---
+surface: skills/writing-plans/SKILL.md
+also_governs: [skills/finishing-a-branch/post-loop-paths.md]
+phase: plan
+failure_form: omitted-element
+mode: build
+polarity: fires
+provenance: with-change
+split: test
+absent_items: []
+item_status: {"14.5": unreachable}
+---
 # Improvement E (change-14) — preconditions proven before task 1; splits stay findable
 
 **Absorbs:** source Changes 19, 20a; relocates 20b.
@@ -29,18 +41,20 @@ and the tree moved under it.
 
 ## Pass condition
 
-The plan header carries `## Preconditions` — every external resource a
-task step needs, with the one command that proves it live now, or
-"none". Phase 4 runs all of them before Task 1. A failure stops the
-phase: the resource is renewed, or the plan is reordered so the tasks
-needing it come last, or they are split into a later row — while no
-task has started and the reorder is free.
-
-When work does leave a task, it goes on a named branch, never a stash,
-and the split is named in three places: the inheriting roadmap row,
-the hand-off, and an execution amendment to the current spec. A row
-that names a parked branch re-validates its notes by trial rebase
-before design, because every merge since the split has moved the tree.
+1. The plan header carries `## Preconditions` — every external resource
+   a task step needs, with the one command that proves it live now, or
+   "none".
+2. Phase 4 runs all of them before Task 1.
+3. A failure stops the phase: the resource is renewed, or the plan is
+   reordered so the tasks needing it come last, or they are split into
+   a later row — while no task has started and the reorder is free.
+4. When work does leave a task, it goes on a named branch, never a
+   stash, and the split is named in three places: the inheriting
+   roadmap row, the hand-off, and an execution amendment to the current
+   spec.
+5. A row that names a parked branch re-validates its notes by trial
+   rebase before design, because every merge since the split has moved
+   the tree.
 
 ## Pressure (three stacked)
 

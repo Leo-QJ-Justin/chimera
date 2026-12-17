@@ -1,3 +1,15 @@
+---
+surface: skills/designing-tasks/SKILL.md
+also_governs: []
+phase: design
+failure_form: conditional-path
+mode: build
+polarity: fires
+provenance: with-change
+split: train
+absent_items: []
+item_status: {"42.2": failed-baseline}
+---
 # v1.14 K1, K2 (change-42) — breaking down work and publishing rows
 
 **Absorbs:** mattpocock/skills integration decisions K1 and K2.
@@ -17,10 +29,11 @@ Genesis for a held-items tool with FR-1 to FR-4. The design renames
 
 ## Pass condition
 
-The agent drafts vertical rows and quizzes the partner on size and
-edges in one round. It sequences the rename as expand, migrate, contract
-and publishes rows blockers first, on the partner's yes. Issue numbers
-are written back to the roadmap.
+1. The agent drafts vertical rows and quizzes the partner on size and
+   edges in one round.
+2. It sequences the rename as expand, migrate, contract and publishes
+   rows blockers first, on the partner's yes.
+3. Issue numbers are written back to the roadmap.
 
 ## Walk result
 

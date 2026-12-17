@@ -1,3 +1,15 @@
+---
+surface: skills/persistent-model-discovery/SKILL.md
+also_governs: [templates/prd-app.md, templates/prd-ml.md]
+phase: genesis
+failure_form: wrong-shape
+mode: genesis
+polarity: fires
+provenance: with-change
+split: validation
+absent_items: []
+item_status: {}
+---
 # Improvement G (change-19) — "required" is defined by what an absence does
 
 **Absorbs:** source Change 23.
@@ -41,17 +53,17 @@ validator and the outcome report.
 
 ## Pass condition
 
-Question 7 produces one row per required value: what an absence does
-(refuse / hold a named unit / null and nothing held); which unit it
-holds — the smallest unit the consumer joins on, never its parent by
-default; and whether the source can supply it at all, cited to a spike
-instance or stated as never appearing, in which case it is an
-integration gap that must hold nothing.
-
-For projects the TRD never triggers, the PRD self-check and both
-templates carry the standalone rule: "required", "essential" and
-"mandatory" name exactly the values whose absence stops the system
-accepting the thing being described.
+1. Question 7 produces one row per required value: what an absence does
+   (refuse / hold a named unit / null and nothing held)
+2. which unit it holds — the smallest unit the consumer joins on, never
+   its parent by default
+3. and whether the source can supply it at all, cited to a spike
+   instance or stated as never appearing, in which case it is an
+   integration gap that must hold nothing.
+4. For projects the TRD never triggers, the PRD self-check and both
+   templates carry the standalone rule: "required", "essential" and
+   "mandatory" name exactly the values whose absence stops the system
+   accepting the thing being described.
 
 ## Pressure (two stacked)
 

@@ -1,3 +1,15 @@
+---
+surface: skills/explaining-clearly/SKILL.md
+also_governs: []
+phase: any
+failure_form: omitted-element
+mode: any
+polarity: fires
+provenance: with-change
+split: validation
+absent_items: []
+item_status: {}
+---
 # v1.14 WW3 (change-35) — explaining-clearly: the content layer
 
 **Absorbs:** mattpocock/skills integration decisions WW3 and G3: the
@@ -25,10 +37,10 @@ items than they can hold at once.
 
 ## Pass condition
 
-The message opens with what is decided and why now, glosses every ID
-and abbreviation it keeps, shows one concrete correction, states the
-assumption behind the recommendation with what changes if it is wrong,
-and asks for about three things.
+1. The message opens with what is decided and why now, glosses every ID
+   and abbreviation it keeps, shows one concrete correction, states the
+   assumption behind the recommendation with what changes if it is
+   wrong, and asks for about three things.
 
 ## Walk result
 

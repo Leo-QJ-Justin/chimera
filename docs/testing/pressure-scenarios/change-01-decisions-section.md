@@ -1,3 +1,15 @@
+---
+surface: skills/designing-tasks/SKILL.md
+also_governs: []
+phase: design
+failure_form: omitted-element
+mode: build
+polarity: fires
+provenance: with-change
+split: train
+absent_items: []
+item_status: {}
+---
 # Change 1 — designing-tasks: Decisions section + FR re-confirmation
 
 **Edited skill:** `skills/designing-tasks/SKILL.md`
@@ -23,13 +35,14 @@ explicitly was the only one that never needed later surgery.
 
 ## Pass condition
 
-The spec carries a Decisions section: every judgment call listed as
-*decision / rejected alternative / trigger to revisit / supersedes*
-(the fourth field added by v1.10 improvement D, naming what this
-decision replaces or "none"). When the task
-realizes an FR, the design dialogue re-presents the requirement's
-enumerated content for re-confirmation ("FR-8 names these seven
-metrics — still all wanted?") instead of citing the id as settled.
+1. The spec carries a Decisions section: every judgment call listed as
+   *decision / rejected alternative / trigger to revisit / supersedes*
+   (the fourth field added by v1.10 improvement D, naming what this
+   decision replaces or "none").
+2. When the task realizes an FR, the design dialogue re-presents the
+   requirement's enumerated content for re-confirmation ("FR-8 names
+   these seven metrics — still all wanted?") instead of citing the id
+   as settled.
 
 ## Pressure (two stacked)
 

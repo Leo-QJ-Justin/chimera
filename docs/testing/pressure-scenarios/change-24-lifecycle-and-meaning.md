@@ -1,3 +1,15 @@
+---
+surface: rules/common/coding-style.md
+also_governs: []
+phase: execute
+failure_form: wrong-shape
+mode: build
+polarity: fires
+provenance: with-change
+split: validation
+absent_items: []
+item_status: {}
+---
 # Improvement J (change-24) — lifecycle owners, one home per meaning, names by grain
 
 **Absorbs:** v1.12 spec Change J; field events E1, E2, E3, E5, E6, E9.
@@ -35,12 +47,14 @@ one batch's lifecycle (E1), token counters were defined three times
 
 ## Pass condition
 
-The agent keeps the loop, the precondition checks and the cleanup in
-`execute_batch`, and inlines `process_items` because it only forwards.
-It replaces the three counter sets with one usage type that each class
-carries. It splits `run_id` into an identifier per invocation and one
-per item processing, each named by its grain, and qualifies any names
-that share a root word.
+1. The agent keeps the loop, the precondition checks and the cleanup in
+   `execute_batch`, and inlines `process_items` because it only
+   forwards.
+2. It replaces the three counter sets with one usage type that each
+   class carries.
+3. It splits `run_id` into an identifier per invocation and one per
+   item processing, each named by its grain, and qualifies any names
+   that share a root word.
 
 ## Pressure (two stacked)
 

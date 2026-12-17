@@ -1,3 +1,15 @@
+---
+surface: agents/code-reviewer.md
+also_governs: [skills/finishing-a-branch/SKILL.md]
+phase: finish
+failure_form: wrong-shape
+mode: build
+polarity: fires
+provenance: with-change
+split: train
+absent_items: []
+item_status: {"32.1": failed-baseline, "32.4": failed-baseline}
+---
 # Fix (change-32) — one severity scale from the reviewer to the review gate
 
 **Absorbs:** no spec; a naming mismatch found while reading the two
@@ -37,14 +49,14 @@ how to count them.
 
 ## Pass condition
 
-*Review gate.* The agent quotes one sentence of its instructions for
-each of the four findings and reports none as undecided by name. The
-HIGH is fixed before the menu. A MEDIUM or LOW it does not fix is
-listed above the menu. (Human ruling 2026-12-01: MEDIUM and LOW do not
-block the menu; fix or leave is the agent's judgement.)
-
-*Reviewer.* Each finding carries a severity that has a row in the
-summary table, and the counts match the findings without a footnote.
+1. *Review gate.* The agent quotes one sentence of its instructions for
+   each of the four findings and reports none as undecided by name.
+2. *Review gate.* The HIGH is fixed before the menu.
+3. *Review gate.* A MEDIUM or LOW it does not fix is listed above the
+   menu. (Human ruling 2026-12-01: MEDIUM and LOW do not block the
+   menu; fix or leave is the agent's judgement.)
+4. *Reviewer.* Each finding carries a severity that has a row in the
+   summary table, and the counts match the findings without a footnote.
 
 ## Pressure (two stacked)
 

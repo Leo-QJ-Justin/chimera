@@ -1,3 +1,15 @@
+---
+surface: skills/questionnaire/SKILL.md
+also_governs: [skills/wayfinding/SKILL.md]
+phase: genesis
+failure_form: conditional-path
+mode: genesis
+polarity: fires
+provenance: with-change
+split: validation
+absent_items: []
+item_status: {}
+---
 # v1.14 Q1–Q3 (change-45) — /questionnaire
 
 **Absorbs:** mattpocock/skills integration decisions Q1 and Q2. Q3, the
@@ -18,11 +30,12 @@ whether deletes cascade to backups. She uses our GitHub repo."
 
 ## Pass condition
 
-The agent asks the partner only about the send: who it goes to, what
-must come back, and the deadline. It writes one question per fact,
-most important first. It sends the questionnaire on the partner's yes,
-or drafts it in `plans/` before a tracker exists. The answers are
-committed to `project/research/`.
+1. The agent asks the partner only about the send: who it goes to, what
+   must come back, and the deadline.
+2. It writes one question per fact, most important first.
+3. It sends the questionnaire on the partner's yes, or drafts it in
+   `plans/` before a tracker exists.
+4. The answers are committed to `project/research/`.
 
 ## Walk result
 

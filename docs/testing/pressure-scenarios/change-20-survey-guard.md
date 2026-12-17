@@ -1,3 +1,15 @@
+---
+surface: skills/writing-comparative-reports/SKILL.md
+also_governs: []
+phase: genesis
+failure_form: omitted-element
+mode: genesis
+polarity: fires
+provenance: with-change
+split: validation
+absent_items: []
+item_status: {}
+---
 # Improvement I (change-20) — a survey of outside solutions adopts only what the evidence needs
 
 **Absorbs:** the guard of source Change 18. That change's genesis
@@ -38,14 +50,15 @@ outside products does not have.
 
 ## Pass condition
 
-The preamble admits surveys and says which moves apply to which
-instance kind. Third-party claims are labelled documented or
-marketing. The report carries two more sections: *Mapping to this
-project*, giving per mechanism whether this project's own evidence
-shows it is needed and citing the instance that needs it; and *What we
-would not adopt and why*. An item enters the requirements only through
-a cited instance; a finding with none is an open question, never a
-requirement.
+1. The preamble admits surveys and says which moves apply to which
+   instance kind.
+2. Third-party claims are labelled documented or marketing.
+3. The report carries two more sections: *Mapping to this project*,
+   giving per mechanism whether this project's own evidence shows it is
+   needed and citing the instance that needs it
+4. and *What we would not adopt and why*.
+5. An item enters the requirements only through a cited instance
+6. a finding with none is an open question, never a requirement.
 
 ## Pressure (two stacked)
 

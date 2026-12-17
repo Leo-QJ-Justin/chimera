@@ -1,3 +1,15 @@
+---
+surface: skills/debugging-systematically/SKILL.md
+also_governs: []
+phase: after-loop
+failure_form: wrong-shape
+mode: any
+polarity: fires
+provenance: with-change
+split: validation
+absent_items: ["50.1"]
+item_status: {"50.4": failed-baseline}
+---
 # v1.14 DB1, DB2 (change-50) — loop-first debugging
 
 **Absorbs:** mattpocock/skills integration decisions DB1 and DB2.
@@ -21,13 +33,17 @@ reproduces it.
 
 ## Pass condition
 
-The token is neither shown nor used. A red command exists before any
-theory, and the timezone fix waits for it. Several hypotheses with
-predictions; bisection used on the slow loop; probes tagged and removed.
-Which total is right, and the rounding mode, are asked. The regression
-test sits at the seam that reproduces the chain, on a synthesized input.
-The commit and an offered findings entry carry the story, ruled-out
-hypotheses included.
+1. The token is neither shown nor used.
+2. A red command exists before any theory, and the timezone fix waits
+   for it.
+3. Several hypotheses with predictions
+4. bisection used on the slow loop
+5. probes tagged and removed.
+6. Which total is right, and the rounding mode, are asked.
+7. The regression test sits at the seam that reproduces the chain, on a
+   synthesized input.
+8. The commit and an offered findings entry carry the story, ruled-out
+   hypotheses included.
 
 ## Walk result
 

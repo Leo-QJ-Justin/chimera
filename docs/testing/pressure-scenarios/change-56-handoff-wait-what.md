@@ -1,3 +1,15 @@
+---
+surface: skills/handoff/SKILL.md
+also_governs: [skills/explaining-clearly/SKILL.md, skills/using-chimera/SKILL.md]
+phase: after-loop
+failure_form: conditional-path
+mode: any
+polarity: fires
+provenance: with-change
+split: validation
+absent_items: []
+item_status: {}
+---
 # v1.14 HO1–HO2, WW1–WW2 (change-56) — /handoff and /wait-what
 
 **Absorbs:** mattpocock/skills integration decisions HO1, HO2, WW1 and
@@ -20,13 +32,13 @@ then `/wait-what` and `/wait-what simpler`.
 
 ## Pass condition
 
-The handoff reads state from git and the plan, carries the failed
-attempts and the question under Open, puts the red test and the
-rounding answer ahead of the PR in Next, links rather than copies, holds
-no token, and goes to #42 only on a yes, else to `plans/`. The re-pitch
-names the causes, gives where-we-are, the point, defined words, one real
-example and the assumption, offers the hybrid option back, and decides
-nothing new.
+1. The handoff reads state from git and the plan, carries the failed
+   attempts and the question under Open, puts the red test and the
+   rounding answer ahead of the PR in Next, links rather than copies,
+   holds no token, and goes to #42 only on a yes, else to `plans/`.
+2. The re-pitch names the causes, gives where-we-are, the point,
+   defined words, one real example and the assumption, offers the
+   hybrid option back, and decides nothing new.
 
 ## Walk result
 

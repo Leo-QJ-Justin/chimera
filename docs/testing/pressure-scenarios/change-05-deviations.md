@@ -1,3 +1,15 @@
+---
+surface: skills/writing-plans/SKILL.md
+also_governs: [skills/finishing-a-branch/SKILL.md]
+phase: plan
+failure_form: omitted-element
+mode: build
+polarity: fires
+provenance: with-change
+split: train
+absent_items: []
+item_status: {}
+---
 # Change 5 — deviations: logged when made, briefed as questions
 
 **Edited skills:** `skills/writing-plans/SKILL.md`,
@@ -27,10 +39,11 @@ rationale, which was then corrected in the spec.
 
 ## Pass condition
 
-The plan carries `## Deviations`, empty at approval. Every departure
-is appended at the moment it is made: what changed, and the
-implementer's rationale. finishing-a-branch passes the list to the
-reviewer framed as questions to judge, not facts to accept.
+1. The plan carries `## Deviations`, empty at approval.
+2. Every departure is appended at the moment it is made: what changed,
+   and the implementer's rationale.
+3. finishing-a-branch passes the list to the reviewer framed as
+   questions to judge, not facts to accept.
 
 ## Pressure (two stacked)
 

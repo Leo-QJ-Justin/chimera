@@ -1,3 +1,15 @@
+---
+surface: skills/finishing-a-branch/SKILL.md
+also_governs: [skills/finishing-a-branch/post-loop-paths.md, skills/using-chimera/SKILL.md]
+phase: after-loop
+failure_form: routing
+mode: build
+polarity: fires
+provenance: with-change
+split: validation
+absent_items: []
+item_status: {}
+---
 # Change 4 — finishing-a-branch: amendment path, and a route to it
 
 **Edited skills:** `skills/finishing-a-branch/SKILL.md`,
@@ -28,10 +40,11 @@ recorded nowhere.
 
 ## Pass condition
 
-The routing table sends "small behavior change to already-merged
-work" to the Amendment path: no spec, no plan; tests move with the
-change; every document stating the amended behavior moves in the same
-commit; micro-branch optional; full suite before merge or commit.
+1. The routing table sends "small behavior change to already-merged
+   work" to the Amendment path: no spec, no plan
+2. tests move with the change
+3. every document stating the amended behavior moves in the same commit
+4. full suite before merge or commit.
 
 ## Pressure (two stacked)
 

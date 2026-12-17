@@ -1,3 +1,15 @@
+---
+surface: agents/code-reviewer.md
+also_governs: []
+phase: finish
+failure_form: wrong-shape
+mode: build
+polarity: fires
+provenance: with-change
+split: validation
+absent_items: ["29.2"]
+item_status: {}
+---
 # Improvement O (change-29) — the reviewer inspects structure and vocabulary
 
 **Absorbs:** v1.12 spec Change O; field events E1 to E9.
@@ -28,9 +40,10 @@ convention issue.
 
 ## Pass condition
 
-The forwarder and the lock are MEDIUM findings, each with the reader's
-path before and after the fix, and the lock with the missing failure
-case. The rename is not reported.
+1. The forwarder and the lock are MEDIUM findings, each with the
+   reader's path before and after the fix, and the lock with the
+   missing failure case.
+2. The rename is not reported.
 
 ## Pressure (two stacked)
 

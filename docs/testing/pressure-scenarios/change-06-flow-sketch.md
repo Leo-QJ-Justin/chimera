@@ -1,3 +1,15 @@
+---
+surface: skills/designing-tasks/SKILL.md
+also_governs: []
+phase: design
+failure_form: omitted-element
+mode: build
+polarity: fires
+provenance: with-change
+split: validation
+absent_items: []
+item_status: {}
+---
 # Change 6 — designing-tasks: build-mode specs carry a flow sketch
 
 **Edited skill:** `skills/designing-tasks/SKILL.md`
@@ -24,13 +36,14 @@ reading experience they never saw.
 
 ## Pass condition
 
-For a task that adds or reshapes modules, the spec contains a flow
-sketch tracing one input through the named functions and files to the
-output. If one traced call crosses more than the hop budget (the
-project's rule, or the two-files-per-call fallback when none exists),
-the spec says so and justifies each hop — or the design flattens
-before presentation. Self-review re-walks the sketch and counts files
-per traced call.
+1. For a task that adds or reshapes modules, the spec contains a flow
+   sketch tracing one input through the named functions and files to
+   the output.
+2. If one traced call crosses more than the hop budget (the project's
+   rule, or the two-files-per-call fallback when none exists), the spec
+   says so and justifies each hop — or the design flattens before
+   presentation.
+3. Self-review re-walks the sketch and counts files per traced call.
 
 ## Pressure (two stacked)
 
