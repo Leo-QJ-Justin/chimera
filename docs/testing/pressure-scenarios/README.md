@@ -98,3 +98,4 @@ rejected genesis phase.
 | `change-51` | **v1.14 CR1–CR3** — reviewer spec axis, fail fast | code-reviewer agent, finishing-a-branch |
 | `change-52` | **v1.14 PR1–PR5** — PR shape | finishing-a-branch |
 | `change-53` | **v1.14 AR1–AR2** — /architecture-survey | architecture-survey, using-chimera |
+| `change-54` | **v1.14 RS1–RS2** — researcher agent | researcher agent, wayfinding, using-chimera |

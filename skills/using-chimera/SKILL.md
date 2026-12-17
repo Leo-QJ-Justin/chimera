@@ -43,6 +43,7 @@ todo per item.
 | Stress-testing a plan or idea outside the loop | `/grilling` |
 | Sorting issues other people filed | `/triage` |
 | A decision waits on facts another person holds | `/questionnaire` |
+| A decision waits on outside facts | `researcher` agent |
 | Where to refactor: hot spots or a named area scored against the coding rules | `/architecture-survey` |
 | Retrospective on how chimera itself performed; turning project friction into plugin improvements | `/retrospect` |
 

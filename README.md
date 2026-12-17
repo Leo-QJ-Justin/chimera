@@ -80,13 +80,15 @@ acceptance criteria. Spike code is never merged.
   refactors become roadmap rows).
   Plugin skills are namespaced on Claude Code and VS Code
   (`/chimera:start-task`) and bare on Copilot CLI (`/start-task`)
-- **3 agents** — `code-reviewer` (read-only on the working tree;
+- **4 agents** — `code-reviewer` (read-only on the working tree;
   confidence-gated; "zero findings is a valid review"; build + exploration
   rubrics; proves new-behavior coverage by an executed mutation),
   `eda-profiler` (mechanical first-pass dataset profiling, drafted in the
   analysis style contract; judgment calls returned as questions), and
   `corpus-profiler` (its non-tabular sibling: heterogeneous corpora,
-  report regenerated from a committed script)
+  report regenerated from a committed script), and `researcher` (one
+  question answered from primary sources, a citation per claim, written
+  to `project/research/`, run in the background)
 - **2 hooks** — SessionStart bootstrap injection (`startup|clear|compact`
   on Claude Code; once per session on Copilot hosts); warn-only branch
   nudge on source edits on main (never blocks; `CHIMERA_SILENCE_NUDGE=1`

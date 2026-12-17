@@ -85,7 +85,7 @@ they are decisions, not rows.
 
 | Type | Who | Resolve it by |
 |---|---|---|
-| `research` | agent alone | a subagent reads docs, APIs or a sample of the data; findings committed to `project/research/YYYY-MM-DD-<slug>.md` (Phase 1a evidence) |
+| `research` | agent alone | the `researcher` agent answers from primary sources, or a subagent reads a sample of the data; findings committed to `project/research/YYYY-MM-DD-<slug>.md` (Phase 1a evidence) |
 | `grilling` | with your partner | grilling rounds per chimera:designing-tasks Step 3; new terms go to Terms or Concepts as they land (Phase 1b commitments, ADR choices) |
 | `prototype` | with your partner | a design aid per [design-aids.md](../designing-tasks/design-aids.md) on a `prototype/<name>` branch: a logic demo for how it behaves or a state model; Show it for how it looks, only where `frontend/` exists |
 | `legwork` | either | work that must happen before a decision can: get access, provision a service, move data so its shape shows. The answer records what was done and the facts later tickets need |
