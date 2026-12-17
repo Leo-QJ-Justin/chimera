@@ -25,12 +25,11 @@ code, or configuration. Thinking "skip TDD once" is rationalization.
 ## The Iron Law
 
 ```
-NO PRODUCTION CODE WITHOUT A FAILING TEST FIRST
+Every production line starts as a failing test.
 ```
 
-Write code before the test? Delete it. Start over.
-
-Do not keep, inspect, or adapt it as reference. Implement fresh from tests.
+Code written before its test is deleted and rewritten from the test. Do
+not keep, inspect, or adapt it as reference.
 
 ## Scope: The Deterministic Boundary (ML/data projects)
 

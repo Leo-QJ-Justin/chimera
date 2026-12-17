@@ -67,7 +67,7 @@ Match the form to the observed failure:
 
 | Failure you observed | Form to write |
 |---|---|
-| Agent knows the rule but rationalizes past it (discipline) | Iron Law + spirit-vs-letter clamp + rationalization table + red flags |
+| Agent knows the rule but rationalizes past it (discipline) | Iron Law (positive target, paired guardrail) + spirit-vs-letter clamp + rationalization table + red flags |
 | Output is the wrong shape | **Positive recipe**: state what the output IS — its parts, in order. No prohibition lists |
 | Agent omits an element | Required slot in a template ("a plan without a stopping rule is incomplete") |
 | Behavior should differ by situation | Conditional keyed to an observable predicate ("if `project/design.md` exists…") |
@@ -82,7 +82,7 @@ tables **only with observed excuses**, never invented ones.
 ## Step 4: Test Before Deploy
 
 ```
-NO SKILL WITHOUT A FAILING BASELINE FIRST
+Every skill and edit starts from a baseline that fails without it.
 ```
 
 This is TDD for new skills and edits:

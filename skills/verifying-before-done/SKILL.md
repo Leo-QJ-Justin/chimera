@@ -14,10 +14,11 @@ description: Use before claiming work is complete, fixed, passing, or supported 
 ## The Iron Law
 
 ```
-NO COMPLETION CLAIMS WITHOUT FRESH VERIFICATION EVIDENCE
+Every completion claim cites verification run in this message.
 ```
 
-If you haven't run the verification command in this message, you cannot claim it passes.
+Run the command, read its output, then claim. Without a fresh run, make
+no claim.
 
 ## The Gate Function
 

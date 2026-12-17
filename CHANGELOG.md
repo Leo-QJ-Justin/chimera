@@ -18,6 +18,10 @@ follows [SemVer](https://semver.org/).
   drafting or judging any agent-read wording.
 
 ### Changed
+- **Iron Laws are stated as positive targets** in sentence case, with
+  the prohibition kept as the paired guardrail: "Every production line
+  starts as a failing test." The rationalization tables and red flags
+  are unchanged. Pressure-walked in `change-36`.
 - **`creating-skills` covers every agent-read file**: agents,
   `CLAUDE.md`, `AGENTS.md` and rules-pack files, not only skills. The
   description rule is now one trigger per distinct case, leading word

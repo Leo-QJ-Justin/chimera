@@ -14,10 +14,10 @@ description: Use when encountering any bug, test failure, or unexpected behavior
 ## The Iron Law
 
 ```
-NO FIXES WITHOUT ROOT CAUSE INVESTIGATION FIRST
+Every fix follows a root cause that Phase 1 found.
 ```
 
-If you haven't completed Phase 1, you cannot propose fixes.
+Until Phase 1 names the cause, propose no fix.
 
 ## When to Use
 
