@@ -10,7 +10,7 @@ Before you plan or change anything, read:
 2. `project/requirements.md`: what is needed
 3. `project/design.md`: how it is built
 
-Read `project/roadmap.md`, `project/adr/` and `project/findings/` when the task touches them.
+Read `project/roadmap.md`, `project/adr/`, `project/findings/` and `project/research/` when the task touches them.
 
 ## Commands
 
@@ -27,7 +27,7 @@ create a folder: `scripts/check_layout.py` fails on any folder not listed here.
 
 | Folder | Holds | Lifecycle |
 |---|---|---|
-| `project/` | `STATUS.md`, `requirements.md`, `design.md`, `roadmap.md`; `specs/` (before work), `adr/` (decisions), `findings/` (results) | Committed records |
+| `project/` | `STATUS.md`, `requirements.md`, `design.md`, `roadmap.md`; `specs/` (before work), `adr/` (decisions), `findings/` (learned by doing), `research/` (gathered from outside), `issues/` (local tracker), `out-of-scope/` (rejected requests) | Committed records |
 | `src/`, `tests/` | Product code and its tests | Committed, tested |
 | `scripts/` | Repo tooling | Committed |
 | `plans/` | Task plans | Gitignored working state |

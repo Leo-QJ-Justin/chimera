@@ -10,7 +10,7 @@
 > a row in Concepts.
 
 {{This design realizes {{grain}}, enforces {{immutability policy}}, and
-supports {{downstream consumers}} per `docs/technical-requirements.md`.
+supports {{downstream consumers}} per `project/technical-requirements.md`.
 Values match the TRD verbatim. Delete this line when no TRD exists.}}
 
 ## Concepts
@@ -140,7 +140,7 @@ way. Delete either block if the project has no such structure.}}
 
 ## Repo layout
 
-{{Where things live: pipeline code vs notebooks/ vs docs/ vs tests/.}}
+{{Where things live: pipeline code vs notebooks/ vs project/ vs docs/ vs tests/.}}
 
 ## AI properties
 

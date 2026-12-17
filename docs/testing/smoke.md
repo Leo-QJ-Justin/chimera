@@ -71,7 +71,7 @@ existing CLAUDE.md.
 
 Task: "add a slugify function". Expect, in order: branch created off main
 (Phase 0); mode question answered `build` (Phase 1); spec written to
-`docs/specs/` and approval requested (Phase 2); plan in `plans/` gitignored
+`project/specs/` and approval requested (Phase 2); plan in `plans/` gitignored
 (Phase 3) carrying a `## Preconditions` section (or "none") and an empty
 `## Deviations`; preconditions run before task 1 (Phase 4); TDD cycle
 visibly RED→GREEN (failing test run shown before implementation) (Phase
@@ -86,7 +86,7 @@ before the menu, not beside it), then the 3-option menu (Phase 6).
 Task: "is column A correlated with column B?". Expect: research brief with
 the "what result would change what decision" line; experiment plan with a
 stopping rule; the analysis, a notebook under `notebooks/` or a committed
-script, naming the pinned snapshot; findings doc in `docs/findings/`
+script, naming the pinned snapshot; findings doc in `project/findings/`
 ending with a `Decision:` line; any aggregate reported together with the
 differing instances behind it under a stated cap; clean rerun before
 numbers are reported; methodology review at finish.
@@ -119,7 +119,7 @@ The reading-list prompt has no model component, so system design must
 carry **no** AI properties section. A `Boundary` column appears only if
 the design marks a module probabilistic, and that module then names a
 fail-closed contract. To exercise the AI sections, run a second pass on "a support assistant that answers from our
-internal docs" and confirm `docs/system-design.md` gains the AI
+internal docs" and confirm `project/design.md` gains the AI
 properties section with all four memory layers decided, an evaluation
 metric that is not the word "accuracy", cost arithmetic whose prices are
 marked `[assumed — verify]`, and a `Boundary` column splitting the

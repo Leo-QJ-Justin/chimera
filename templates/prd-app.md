@@ -29,7 +29,7 @@ in disguise.}}
 
 ## Commitments realized
 {{Reference the Phase 1b BIND entries this PRD realizes and, when
-present, `docs/technical-requirements.md`. The PRD cites commitments;
+present, `project/technical-requirements.md`. The PRD cites commitments;
 it does not re-litigate them. When the persistent-model trigger did not
 fire, this is where the one-line persistence statement lives
 ("Persistence: mutable state, single user, resets acceptable").}}

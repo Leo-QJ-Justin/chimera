@@ -119,7 +119,7 @@ is the unbiased answer — Varma & Simon 2006).
 ## The Repo Template in one paragraph
 
 Each file belongs to one folder, chosen by its lifecycle: `project/` holds committed records
-(`STATUS.md`, requirements, design, roadmap, `specs/`, `adr/`, `findings/`), `src/` and `tests/`
+(`STATUS.md`, requirements, design, roadmap, `specs/`, `adr/`, `findings/`, `research/`), `src/` and `tests/`
 hold the product, `notebooks/` holds notebooks with their outputs kept, and `plans/` and
 `outputs/` hold gitignored working state and reproducible output. Modules add folders only when
 a project needs them: `context/` and `evals/` for agentic products, `data/` and `evals/` for ML, `frontend/`, `infra/`, and `docs/` for a

@@ -35,7 +35,7 @@ Phase 1b BIND             (Ch. 8) convert evidence into commitments,
    • format/input requirements   • scope boundaries
    • persistent model — if external consumers / audit trail /
      migration-cost triggers fire → persistent-model-discovery
-     skill → docs/technical-requirements.md → human approval
+     skill → project/technical-requirements.md → human approval
      (untriggered: one line in the PRD, no file)
      seven questions: grain, immutability, corrections, consumers,
      scope, failure modes, acceptance — what an absence does, to

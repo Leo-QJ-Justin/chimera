@@ -1,7 +1,7 @@
 # {{PROJECT_NAME}} — ML/Data PRD
 
 > CRISP-DM phases 1-2 in template form; phases 3-6 execute through the loop
-> via docs/roadmap.md.
+> via project/roadmap.md.
 >
 > Written in Simplified Technical English (ASD-STE100 register): short
 > sentences, active voice, simple tenses, one meaning per term.
@@ -80,7 +80,7 @@ concrete numbers that they miss in prose.}}
 
 ## Commitments realized
 {{Reference the Phase 1b BIND entries this PRD realizes and, when
-present, `docs/technical-requirements.md`. The PRD cites commitments;
+present, `project/technical-requirements.md`. The PRD cites commitments;
 it does not re-litigate them. When the persistent-model trigger did not
 fire, this is where the one-line persistence statement lives
 ("Persistence: mutable state, single user, resets acceptable").}}

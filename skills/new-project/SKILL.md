@@ -1,6 +1,6 @@
 ---
 name: new-project
-description: Scaffold chimera project files - CLAUDE.md, gitignore, docs skeleton - into the current directory
+description: Scaffold chimera project files - CLAUDE.md, gitignore, records skeleton - into the current directory
 argument-hint: "[blank]"
 disable-model-invocation: true
 ---
@@ -32,14 +32,14 @@ plus stack defaults for the detected language (e.g. `__pycache__/`,
 
 Copy `${CLAUDE_PLUGIN_ROOT}/templates/CLAUDE.project.md` and fill:
 
-- **Brief**: ask for one paragraph — or take it from `docs/prd.md` if
+- **Brief**: ask for one paragraph — or take it from `project/requirements.md` if
   present (arriving from /design-project).
 - **Default mode**: ask — build | exploration.
 - **Commands**: probe `package.json` scripts, `pyproject.toml`, `Makefile`,
   `justfile`. **Only verified commands — never invent.** Leave "n/a" for
   anything not detected.
-- **Architecture**: link `docs/prd.md`, `docs/system-design.md`,
-  `docs/roadmap.md`, `docs/adr/` — only the ones that exist.
+- **Architecture**: link `project/requirements.md`, `project/design.md`,
+  `project/roadmap.md`, `project/adr/` — only the ones that exist.
 
 ## Phase 3b — RULES
 
@@ -58,10 +58,10 @@ The filled CLAUDE.md imports what was copied. Keep the
 `python/coding-style.md` import only for Python projects — the
 `pyproject.toml` probe from Phase 3 decides; delete that line otherwise.
 
-## Phase 4 — DOCS SKELETON
+## Phase 4 — RECORDS SKELETON
 
 ```bash
-mkdir -p docs/specs docs/findings docs/adr
+mkdir -p project/specs project/findings project/adr
 ```
 
 Add `notebooks/` when the project needs one: exploration, or a process

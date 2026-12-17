@@ -37,10 +37,10 @@ ROOT_MARKDOWN = {
 # Folder names that keep reappearing, and the bucket each one belongs in.
 DRIFT_HINTS = {
     "reports": "project/findings/",
-    "research": "project/findings/",
+    "research": "project/research/",
     "studies": "project/findings/",
     "journal": "project/findings/",
-    "knowledge": "project/findings/, or context/ if the product agent reads it at runtime",
+    "knowledge": "project/research/, or context/ if the product agent reads it at runtime",
     "eval_output": "outputs/ (gitignored)",
     "results": "outputs/ (gitignored)",
     "logs": "outputs/ (gitignored)",
@@ -51,7 +51,17 @@ DRIFT_HINTS = {
 }
 
 # Project records: they live in project/, never in the published Sphinx site.
-RECORD_NAMES = {"specs", "adr", "findings", "plans", "STATUS.md", "roadmap.md"}
+RECORD_NAMES = {
+    "specs",
+    "adr",
+    "findings",
+    "research",
+    "issues",
+    "out-of-scope",
+    "plans",
+    "STATUS.md",
+    "roadmap.md",
+}
 
 
 def check(paths: list[str], modules: list[str]) -> list[str]:

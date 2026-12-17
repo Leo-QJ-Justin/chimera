@@ -41,7 +41,7 @@ rule on every `Judgment calls` item. Tiny or familiar data can skip it.
 
 ## Log As You Go
 
-Findings live in `docs/findings/YYYY-MM-DD-<topic>.md` (committed). Each
+Findings live in `project/findings/YYYY-MM-DD-<topic>.md` (committed). Each
 entry, written **at observation time**:
 
 ```
@@ -120,7 +120,7 @@ reproduce it (chimera:verifying-before-done, Exploration Mode).
 
 ## Red Flags - STOP
 
-- Running analysis with no brief in `docs/specs/`
+- Running analysis with no brief in `project/specs/`
 - A findings doc with numbers but no pinned snapshot named
 - "Latest data" anywhere in a result
 - Reporting from memory of an earlier run
