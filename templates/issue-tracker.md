@@ -15,13 +15,16 @@
 
 | Label | Meaning | Set by |
 |---|---|---|
-| `task` | A build-mode row: it delivers behavior. | Publish a roadmap row |
-| `spike` | An exploration-mode row: it answers a question. | Publish a roadmap row |
-| `bug` | A defect found after merge. | whoever files it |
+| `task` | A build-mode row: it delivers behavior. | Publish a roadmap row, `/triage` |
+| `spike` | An exploration-mode row: it answers a question. | Publish a roadmap row, `/triage` |
+| `bug` | A defect found after merge. | whoever files it, or `/triage` |
 | `gate` | A gate row: a go/no-go note decides the next milestone. | Publish a roadmap row |
-| `ready` | Its dependencies are done; anyone may start it. | Publish a roadmap row, Close a row, Close a gate |
+| `ready` | Its dependencies are done; anyone may start it. | Publish a roadmap row, Close a row, Close a gate, `/triage` |
 | `in-progress` | A branch exists for it. | Start a row |
 | `blocked` | It waits on another issue, named in its body. | Publish a roadmap row |
+| `needs-triage` | Filed from outside the loop; not yet evaluated. | `/triage` |
+| `needs-info` | Waits on the reporter; the triage notes say for what. | `/triage` |
+| `wontfix` | Closed without work; the comment says why. | `/triage` |
 
 Chimera's own words stay inside the loop: build mode is `task`,
 exploration mode is `spike`. A personal GitHub repository has no issue
@@ -49,3 +52,7 @@ types, so these are labels everywhere.
 | Post the Deviations list at review | {{command or steps}} |
 | Close a row | {{command or steps}} |
 | Close a gate | {{command or steps, with a link to its go/no-go note}} |
+| List issues needing triage | {{command or steps}} |
+| Comment on an issue | {{command or steps}} |
+| Add or remove a label | {{command or steps}} |
+| Close as wontfix | {{command or steps}} |

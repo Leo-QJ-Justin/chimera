@@ -78,5 +78,8 @@ The labels and mapping are defined once, in `templates/issue-tracker.md`;
 | **Milestone** | One roadmap phase. | sprint |
 | **Parent issue** | One feature; its rows are sub-issues. | epic, where the tracker has none |
 | **Expand-contract** | A shared-interface change split across rows: add the new form, migrate each consumer, remove the old form. Home: `designing-tasks/breaking-down.md`. | big-bang rename |
+| **Triage route** | Where `/triage` sends an outside issue: new row, Amendment, bug, needs info, or wontfix. | |
+| **Brief** | The contract posted on a triaged issue: current and desired behavior, interfaces, Done when, out of scope; no file paths. | agent brief, ticket description |
+| **Rejection record** | `project/out-of-scope/<concept>.md`: why a requested concept is not built, and every issue that asked. | |
 | **Vertical slice** | A row or plan task that delivers one behavior through every module it needs, tested end to end. | horizontal layer, module-by-module rows |
 | **Walking skeleton** | Row 1: the thinnest input-to-output path through every module, tested end to end. ML: the whole pipeline on a sample, with a baseline. | |

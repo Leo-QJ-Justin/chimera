@@ -13,7 +13,7 @@ instead; nothing is unattributed.
 | [Superpowers](https://github.com/obra/superpowers) | Jesse Vincent | MIT | the majority of the skill set — see per-skill table below |
 | [Everything Claude Code](https://github.com/affaan-m/everything-claude-code) | affaan-m | MIT | the review agent, Pattern Grounding, the learn-eval quality gate |
 | [`danyuchn/asd-ste100-skill`](https://github.com/danyuchn/asd-ste100-skill) | danyuchn | MIT | `writing-in-ste`, ported whole |
-| [mattpocock/skills](https://github.com/mattpocock/skills) | Matt Pocock | MIT | writing-for-agents theory; the wait-what re-pitch behind `explaining-clearly` |
+| [mattpocock/skills](https://github.com/mattpocock/skills) | Matt Pocock | MIT | writing-for-agents theory; the wait-what re-pitch behind `explaining-clearly`; the triage state machine, brief and out-of-scope records |
 
 ## Per-file provenance
 
@@ -29,6 +29,7 @@ instead; nothing is unattributed.
 | `skills/writing-in-ste` | `danyuchn/asd-ste100-skill` | ported |
 | `skills/creating-skills/writing-for-agents.md` | mattpocock/skills `writing-for-agents` (SKILL.md and SKILL-MECHANICS.md, commit `0cf239c`) | adapted: Chimera vocabulary, positive targets paired with Chimera's discipline guardrails, pruning tied to Step 4 |
 | `skills/explaining-clearly` | mattpocock/skills `wait-what` | the re-pitch idea widened into a check run before sending; the eight causes are Chimera's |
+| `skills/triage` | mattpocock/skills `triage` (SKILL.md, AGENT-BRIEF.md, OUT-OF-SCOPE.md) | adapted: routes into Chimera's loop (new row, Amendment path, debugging, wontfix); records at `project/out-of-scope/`; labels from the tracker recipe |
 | `agents/code-reviewer.md` | ECC code-reviewer; Superpowers reviewer template | attribution retained in-file |
 
 ## ASD-STE100
