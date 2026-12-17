@@ -27,7 +27,7 @@ ROOT = Path(__file__).resolve().parents[1]
 # word count freezes the file instead of constraining it, and passes forever
 # without ever having said anything.
 FILE_BUDGETS = {
-    "skills/using-chimera/SKILL.md": 550,
+    "skills/using-chimera/SKILL.md": 575,  # v1.14 row 21: /architecture-survey route
     "skills/designing-tasks/SKILL.md": 1650,
     "skills/writing-plans/SKILL.md": 1050,
     "skills/test-driven-development/SKILL.md": 1200,
@@ -71,6 +71,9 @@ FILE_BUDGETS = {
     "skills/grilling/SKILL.md": 400,
     "skills/triage/SKILL.md": 700,
     "skills/questionnaire/SKILL.md": 600,
+    # architecture-survey (v1.14 row 21): user-invoked; upstream
+    # improve-codebase-architecture is ~900 plus a 920-word HTML guide.
+    "skills/architecture-survey/SKILL.md": 1000,
     "skills/start-task/subagent-execution.md": 1100,
     # run-feature (v1.14 row 15): the GREEN walk found 15 gaps in a 900-word
     # draft (worktree ownership, merge order, held rows, deadlock stop); the

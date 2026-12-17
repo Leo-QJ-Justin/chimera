@@ -307,6 +307,17 @@ An issue filed from outside the loop
      PRD Non-goals when it bounds the project); every comment carries
      the AI disclaimer and is posted on the partner's yes
 
+Where to refactor
+   → /architecture-survey (v1.14): scope = a named area or the files
+     the last 200 commits touched most; Concepts, Terms, ADRs and
+     project/out-of-scope/ read first → one fresh subagent scores the
+     scope against the coding-rules checklist, each candidate with a
+     quoted file:line and a deletion test → evidence checked → report
+     in project/findings/ on a survey/<slug> branch → partner verdicts:
+     pick (a refactor row per breaking-down.md, published after merge
+     with a tracker), reject (rejection record), not now; no interfaces
+     proposed
+
 Part of a task moves to a later row
    → Split path in finishing-a-branch/post-loop-paths.md: a named
      branch, never a stash; named in the inheriting row, the
