@@ -1,6 +1,6 @@
 # Notice
 
-Chimera is MIT-licensed. It adapts MIT-licensed material from three
+Chimera is MIT-licensed. It adapts MIT-licensed material from four
 upstream projects. The per-skill attribution blockquotes were removed in
 v1.10.0's context-budget pass — they cost context on every session load for
 information the running agent never uses. This file is their one home
@@ -13,6 +13,7 @@ instead; nothing is unattributed.
 | [Superpowers](https://github.com/obra/superpowers) | Jesse Vincent | MIT | the majority of the skill set — see per-skill table below |
 | [Everything Claude Code](https://github.com/affaan-m/everything-claude-code) | affaan-m | MIT | the review agent, Pattern Grounding, the learn-eval quality gate |
 | [`danyuchn/asd-ste100-skill`](https://github.com/danyuchn/asd-ste100-skill) | danyuchn | MIT | `writing-in-ste`, ported whole |
+| [mattpocock/skills](https://github.com/mattpocock/skills) | Matt Pocock | MIT | writing-for-agents theory; the wait-what re-pitch behind `explaining-clearly` |
 
 ## Per-file provenance
 
@@ -26,6 +27,8 @@ instead; nothing is unattributed.
 | `skills/finishing-a-branch` | Superpowers `finishing-a-development-branch` | chimera's review gate folded in as Step 0 |
 | `skills/creating-skills` | Anthropic skill-creator guidance; Superpowers `writing-skills`; ECC learn-eval quality gate | synthesized |
 | `skills/writing-in-ste` | `danyuchn/asd-ste100-skill` | ported |
+| `skills/creating-skills/writing-for-agents.md` | mattpocock/skills `writing-for-agents` (SKILL.md and SKILL-MECHANICS.md, commit `0cf239c`) | adapted: Chimera vocabulary, positive targets paired with Chimera's discipline guardrails, pruning tied to Step 4 |
+| `skills/explaining-clearly` | mattpocock/skills `wait-what` | the re-pitch idea widened into a check run before sending; the eight causes are Chimera's |
 | `agents/code-reviewer.md` | ECC code-reviewer; Superpowers reviewer template | attribution retained in-file |
 
 ## ASD-STE100

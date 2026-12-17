@@ -32,3 +32,15 @@ Avoid column is not used for that concept.
 
 A project keeps no separate glossary file: these two tables are its
 vocabulary.
+
+## Writing
+
+| Term | Meaning | Avoid |
+|---|---|---|
+| **Pointer** | Text in an agent's context that names material elsewhere and says when to reach it: a skill description, a `CLAUDE.md` line, a `Load when` line. | trigger list |
+| **Completion criterion** | The checkable condition that ends a step. | "until understood" |
+| **Leading word** | One word the model already knows that stands for a whole behavior: *tight* loop, *red* test. | |
+| **No-op** | A sentence that changes nothing compared with the model's default behavior. | |
+| **Sediment** | Stale text that settles because adding feels safe and removing feels risky. | |
+| **Confusion cause** | One of the eight reasons a message fails its reader, checked by `explaining-clearly`. | |
+| **Content layer / style layer** | What the reader is given (`explaining-clearly`) and how each sentence is built (`writing-in-ste`). | |

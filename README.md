@@ -8,7 +8,9 @@ the review agent from
 [Everything Claude Code](https://github.com/affaan-m/everything-claude-code)
 (affaan-m, MIT), and `writing-in-ste` is ported from
 [`danyuchn/asd-ste100-skill`](https://github.com/danyuchn/asd-ste100-skill)
-(MIT) — cut down to a bare-minimum workflow set and made mode-aware for
+(MIT), and the writing-for-agents reference adapts
+[mattpocock/skills](https://github.com/mattpocock/skills) (Matt Pocock,
+MIT) — cut down to a bare-minimum workflow set and made mode-aware for
 mixed software/ML work. Full provenance: [NOTICE.md](NOTICE.md).
 
 **Posture: strict inside the loop, frictionless outside it.** Chimera never
@@ -49,12 +51,15 @@ acceptance criteria. Spike code is never merged.
 
 ## Contents
 
-- **12 skills** — `using-chimera` (bootstrap, injected each session),
+- **13 skills** — `using-chimera` (bootstrap, injected each session),
   `designing-tasks`, `writing-plans`, `test-driven-development`,
   `exploring-reproducibly`, `verifying-before-done`,
   `debugging-systematically`, `finishing-a-branch`, `creating-skills`
   (skill authoring with a should-this-exist gate — replaces the external
-  skill-creator plugin), `writing-in-ste` (the genesis-document register:
+  skill-creator plugin; its writing-for-agents reference covers every
+  file an agent reads), `explaining-clearly` (eight confusion causes
+  checked before a person reads a question, spec or PR body),
+  `writing-in-ste` (the genesis-document register:
   one meaning per term, active voice, short sentences),
   `writing-comparative-reports` (report contract + profile-to-brief
   recipe for many-instance investigations), `persistent-model-discovery`

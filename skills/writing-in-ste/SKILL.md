@@ -11,6 +11,8 @@ description: Use when writing or reviewing a PRD, ADR, spec, tool description, e
 
 Use ASD-STE100's agent-facing principles: one meaning per word and one
 structure per sentence. Its approved-word dictionary is outside this skill.
+What the reader is given - context, definitions, an example - is
+chimera:explaining-clearly; this skill builds the sentences.
 
 ## When to use
 

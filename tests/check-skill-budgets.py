@@ -35,8 +35,9 @@ FILE_BUDGETS = {
     "skills/finishing-a-branch/SKILL.md": 1200,
     "skills/debugging-systematically/SKILL.md": 1050,
     "skills/exploring-reproducibly/SKILL.md": 760,
-    "skills/creating-skills/SKILL.md": 850,
+    "skills/creating-skills/SKILL.md": 900,
     "skills/writing-in-ste/SKILL.md": 820,
+    "skills/explaining-clearly/SKILL.md": 700,
     "skills/writing-comparative-reports/SKILL.md": 900,
     "skills/persistent-model-discovery/SKILL.md": 600,
     "skills/test-driven-development/writing-good-tests.md": 1500,
@@ -51,6 +52,7 @@ FILE_BUDGETS = {
     "skills/designing-tasks/shaping-workflows.md": 900,
     "skills/designing-tasks/process-notebook.md": 900,
     "skills/writing-plans/contract-changes.md": 400,
+    "skills/creating-skills/writing-for-agents.md": 1500,
     # Entry points: user-invoked only (disable-model-invocation), so they load
     # on the /command and never sit in a bundle.
     "skills/design-project/SKILL.md": 2500,
@@ -77,9 +79,17 @@ FILE_BUDGETS = {
 # designing-tasks/process-notebook.md. The project owner ruled on
 # 2026-12-13 that the approved outcome lands first and a compression pass
 # follows (docs/specs/2026-12-13-process-notebook-and-app-shape.md).
+#
+# v1.14 raised three ceilings (build 5650 -> 5700, tabular-eda 7650 ->
+# 7700, creating-skills 850 -> 900). The routing table gains the
+# explaining-clearly row and a wider creating-skills row; creating-skills
+# gains its pointer to writing-for-agents.md and the note that agent,
+# CLAUDE.md and rules-pack edits skip the gate. The project owner ruled on
+# 2026-12-17 that the mattpocock/skills integration captures the essence
+# first and a compression pass closes the roadmap.
 WORKFLOW_BUDGETS = {
     "build": (
-        5650,
+        5700,
         (
             "skills/using-chimera/SKILL.md",
             "skills/designing-tasks/SKILL.md",
@@ -90,7 +100,7 @@ WORKFLOW_BUDGETS = {
         ),
     ),
     "tabular-eda": (
-        7650,
+        7700,
         (
             "skills/using-chimera/SKILL.md",
             "skills/designing-tasks/SKILL.md",

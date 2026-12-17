@@ -6,7 +6,27 @@ follows [SemVer](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+- **`explaining-clearly`** (model-invoked): before a person reads a
+  question, decision request, spec, PR body or report, the agent checks
+  it against eight confusion causes and applies one fix per cause. It is
+  the content layer; `writing-in-ste` stays the style layer. Walked
+  RED/GREEN in `change-35`.
+- **`creating-skills/writing-for-agents.md`**: pointers, the two loads,
+  disclosure by case, completion criteria, leading words, positive
+  targets and pruning, adapted from mattpocock/skills. Loaded before
+  drafting or judging any agent-read wording.
+
 ### Changed
+- **`creating-skills` covers every agent-read file**: agents,
+  `CLAUDE.md`, `AGENTS.md` and rules-pack files, not only skills. The
+  description rule is now one trigger per distinct case, leading word
+  first; synonyms of one case are one trigger.
+- **`/retrospect`** writes its spec to the consuming project's
+  `project/findings/` (row 1 missed this path) and judges steering text
+  against the writing-for-agents reference.
+- Budget ceilings: build 5700, tabular-eda 7700, creating-skills 900,
+  on the owner's ruling that the compression pass comes last.
 - **Vocabulary.** "Depth budget" is now **hop budget**; the task spec's
   Interfaces element is now **Value forms**; bare "boundary" is replaced
   by module interface, seam, edge, scope, transaction scope, limit values
