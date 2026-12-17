@@ -1,7 +1,7 @@
 {
   "name": "chimera",
   "version": "1.13.0",
-  "description": "Personal ADLC (Agentic Development Life Cycle): a mode-aware (build|exploration) feature-development loop with project-genesis and scaffolding commands. Adapted from Superpowers, Everything Claude Code, asd-ste100-skill and mattpocock/skills.",
+  "description": "Personal ADLC (Agentic Development Life Cycle) framework: a mode-aware (build|exploration) feature-development loop with project-genesis and scaffolding commands. Adapted from Superpowers, Everything Claude Code, asd-ste100-skill and mattpocock/skills.",
   "author": { "name": "Leo Q.J.", "url": "https://github.com/Leo-QJ-Justin" },
   "homepage": "https://github.com/Leo-QJ-Justin/chimera",
   "repository": "https://github.com/Leo-QJ-Justin/chimera",

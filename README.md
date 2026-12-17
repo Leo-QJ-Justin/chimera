@@ -1,7 +1,7 @@
 # chimera
 
-Chimera is a personal ADLC (Agentic Development Life Cycle) for Claude
-Code and GitHub Copilot (VS Code, CLI): the phases an agent and its
+Chimera is a personal ADLC (Agentic Development Life Cycle) framework for
+Claude Code and GitHub Copilot (VS Code, CLI): the phases an agent and its
 human partner take a piece of work through, from project genesis to a
 merged branch. It is a mode-aware development loop, with entry points
 for genesis, scaffolding, issue triage, feature runs and measured skill
