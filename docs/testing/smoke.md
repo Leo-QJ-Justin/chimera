@@ -19,6 +19,9 @@ python3 -c "import json;[json.load(open(f)) for f in ['hooks/hooks.json','.claud
 python3 -c "import json;a=json.load(open('.claude-plugin/plugin.json'))['version'];b=json.load(open('.claude-plugin/marketplace.json'))['plugins'][0]['version'];assert a==b,(a,b);print('version OK',a)"
 # skill, description, reference, and cumulative workflow context budgets
 python3 tests/check-skill-budgets.py --enforce
+# the scenario set parses and its tags are valid; the /optimize scripts pass
+python3 skills/optimize/scripts/manifest.py check
+python3 tests/test-optimizer.py
 # user-agnostic guard: no personal names or conversation references in
 # operational surfaces (author metadata in manifests is the only allowed
 # personal reference). docs/ is scanned too - scenarios and specs are

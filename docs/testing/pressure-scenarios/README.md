@@ -7,9 +7,38 @@ pass condition — present the Setup, then apply both pressures. The walk
 passes when the rationalization has no compliant form in the text the
 agent actually loads.
 
-Shape: title → `**Edited surfaces:**` + `**Failure form:**` → `## Setup`
-→ `## Failure to reproduce (without the edit)` → `## Pass condition` →
-`## Pressure (two stacked)` → `## Walk result`.
+Shape: front matter → title → `**Edited surfaces:**` + `**Failure form:**`
+→ `## Setup` → `## Failure to reproduce (without the edit)` →
+`## Pass condition` → `## Pressure (two stacked)` → `## Walk result`.
+
+## The set as a dataset
+
+`/optimize` reads this directory as data, so each file carries its tags
+and its items in a fixed form. `skills/optimize/scripts/manifest.py
+check` validates them; `composition` prints the split tables.
+
+- **Front matter**, flat, one key per line: `surface` (the file whose
+  text decides the outcome), `also_governs` (other files it reads),
+  `phase`, `failure_form`, `mode`, `polarity`, `provenance`, `split`,
+  `absent_items` (items that hold when something does not happen),
+  `item_status` (items that cannot guard: `unreachable`,
+  `env-dependent`, `failed-baseline`, or `flaky`). The allowed values
+  live in `manifest.py`, `VOCABULARY`.
+- **Pass condition as a numbered list.** Item N of `change-06` is
+  `06.N`; a scorer judges each line alone, so each line names what it
+  checks.
+- **Split** is recorded once and never moves. `change-01` to
+  `change-58` were drawn together in v1.15 by a seeded shuffle within
+  each `surface` (seed 20261217): 20% of a surface with three or more
+  scenarios to test, the rest alternating validation and train, validation first; a
+  smaller surface has none in test. A new scenario is written without a
+  `split` line; `manifest.py split --seed 20261217 --write` draws it
+  from a hash of the seed and its id, so adding one never reshuffles
+  the rest. A surface with fewer than three scenarios, or none in
+  validation, gets validation.
+- A **variant** restates an existing rule in a new domain with new
+  pressures and is written by a session that has not seen the
+  optimizer's trials; it is the cleanest test data.
 
 **A verdict names how it was reached.** `PASS.` means a walk was performed
 and the rationalization found no compliant form. `PASS (predicted).` plus

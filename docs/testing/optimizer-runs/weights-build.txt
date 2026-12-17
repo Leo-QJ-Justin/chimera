@@ -1,0 +1,22 @@
+# Weights for L, the load-weighted words of one ordinary build task.
+# One line per file: <path> <weight>. Weight = share of build tasks that load it.
+# 1.0: loaded by every build task.
+skills/using-chimera/SKILL.md 1.0
+skills/start-task/SKILL.md 1.0
+skills/designing-tasks/SKILL.md 1.0
+skills/writing-plans/SKILL.md 1.0
+skills/test-driven-development/SKILL.md 1.0
+skills/verifying-before-done/SKILL.md 1.0
+skills/finishing-a-branch/SKILL.md 1.0
+# Loaded by most build tasks that open a PR.
+skills/finishing-a-branch/pr-body.md 0.8
+# Loaded by about half: workflow shaping, and tests with doubles or helpers.
+skills/designing-tasks/shaping-workflows.md 0.5
+skills/test-driven-development/writing-good-tests.md 0.5
+# Load-when siblings: loaded only when their trigger fires.
+skills/designing-tasks/breaking-down.md 0.2
+skills/designing-tasks/design-aids.md 0.2
+skills/designing-tasks/process-notebook.md 0.2
+skills/start-task/subagent-execution.md 0.2
+skills/finishing-a-branch/post-loop-paths.md 0.2
+skills/writing-plans/contract-changes.md 0.2
