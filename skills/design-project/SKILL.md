@@ -135,8 +135,8 @@ them.
 Fill the type-matched PRD template into `project/requirements.md`, written against
 the Phase 1a brief and the Phase 1b commitments:
 
-- Application → `${CLAUDE_PLUGIN_ROOT}/templates/prd-app.md`
-- ML/data → `${CLAUDE_PLUGIN_ROOT}/templates/prd-ml.md` (CRISP-DM phases
+- Application → [prd-app.md](../../templates/prd-app.md)
+- ML/data → [prd-ml.md](../../templates/prd-ml.md) (CRISP-DM phases
   1-2: business understanding, data understanding, constraints)
 - Hybrid → both templates' sections, merged (product shell + ML core)
 
@@ -238,7 +238,7 @@ over-engineering today and correct at ten times the scale.
 
 ## Phase 3 — SYSTEM DESIGN
 
-Fill `${CLAUDE_PLUGIN_ROOT}/templates/system-design.md` into
+Fill [system-design.md](../../templates/system-design.md) into
 `project/design.md`: the Concepts table, the module table, use
 cases (application and hybrid), external interfaces, data flow, repo
 layout, risks, open questions.
@@ -324,7 +324,7 @@ every session opens with: what is blocking, and what can run now.
   and the guard metric as their stopping-rule inputs.
 
 Order the rows and quiz your human partner on their size and edges per
-`${CLAUDE_PLUGIN_ROOT}/skills/designing-tasks/breaking-down.md`.
+[breaking-down.md](../designing-tasks/breaking-down.md).
 
 **The roadmap is a queue, not a plan**: rows carry no specs or task
 breakdowns — each row later gets its own `/start-task` run with full
@@ -341,8 +341,8 @@ that holds it as an input, and the design phase weighs it.
 ## Phase 5 — SCAFFOLD
 
 **ML/data and hybrid projects:** scaffold from the ML Pipelines skeleton
-at `${CLAUDE_PLUGIN_ROOT}/skeletons/ml-pipelines/` — read
-`${CLAUDE_PLUGIN_ROOT}/skeletons/README.md` for the contracts and the
+at [skeletons/ml-pipelines/](../../skeletons/ml-pipelines/) — read
+[skeletons/README.md](../../skeletons/README.md) for the contracts and the
 scaffolding steps (copy the self-contained tree → rename `src/PROJECT/`
 → set the pyproject name), and the scaffold's own README for the full
 rename checklist. Confirm the trainer default (`configs/trainer/`) and

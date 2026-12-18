@@ -124,9 +124,9 @@ stay `/design-project` work.
 ## Session boundaries
 
 At each boundary, take the first option that fits: continue in this
-session; `/clear` and resume from the files; `/handoff`, then a new
-session; hand the step to a subagent; `/compact` with an instruction
-naming what to keep.
+session; `/clear` (`/new` on OpenCode) and resume from the files;
+`/handoff`, then a new session; hand the step to a subagent; `/compact`,
+naming what to keep where the host takes an instruction.
 
 | Boundary | Take |
 |---|---|

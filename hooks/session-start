@@ -2,8 +2,8 @@
 # Injects the using-chimera bootstrap at session start.
 # Never blocks: any failure exits 0 with no output.
 # Emits the context in both documented shapes: the hookSpecificOutput
-# envelope (Claude Code, VS Code Copilot) and a flat additionalContext key
-# (Copilot CLI). Each host ignores the key it does not read.
+# envelope (Claude Code, VS Code Copilot, Codex) and a flat additionalContext
+# key (Copilot CLI). Each host ignores the key it does not read.
 set -euo pipefail
 PLUGIN_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 SKILL="${PLUGIN_ROOT}/skills/using-chimera/SKILL.md"

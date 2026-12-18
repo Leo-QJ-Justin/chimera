@@ -43,7 +43,7 @@ the survey writes is committed there.
 
 ## 2. Walk
 
-Dispatch one fresh general-purpose subagent. Give it the scope, the
+Dispatch one fresh subagent with no prior context. Give it the scope, the
 `rules/common/coding-style.md` and language rule files, and the
 documents read in step 1, never your own suspicions. It reads the code,
 follows a rule or mechanism out of the scope to find its second copy,

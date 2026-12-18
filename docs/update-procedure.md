@@ -52,3 +52,17 @@ Both read the same repository and the same version fields.
 - **Copilot CLI.** `copilot plugin update chimera`, then a new session.
   VS Code discovers CLI-installed plugins from
   `~/.copilot/installed-plugins/` without a second install.
+
+## Codex
+
+`codex plugin marketplace upgrade chimera`, update the plugin from
+`/plugins`, then a new session. Rerun
+`scripts/install-agents.py codex` from the new version's directory: the
+agents in `~/.codex/agents/` are derived copies and do not update with
+the plugin. Changed hooks need trusting again in `/hooks`.
+
+## OpenCode
+
+`git -C ~/.local/share/chimera pull` (or wherever the clone lives), rerun
+`scripts/install-agents.py opencode`, then a new session. Skills and the
+bootstrap are read from the clone, so they need no other step.

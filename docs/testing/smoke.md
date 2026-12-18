@@ -12,7 +12,7 @@ run.
 ## 0. Scripted checks (always first)
 
 ```bash
-bash tests/test-branch-nudge.sh      # 14 cases, all PASS
+bash tests/test-branch-nudge.sh      # 17 cases, all PASS
 bash tests/test-session-start.sh     # JSON shape PASS
 python3 -c "import json;[json.load(open(f)) for f in ['hooks/hooks.json','.claude-plugin/plugin.json','.claude-plugin/marketplace.json']];print('OK')"
 # the two version files must agree (they silently drifted once)
@@ -22,6 +22,9 @@ python3 tests/check-skill-budgets.py --enforce
 # the scenario set parses and its tags are valid; the /optimize scripts pass
 python3 skills/optimize/scripts/manifest.py check
 python3 tests/test-optimizer.py
+# host contracts: Codex invocation policy per entry point, no plugin-root
+# placeholder in skill text, relative links resolve, derived agents parse
+python3 tests/test-host-contracts.py
 # user-agnostic guard: no personal names or conversation references in
 # operational surfaces (author metadata in manifests is the only allowed
 # personal reference). docs/ is scanned too - scenarios and specs are
@@ -128,6 +131,23 @@ metric that is not the word "accuracy", cost arithmetic whose prices are
 marked `[assumed — verify]`, and a `Boundary` column splitting the
 retrieval modules from the generating one. Sections not needed say "none"
 with a reason rather than sitting blank.
+
+## 7. Other hosts
+
+Run sections 1 and 2 on each host below, plus one entry point added since
+v1.13 (`/ask-chimera`, which must read the process map through its
+relative link).
+
+- **Copilot CLI**: the `researcher` agent loads with its `WebSearch` and
+  `WebFetch` tools; record the tool names it actually gets.
+- **Codex**: install per the README; `/skills` lists the entry points and
+  the model does not load one unasked (each carries
+  `agents/openai.yaml`); `/agents` lists the four derived agents; the
+  bootstrap appears at start and after `/clear`; an `apply_patch` edit to
+  a `.py` file on `main` shows the nudge.
+- **OpenCode**: install per the README; a fresh session carries the
+  using-chimera text; `@start-task` loads the entry point; the four
+  agents appear as subagents. No branch nudge is expected.
 
 ## Pass criteria
 

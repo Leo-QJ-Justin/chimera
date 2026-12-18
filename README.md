@@ -1,6 +1,6 @@
 # Chimera
 
-**An agentic development life cycle (ADLC) framework for Claude Code and GitHub Copilot.**
+**An agentic development life cycle (ADLC) framework for Claude Code, GitHub Copilot, Codex and OpenCode.**
 
 Chimera gives an AI coding agent the same process every time: design
 the work, plan it, build it test-first, verify it, review it, then
@@ -24,7 +24,7 @@ blank repository to a merged pull request.
 /chimera:start-task         # next row of an existing one
 ```
 
-Copilot hosts: see [Install](#install).
+Copilot, Codex and OpenCode: see [Install](#install).
 
 ## The model
 
@@ -64,8 +64,9 @@ acceptance criteria. Spike code is never merged.
 ## Which entry point when
 
 Entry points are user-invoked skills, never auto-loaded. They are
-namespaced on Claude Code and VS Code (`/chimera:start-task`) and bare
-on Copilot CLI (`/start-task`).
+namespaced on Claude Code and VS Code (`/chimera:start-task`), bare on
+Copilot CLI (`/start-task`), mentioned on Codex (`$start-task`) and
+loaded by name on OpenCode (`@start-task`).
 
 | Situation | Entry point |
 |---|---|
@@ -113,7 +114,8 @@ on Copilot CLI (`/start-task`).
   from primary sources, a citation per claim, written to
   `project/research/`, run in the background)
 - **2 hooks** — SessionStart bootstrap injection (`startup|clear|compact`
-  on Claude Code; once per session on Copilot hosts); warn-only branch
+  on Claude Code and Codex; once per session on Copilot hosts; OpenCode
+  loads the bootstrap as an instruction file instead); warn-only branch
   nudge on source edits on main (never blocks; `CHIMERA_SILENCE_NUDGE=1`
   to mute; filters on tool name itself where the host ignores matchers)
 - **7 templates** — `CLAUDE.user.md`, `CLAUDE.project.md`, `prd-app.md`,
@@ -151,7 +153,7 @@ an existing project:
 
 ```bash
 mkdir -p .claude/rules
-cp -r "${CLAUDE_PLUGIN_ROOT}/rules" .claude/rules/chimera
+cp -r <chimera>/rules .claude/rules/chimera   # <chimera>: a clone of this repo
 ```
 
 Copy whole directories — `common/` and `python/` share filenames, so a
@@ -180,16 +182,54 @@ copilot plugin marketplace add Leo-QJ-Justin/chimera
 copilot plugin install chimera@chimera
 ```
 
-All three read this repository's Claude-format layout unchanged. The
-differences that show: the entry points appear as `/chimera:<name>` on
-Claude Code and VS Code and as `/<name>` on the CLI; `$ARGUMENTS` is
-substituted on Claude Code and appended as trailing prompt text on VS
-Code; VS Code fires the branch nudge on every tool call and the script
-filters by tool name. The `.claude/rules` copies load on every host; VS
-Code also honors their `paths:` scoping.
+Codex reads the Claude-format marketplace and manifest: add the
+marketplace, install chimera from `/plugins`, and trust its hooks in
+`/hooks`. Codex does not load a plugin's agents, so derive them after
+each install or update:
 
-Copy `templates/CLAUDE.user.md` over `~/.claude/CLAUDE.md` (merge with any
-existing preferences). New projects get their CLAUDE.md via `/new-project`.
+```bash
+codex plugin marketplace add Leo-QJ-Justin/chimera
+python3 ~/.codex/plugins/cache/chimera/chimera/<version>/scripts/install-agents.py codex
+```
+
+OpenCode has no Claude plugin loader and no shell hooks. Clone the
+repository, point OpenCode at its skills and bootstrap, and derive the
+agents:
+
+```bash
+git clone https://github.com/Leo-QJ-Justin/chimera ~/.local/share/chimera
+python3 ~/.local/share/chimera/scripts/install-agents.py opencode
+```
+
+```jsonc
+// ~/.config/opencode/opencode.jsonc
+{
+  "skills": ["~/.local/share/chimera/skills"],
+  "instructions": ["~/.local/share/chimera/skills/using-chimera/SKILL.md"]
+}
+```
+
+What differs by host:
+
+| | Claude Code | Copilot (VS Code, CLI) | Codex | OpenCode |
+|---|---|---|---|---|
+| Skills | plugin | plugin | plugin | `skills` path |
+| Agents | plugin | plugin | `install-agents.py codex` | `install-agents.py opencode` |
+| Bootstrap | SessionStart hook | SessionStart hook, once per session | SessionStart hook | `instructions` entry |
+| Branch nudge | hook | hook; script filters on tool name in VS Code | hook, reads `apply_patch` headers | none |
+| `$ARGUMENTS` | substituted | appended as prompt text | prompt text | prompt text |
+| Project instructions | `CLAUDE.md` | `CLAUDE.md` | `AGENTS.md` pointer | `AGENTS.md` pointer |
+
+Derived agents keep their instructions but not their `tools` line: Codex
+sets tool access by sandbox policy and OpenCode by permission rules.
+Codex and OpenCode do not expand `@` imports, so a project CLAUDE.md
+tells the agent to read the imported rule files instead.
+
+Copy `templates/CLAUDE.user.md` to your host's user instructions and
+merge with any existing preferences: `~/.claude/CLAUDE.md` (Claude Code,
+and OpenCode without a global AGENTS.md), `~/.codex/AGENTS.md` (Codex).
+New projects get their CLAUDE.md and AGENTS.md pointer via
+`/new-project`.
 
 Updating an installed chimera: see
 [docs/update-procedure.md](docs/update-procedure.md).

@@ -10,7 +10,7 @@ disable-model-invocation: true
 **Input**: $ARGUMENTS — where the host does not substitute this token, the
 input is the text typed after the command.
 
-The process map, `${CLAUDE_PLUGIN_ROOT}/docs/process-map.md`, is the
+The [process map](../../docs/process-map.md) is the
 current shape of the whole loop and ships with the plugin. Answer from
 it and from the project's files, never from memory of Chimera. This
 command answers; it starts no work.

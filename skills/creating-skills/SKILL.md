@@ -56,6 +56,7 @@ instead | Drop.** Only "Create" proceeds to Step 2.
   never a personal name, and never a reference to a past conversation
   ("as agreed", "per our discussion"). Decisions are recorded with a role
   and a date.
+- **Host agnostic:** `tests/test-host-contracts.py` passes.
 
 Wording - pointers, completion criteria, leading words, positive
 targets, pruning: **Load** `writing-for-agents.md` before you draft or
