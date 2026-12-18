@@ -5,7 +5,8 @@
 > introduced an element; (v1.10 X) marks the v1.10 improvement, A to I,
 > that introduced one, (v1.12 X) the v1.12 change, J to Q, and (v1.13 X)
 > the v1.13 change, R or S, (v1.14) the mattpocock/skills
-> integration, and (v1.15) the measured optimization loop; a bare
+> integration, (v1.15) the measured optimization loop, and (v1.16) host
+> portability (Claude Code, Copilot, Codex, OpenCode); a bare
 > (v1.10) marks the same release's context-budget pass, which changed what loads rather than what the loop
 > does.
 
@@ -106,7 +107,9 @@ Phase 4  ROADMAP          queue of rows; gate rows; Realizes column;
 Phase 5  SCAFFOLD         skeleton; /new-project, whose tracker phase
                           picks the tracker from the git remote and
                           writes project/issue-tracker.md: labels,
-                          mapping, one recipe per operation (v1.14);
+                          mapping, one recipe per operation (v1.14),
+                          and an AGENTS.md pointer to CLAUDE.md for
+                          hosts that read only AGENTS.md (v1.16);
                           commit genesis; with a tracker, rows published
                           as issues, blockers first, on the partner's
                           yes, issue numbers written back (v1.14)
@@ -244,7 +247,8 @@ Feature run — /run-feature (v1.14), build rows of an approved feature
   Concepts rows) →
   per frontier row (computed from roadmap + ledger, never tracker
   counts), at most three running at once, in parallel, rows sharing a
-  module serialised:
+  module serialised; each reviewed as it returns where the host runs
+  subagents in the background, else per batch (v1.16):
     worktree row/<slug> from the integration tip → planner subagent →
     ignored files copied, preconditions in the worktree (fail = row
     held) → subagent execution → Step 0 review with mutation proof
@@ -328,8 +332,9 @@ Where am I, what comes next, or how Chimera handles a situation
      handoffs, the claimed issue) → placed on this map with evidence →
      the next command; a question is answered from this map and the
      routing table, or "the map has no step for this"
-   session boundaries (start-task): continue → /clear → /handoff →
-     subagent → /compact with an instruction; spec → plan continue,
+   session boundaries (start-task): continue → /clear (/new on
+     OpenCode) → /handoff → subagent → /compact, with an instruction
+     where the host takes one (v1.16); spec → plan continue,
      plan → execute continue or /compact keeping plan and Decisions,
      between plan tasks continue (/clear safe), mid-task and full
      /handoff, review a subagent, row merged /clear (v1.14)

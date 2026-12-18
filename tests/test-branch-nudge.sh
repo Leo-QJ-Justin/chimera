@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 # tests/test-branch-nudge.sh — behavior matrix for the warn-only branch nudge.
-# Payloads cover three hosts: Claude Code (snake_case keys, matcher-filtered),
-# VS Code Copilot (camelCase keys, no matcher, so tool_name must filter), and
-# Copilot CLI (Claude tool names in tool_name).
+# Payloads cover four hosts: Claude Code (snake_case keys, matcher-filtered),
+# VS Code Copilot (camelCase keys, no matcher, so tool_name must filter),
+# Copilot CLI (Claude tool names in tool_name), and Codex (apply_patch, the
+# patch text in tool_input.command, paths relative to cwd).
 set -u
 HOOK="$(cd "$(dirname "$0")/.." && pwd)/hooks/branch-nudge.py"
 PASS=0; FAIL=0
@@ -40,6 +41,13 @@ run "vscode-filepath-warns"   1 "{\"tool_name\":\"createFile\",\"tool_input\":{\
 run "vscode-files-array-warns" 1 "{\"tool_name\":\"editFiles\",\"tool_input\":{\"files\":[\"$T/notes.md\",\"$T/app.py\"]}}"
 run "vscode-read-silent"      0 "{\"tool_name\":\"readFile\",\"tool_input\":{\"filePath\":\"$T/app.py\"}}"
 run "vscode-terminal-silent"  0 "{\"tool_name\":\"runInTerminal\",\"tool_input\":{\"command\":\"ls\"}}"
+# Codex: apply_patch with file headers; relative paths resolve against cwd
+P='*** Begin Patch\n*** Update File: app.py\n@@\n-a\n+b\n*** End Patch'
+run "codex-patch-warns"       1 "{\"tool_name\":\"apply_patch\",\"cwd\":\"$T\",\"tool_input\":{\"command\":\"$P\"}}"
+P='*** Begin Patch\n*** Add File: notes.md\n+x\n*** End Patch'
+run "codex-patch-md-silent"   0 "{\"tool_name\":\"apply_patch\",\"cwd\":\"$T\",\"tool_input\":{\"command\":\"$P\"}}"
+P='*** Begin Patch\n*** Update File: app.py\n*** End Patch'
+run "codex-patch-branch-silent" 0 "{\"tool_name\":\"apply_patch\",\"cwd\":\"$B\",\"tool_input\":{\"command\":\"$P\"}}"
 # stdout carries a systemMessage JSON when warning, nothing when silent
 out=$(echo "{\"tool_input\":{\"file_path\":\"$T/app.py\"}}" | python3 "$HOOK" 2>/dev/null)
 if echo "$out" | python3 -c 'import json,sys; j=json.load(sys.stdin); assert "start-task" in j["systemMessage"]' 2>/dev/null; then

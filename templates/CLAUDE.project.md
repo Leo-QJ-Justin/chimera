@@ -17,7 +17,8 @@ Default: {{build | exploration}}  (tasks may override at /start-task)
 [ADRs](project/adr/)}}
 
 ## Conventions
-Coding rules (auto-loaded):
+Coding rules (imported; on a host that does not expand `@` lines, read
+these files before writing code):
 @.claude/rules/chimera/common/coding-style.md
 @.claude/rules/chimera/common/documentation.md
 @.claude/rules/chimera/python/coding-style.md {{delete if not a Python project}}

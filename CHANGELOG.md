@@ -60,6 +60,20 @@ follows [SemVer](https://semver.org/).
   findings entry is offered. Walked in `change-50`.
 
 ### Added
+- **Codex and OpenCode hosts** (v1.16): Chimera now installs on Codex
+  (plugin directory, Claude-format manifest and hooks) and OpenCode
+  (`skills` and `instructions` paths in `opencode.jsonc`).
+  `scripts/install-agents.py` derives each host's agent files from
+  `agents/*.md`, which stays the one source. Each entry point carries
+  `agents/openai.yaml`, Codex's form of `disable-model-invocation`. The
+  branch nudge reads the file headers of a Codex `apply_patch`.
+  `/new-project` writes an `AGENTS.md` pointer to CLAUDE.md, and the
+  project template tells a host that does not expand `@` imports to read
+  the rule files. `tests/test-host-contracts.py` checks the invocation
+  policy, plugin-root placeholders, relative links and derived agents;
+  `creating-skills` requires it to pass. README, update procedure and
+  smoke matrix cover all four hosts. Live runs on Codex and OpenCode are
+  pending (smoke section 7).
 - **Held-out test variants** (`change-60` to `change-71`): twelve
   scenarios written blind to the v1.14 compression branch, in new
   domains, `split: test`, one of them a stays-quiet control. First used
@@ -293,6 +307,16 @@ follows [SemVer](https://semver.org/).
   `out-of-scope/` (rejected requests). The layout check refuses them
   inside `docs/`, and sends a stray `research/` or `knowledge/` folder to
   `project/research/` instead of `project/findings/`.
+
+### Fixed
+- **Host-only assumptions in skill text**: skills reach plugin files by
+  relative links instead of `${CLAUDE_PLUGIN_ROOT}`, which only Claude
+  Code expands in skill text (`/ask-chimera`'s process map,
+  `/design-project` templates and skeletons, `/new-project` templates and
+  the rules copy). `/run-feature` no longer assumes background dispatch;
+  `/architecture-survey` names no Claude-only agent type; session
+  boundaries name `/new` for OpenCode and steer `/compact` only where the
+  host takes an instruction.
 
 ## [1.13.0] - 2026-12-13
 

@@ -2,10 +2,12 @@
 """Warn-only nudge: editing source files on main/master suggests /start-task.
 
 Never blocks (always exit 0). Git context is resolved from the edited file's
-directory, not the CWD. Three hosts send PreToolUse payloads: Claude Code and
+directory, not the CWD. Four hosts send PreToolUse payloads: Claude Code and
 Copilot CLI use snake_case keys and Claude tool names, and their matcher
 already limits the hook to edit tools; VS Code uses camelCase keys, its own
-tool names, and ignores matchers, so this script filters on tool_name itself.
+tool names, and ignores matchers, so this script filters on tool_name itself;
+Codex sends apply_patch with the patch text in tool_input.command, so the
+paths come from its file headers.
 """
 import json
 import os
@@ -26,6 +28,7 @@ EDIT_TOOLS = frozenset({
     "create", "edit", "str_replace_editor",
 })
 PATH_KEYS = ("file_path", "notebook_path", "filePath", "path")
+PATCH_HEADERS = ("*** Add File: ", "*** Update File: ", "*** Move to: ")
 
 
 def is_doc(path: str) -> bool:
@@ -45,6 +48,15 @@ def edited_paths(payload: dict) -> list:
     files = ti.get("files")
     if isinstance(files, list):
         paths.extend(f for f in files if isinstance(f, str))
+    patch = ti.get("command")
+    if isinstance(patch, str) and "*** Begin Patch" in patch:
+        for line in patch.splitlines():
+            for header in PATCH_HEADERS:
+                if line.startswith(header):
+                    paths.append(line[len(header):].strip())
+    cwd = payload.get("cwd")
+    if isinstance(cwd, str) and cwd:
+        paths = [p if os.path.isabs(p) else os.path.join(cwd, p) for p in paths]
     return paths
 
 

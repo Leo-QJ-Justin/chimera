@@ -19,7 +19,7 @@ existing project:
 
 ```bash
 mkdir -p .claude/rules
-cp -r "${CLAUDE_PLUGIN_ROOT}/rules" .claude/rules/chimera
+cp -r <chimera>/rules .claude/rules/chimera   # <chimera>: a clone of this repo
 ```
 
 Copy entire directories. Never flatten: `common/` and `python/` both hold

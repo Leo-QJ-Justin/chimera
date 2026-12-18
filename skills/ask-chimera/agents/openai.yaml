@@ -1,0 +1,5 @@
+# Codex reads invocation policy here, not from SKILL.md frontmatter. This
+# mirrors disable-model-invocation: true for that external contract;
+# tests/test-host-contracts.py keeps the two in step.
+policy:
+  allow_implicit_invocation: false

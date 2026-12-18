@@ -18,8 +18,9 @@ Use it when a feature has three or more rows; for fewer, run
 it stays `waiting` until they run it with `/start-task`.
 
 The main session is the controller for every row, because a subagent
-cannot dispatch subagents. You dispatch in the background, review, merge
-and keep the ledgers; you write no production code. **Nothing reaches
+cannot dispatch subagents. You dispatch rows in parallel (review each as
+it returns where the host runs them in the background, else the batch),
+merge and keep the ledgers; you write no production code. **Nothing reaches
 main without review:** each row is reviewed before it merges into the
 integration branch, and your human partner merges the PR.
 
