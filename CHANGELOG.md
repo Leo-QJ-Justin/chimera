@@ -6,6 +6,13 @@ follows [SemVer](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.16.0] - 2026-12-18
+
+The mattpocock/skills integration (v1.14), the measured optimization
+loop `/optimize` (v1.15) and host portability (v1.16) in one release:
+the process-map labels v1.14 to v1.16 all ship as 1.16.0. Chimera now
+installs on Claude Code, GitHub Copilot, Codex and OpenCode.
+
 ### Changed
 - **Compression by a measured loop** (row 26): the words a build task
   loads (L, weighted by how often each file loads) fell from 10,075 to
