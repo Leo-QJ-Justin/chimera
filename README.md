@@ -287,8 +287,7 @@ the measured compression loop's trials:
 
 Deferred items carry their promotion criterion in the release that deferred
 them, so the roadmap is the CHANGELOG's `Deferred` sections and the spec
-Deferred tables rather than a separate list. Open as of v1.13.0 plus
-Unreleased:
+Deferred tables rather than a separate list. Open as of v1.16.0:
 
 - **A `writing-technical-documentation` skill** — when a second
   documentation task on a materially different toolchain converges on the
