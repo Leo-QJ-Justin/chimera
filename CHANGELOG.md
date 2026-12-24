@@ -6,6 +6,15 @@ follows [SemVer](https://semver.org/).
 
 ## [Unreleased]
 
+### Fixed
+- **EDA playbooks:** four statements that were wrong. Unequal variances
+  go to Welch's ANOVA and Games-Howell, not Kruskal-Wallis. The largest
+  Lyapunov exponent has no universal cutoff and needs 100 x
+  embedding-dimension points. A forecast feature must be known at the
+  forecast origin, not merely lagged by one step. The reason to prefer
+  precision-recall under imbalance is corrected: ROC does not flatter a
+  model that never predicts the minority class, accuracy does.
+
 ## [1.16.0] - 2026-12-18
 
 The mattpocock/skills integration (v1.14), the measured optimization

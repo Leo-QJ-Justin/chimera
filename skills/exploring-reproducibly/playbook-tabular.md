@@ -120,9 +120,9 @@ Guideline, not a rule. The degree feeds three decisions, all recorded in
 the EDA close: stratified split, metric choice, and whether class
 weighting is on the table for training.
 
-- Under imbalance, prefer the precision-recall curve over ROC: ROC
-  includes true negatives and flatters a model that never predicts the
-  minority class.
+- Under imbalance, prefer the precision-recall curve over ROC: many
+  true negatives keep ROC's false positive rate small while false alarms
+  outnumber hits.
 - **AUPRC, MCC, and Precision@k** `[external]` as the reporting metrics
   for rare-event work. A random classifier's AUPRC equals the positive
   rate, not 0.5, so quote the baseline beside the number.
