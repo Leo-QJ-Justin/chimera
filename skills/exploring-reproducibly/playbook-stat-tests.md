@@ -78,8 +78,11 @@ Welch is the safer default when the test is ambiguous.
 ## Three or more groups
 
 - One-way ANOVA is gated on three assumptions: independence, normality
-  (Shapiro-Wilk per group), and homogeneity of variance (Levene). A
-  failure on normality or homogeneity sends you to Kruskal-Wallis.
+  (Shapiro-Wilk per group), and homogeneity of variance (Levene).
+- **Unequal variances → Welch's ANOVA**, then Games-Howell (SciPy
+  `f_oneway` and `tukey_hsd` with `equal_var=False`). Kruskal-Wallis
+  reacts to spread even when centres are equal.
+- **Non-normal with similar spread → Kruskal-Wallis.**
 - ANOVA says some group differs. Only the post hoc names which.
 - **Tukey-Kramer is the default post hoc.** It handles unequal group
   sizes; Bonferroni is overly strict and has lower power.

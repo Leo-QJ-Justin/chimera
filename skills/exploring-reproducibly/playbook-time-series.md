@@ -37,7 +37,7 @@ not handed to progressively larger models.
 |---|---|
 | Permutation entropy | 0 predictable, 1 random; model-free |
 | Spectral predictability | below 0.2 indicates low forecastability |
-| Largest Lyapunov exponent | above 1.0 is low, needs 100+ points |
+| Largest Lyapunov exponent | above 0 is chaotic; per-step rate, so no universal cutoff; needs 100 x embedding-dimension points |
 | Sample / approximate entropy | correlates with out-of-sample error |
 
 A near-zero intrinsic predictability score is a finding that ends the
@@ -154,10 +154,10 @@ produces confident nonsense.
 
 ## 11. Alignment before modelling
 
-- **Trap: target alignment.** `[external]` Every feature at time t must
-  be built from values at t-1 or earlier. A feature using t leaks the
-  present and is the most common bug in time-series feature
-  engineering.
+- **Trap: target alignment.** `[external]` Every feature must be known
+  at the forecast origin. For a direct forecast h steps ahead, observed
+  values stop at t-h, so a lag-1 feature leaks whenever h > 1. Values
+  known in advance (calendar, holidays, published schedules) may use t.
 - Validation is temporal: walk-forward with an expanding or sliding
   window, never random k-fold. Hold out at least one full seasonal
   cycle.
