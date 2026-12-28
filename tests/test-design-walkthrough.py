@@ -93,6 +93,32 @@ check(any("what staff can do while a case is Offered" in item for item in left),
 message, left = outcome([("mockup.html", "<div id=\"then\"", '<section data-screen="extra" data-role="Borrower"></section>\n  <div id="then"')])
 check(any("'extra' is on no walkthrough" in item for item in left), "a screen the map does not know is reported")
 
+# A straight pipeline: no records, states, actor rows or mockup.
+with tempfile.TemporaryDirectory() as folder:
+    copy = pathlib.Path(folder)
+    shutil.copy(SKELETON / "page.html", copy)
+    (copy / "system-map.yaml").write_text("""
+title: Nightly scores
+example: One night
+lanes: [{id: job, label: Job, cols: [0, 1]}]
+bands: [{row: 0, label: Per night}]
+parts:
+  - {id: load, name: Load, cell: [0, 0], kind: part, status: proposed, does: Reads the files.}
+  - {id: score, name: Score, cell: [1, 0], kind: part, status: proposed, does: Scores each row.}
+connections: [{id: c-rows, from: load, to: score, carries: rows, status: proposed}]
+decisions: []
+walkthroughs:
+  - id: W1
+    title: A normal night
+    steps: [{at: c-rows, text: The rows go to scoring.}]
+    end: Scored
+findings: []
+""", encoding="utf-8")
+    try:
+        check(builder.build(copy)[1] == [], "a design without states, values or screens builds")
+    except ValueError as error:
+        check(False, f"a design without states, values or screens builds: {error}")
+
 if failures:
     sys.exit(f"{len(failures)} failed")
 print("all passed")

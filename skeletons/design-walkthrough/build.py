@@ -30,7 +30,7 @@ VIEWS = {"map", "mockup", "actors"}
 # Allowed keys per element; True marks a required one. A misspelled key is an
 # error because the page would otherwise drop the value without a sign.
 SHAPES: dict[str, dict[str, bool]] = {
-    "map": {"title": True, "example": True, "rules": False, "lanes": True, "bands": True, "records": True,
+    "map": {"title": True, "example": True, "rules": False, "lanes": True, "bands": True, "records": False,
             "states": False, "actors": False, "parts": True, "connections": True, "decisions": True, "walkthroughs": True,
             "findings": True},
     "lane": {"id": True, "label": True, "cols": True},
@@ -243,10 +243,11 @@ def walkthrough_errors(m: dict, routes: dict[str, dict], here: Path) -> list[str
     screens = screen_names(mockup_text)
 
     for wid, r in routes.items():
-        if r["record"] not in m["records"]:
+        records = m.get("records") or {}
+        if (records or r["record"]) and r["record"] not in records:
             errors.append(f"walkthrough {wid}: record {r['record']!r} is not in records")
             continue
-        fields = {f["name"] for f in m["records"][r["record"]]["fields"]}
+        fields = {f["name"] for f in records[r["record"]]["fields"]} if records else set()
         if r["parent"] and not r["answer"]:
             errors.append(f"walkthrough {wid}: a branch needs `answer`")
         if bool(r["rejoin"]) == bool(r["end"]):

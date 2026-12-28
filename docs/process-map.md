@@ -84,7 +84,8 @@ Phase 1c walkthroughs     (v1.17) when the idea has several parts,
    requirement settles it, else asked with a recommendation → the change
    is carried into the other views → until every view, looked over since
    the last change, shows nothing new → partner looks → endings feed
-   *Done when*; one home: project/walkthroughs/
+   *Done when*; states and actor table only when a case waits in stages;
+   one home: project/walkthroughs/
    ↓
 Phase 1c PRD              written against brief + commitments;
                           cites them, never re-litigates them;

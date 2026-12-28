@@ -45,8 +45,8 @@ change that came from the mockup or the actor table:
 - **Decisions:** every open question that would change the drawing, with
   its options, which one is drawn, and who or what it waits on. The
   finding that raised it names the decision and does not repeat it.
-- **States:** every stage a case can be in. The page builds the actor
-  table from them.
+- **States, only when a case waits in stages:** every stage it can be in.
+  The page builds the actor table from them.
 - **Walkthroughs:** the first is the normal path. The others branch from
   a step (`from: W1#decide`) and either end or join again (`rejoin`).
   Join again when the choices from there are the same, and say in the
@@ -54,8 +54,8 @@ change that came from the mockup or the actor table:
   ending when the choices differ. A branch keeps its parent's values:
   when it is about another case, set its own.
   A walkthrough nobody agreed to yet gets `status: proposed`.
-- **`reads` and `sets`:** what a step needs and what it adds. This is
-  how the build finds a step that uses a value nobody has set.
+- **`records`, `reads` and `sets`, when following values helps:** what a
+  step needs and what it adds. This is how the build finds a step that uses a value nobody has set.
 - **Code:** once files exist, list them on the part. The page then says
   which files to open to change it, and the build fails when one moves.
 

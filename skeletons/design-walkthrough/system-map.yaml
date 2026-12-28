@@ -22,7 +22,7 @@ bands: # rows: how often a part runs, or how long it lasts
   - {row: 1, label: Kept}
   - {row: 2, label: Once a day}
 
-records: # what a walkthrough follows, field by field
+records: # optional: the values a case carries, field by field
   request:
     title: Loan request
     fields:
@@ -33,7 +33,7 @@ records: # what a walkthrough follows, field by field
       - {name: free, means: Whether the item is free on every day asked for.}
       - {name: state, means: What the request waits for or how it ended.}
 
-states: # the actor table has one row per state and person
+states: # optional: stages a case waits in; the actor table has one row per state and person
   field: state
   values:
     - {name: WaitingForStaff, means: Staff have to decide.}

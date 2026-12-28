@@ -275,10 +275,10 @@ function rail() {
 }
 function stepViews() {
   const r = routes[state.walk], s = r.steps[state.step], before = state.step ? r.steps[state.step - 1].state : {};
-  const rec = MAP.records[r.record], u = s.user, d = s.data;
-  const filled = rec.fields.filter(f => f.name in s.state);
+  const rec = MAP.records?.[r.record], u = s.user, d = s.data;
+  const filled = (rec?.fields ?? []).filter(f => f.name in s.state);
   const system = `<p><b>${esc(place(s.at))}</b></p><p>${esc(s.text)}</p>${s.rule ? `<p class="small">Rule ${esc(s.rule)}</p>` : ""}
-    <h3>${esc(rec.title)} after this step</h3>${filled.length ? `<table>${filled.map(f => `<tr class="${String(before[f.name]) !== String(s.state[f.name]) ? "new" : ""}"><th title="${esc(f.means)}">${esc(f.name)}</th><td>${esc(s.state[f.name])}</td></tr>`).join("")}</table>` : `<p class="muted">Empty.</p>`}`;
+    ${rec ? `<h3>${esc(rec.title)} after this step</h3>` : ""}${!rec ? "" : filled.length ? `<table>${filled.map(f => `<tr class="${String(before[f.name]) !== String(s.state[f.name]) ? "new" : ""}"><th title="${esc(f.means)}">${esc(f.name)}</th><td>${esc(s.state[f.name])}</td></tr>`).join("")}</table>` : `<p class="muted">Empty.</p>`}`;
   const user = u ? `<p><b>${esc(parts[u.who].name)}</b> sees: ${esc(u.sees)}</p><p>Can do: ${u.can.length ? esc(u.can.join(", ")) : "nothing"}</p><p>If they do nothing: ${esc(u.if_nothing)}</p>${u.screen ? `<p>${go("screen", u.screen, `Open this screen in the mockup`)}</p>` : ""}` : `<p class="muted">Nobody sees this step.</p>`;
   const data = d ? `<p>${esc(d.note)}</p>${d.before ? `<h3>Before</h3><pre>${esc(d.before)}</pre>` : ""}${d.after ? `<h3>After</h3><pre>${esc(d.after)}</pre>` : ""}${d.picture ? `<img src="${d.picture}" alt="${esc(d.note)}">` : ""}` : `<p class="muted">${s.sets ? "Only the fields marked under System change." : "The data does not change here."}</p>`;
   const box = (k, html) => `<section class="card view ${k}"><h2>${VIEW[k]}</h2>${html}</section>`;

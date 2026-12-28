@@ -16,8 +16,9 @@ design shows something new in the others.
 | **Mockup** | what each person has in front of them, usable by clicking | an action they need and lack, a choice that makes no sense, a form that fits one case only |
 | **Actor table** | every state a case can be in, against every person | a person nobody thought about at that stage, and what happens when someone does nothing |
 
-Leave a view out only when it has nothing to show (a nightly batch job
-has no mockup and no actor table), and say so in one line.
+Use what the design needs. A case that waits in stages needs states and
+the actor table; a pipeline that runs straight through usually needs
+neither, and with no user, no mockup. Say in one line what you left out.
 
 **REQUIRED:** the views live in `project/walkthroughs/`, copied from
 [skeletons/design-walkthrough/](../../skeletons/design-walkthrough/).
