@@ -22,6 +22,8 @@ python3 tests/check-skill-budgets.py --enforce
 # the scenario set parses and its tags are valid; the /optimize scripts pass
 python3 skills/optimize/scripts/manifest.py check
 python3 tests/test-optimizer.py
+# the design walkthrough example builds, is current, and each check still fires
+uv run tests/test-design-walkthrough.py
 # host contracts: Codex invocation policy per entry point, no plugin-root
 # placeholder in skill text, relative links resolve, derived agents parse
 python3 tests/test-host-contracts.py

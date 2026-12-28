@@ -35,6 +35,7 @@ todo per item.
 | Work complete, deciding integration | chimera:finishing-a-branch |
 | Small behavior change to already-merged work | chimera:finishing-a-branch (Amendment path, in post-loop-paths.md) |
 | Creating or editing a skill, agent, CLAUDE.md or rule | chimera:creating-skills |
+| A design with several parts, users or changing data; finding logic flaws | chimera:walking-through-designs |
 | Writing a question, spec or PR body a person must follow | chimera:explaining-clearly |
 | Writing a genesis doc, spec, or text an agent must parse | chimera:writing-in-ste |
 | Profiling a corpus, comparing tools, analyzing logs — any many-instance investigation | chimera:writing-comparative-reports |

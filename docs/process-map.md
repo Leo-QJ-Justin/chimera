@@ -6,7 +6,8 @@
 > that introduced one, (v1.12 X) the v1.12 change, J to Q, and (v1.13 X)
 > the v1.13 change, R or S, (v1.14) the mattpocock/skills
 > integration, (v1.15) the measured optimization loop, and (v1.16) host
-> portability (Claude Code, Copilot, Codex, OpenCode); a bare
+> portability (Claude Code, Copilot, Codex, OpenCode), (v1.17) design
+> walkthroughs; a bare
 > (v1.10) marks the same release's context-budget pass, which changed what loads rather than what the loop
 > does.
 
@@ -73,6 +74,20 @@ Phase 1b BIND             (Ch. 8) convert evidence into commitments,
    self-check: commitments trace to evidence; violators have
    dispositions (Ch. 11)
    ↓
+Phase 1c walkthroughs     (v1.17) when the idea has several parts,
+   people who act, or changing data → walking-through-designs, before
+   the PRD: a rough map (people, steps, screens; no modules) sketched
+   from the brainstorm, brief and commitments, or the distilled corpus →
+   views take turns, one tab each on one page: system map → mockup when
+   people see screens → actor table (every state × every person) when a
+   case waits in stages → a drawing of the project's own when the flaw
+   would sit in the data, computed by a trial of the steps → map again;
+   each is pondered as a whole, then followed case by case → findings logged → fixed when an agreed
+   requirement settles it, else asked with a recommendation → the change
+   is carried into the other views → until every view, looked over since
+   the last change, shows nothing new → partner looks → endings feed
+   *Done when*; one home: project/walkthroughs/
+   ↓
 Phase 1c PRD              written against brief + commitments;
                           cites them, never re-litigates them;
                           self-check: cited commitments exist,
@@ -91,6 +106,8 @@ Phase 3  SYSTEM DESIGN    preamble states grain / immutability /
                           flow shows per-item scope, commits and
                           safeguards; added mechanisms listed for the
                           owner (v1.12 Q);
+                          a system map is updated and walked again, and
+                          owns the parts and connections (v1.17);
                           Use cases table for application and
                           hybrid projects: actor, action, use case,
                           ports, adapters, delivery edge; ML/data
@@ -141,9 +158,14 @@ designing-tasks:
     produced one unit first and ruled on (v1.10 A)
   design aids, on demand: a public hard-to-change interface is
     designed twice by parallel subagents; a rule gets a logic demo
-    (pure module + double-click HTML page); a UI, where frontend/
-    exists, gets variants or a mockup; all on a never-merged
+    (pure module + double-click HTML page); an open screen layout
+    gets variants or a mockup, frontend/ or not (v1.17); all on a never-merged
     prototype/<name> branch, verdict in Decisions (v1.14)
+  walkthroughs: a task that adds or reshapes a flow, or a project
+    with project/walkthroughs/ → walking-through-designs before the
+    design is presented: map changed first, then the other
+    views looked over, the affected walkthroughs shown with the design
+    (v1.17)
   scope check: work that spans several PRs is a feature → feature
     spec (templates/feature-spec.md): new FRs, seams, decisions,
     rows split per breaking-down.md; on approval FRs go to the PRD,

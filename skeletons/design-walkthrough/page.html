@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>System map</title>
+<!-- The renderer for system-map.html. build.py puts the checked map in the MAP_DATA slot. This file holds no project
+     content: change system-map.yaml, and add a file under `tabs` where a project needs its own drawing. Each tab file
+     gets the map in the same slot, and opens a walkthrough here with parent.postMessage({walk: "W1", step: 0}, "*"). -->
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #eef1f3; --panel: #fff; --ink: #17212b; --ink2: #51606d; --line: #cbd3d9; --soft: #f3f5f7;
+    --path: #b0185e; --system: #264f92; --user: #8a4b00; --data: #1d6a4a;
+    --system-f: #e6edf7; --user-f: #fbefdc; --data-f: #e2f1e9;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); background: var(--bg); }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--system); outline-offset: 2px; }
+  header { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 10px 20px; background: var(--panel); border-bottom: 1px solid var(--line); }
+  h1 { font-size: 18px; margin: 0; }
+  h2 { font-size: 19px; line-height: 1.3; margin: 0 0 6px; }
+  h3 { font-size: 14px; margin: 18px 0 6px; }
+  p { margin: 4px 0 8px; }
+  .muted { color: var(--ink2); }
+  .small { font-size: 13px; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 4px; }
+  #own { display: contents; }
+  .tabs button { border: 0; background: none; padding: 8px 12px; border-radius: 6px; }
+  .tabs button[aria-selected=true] { background: var(--ink); color: #fff; }
+  .state { margin-left: auto; font-size: 13px; }
+  main { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 14px; padding: 14px 20px; align-items: start; }
+  main.walk { grid-template-columns: 300px minmax(0, 1fr); }
+  main.full { grid-template-columns: minmax(0, 1fr); }
+  main.wide { grid-template-columns: minmax(0, 1fr); max-width: 1000px; margin: 0 auto; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; min-width: 0; }
+  .mapbox { overflow-x: auto; padding: 8px; }
+  svg { display: block; width: 100%; min-width: 760px; height: auto; }
+  main.walk svg { max-height: 44vh; }
+  .lnk { border: 0; background: none; padding: 0; color: var(--system); text-decoration: underline; text-underline-offset: 2px; text-align: left; vertical-align: top; }
+  .tag { display: inline-block; font-size: 12.5px; padding: 0 8px; border-radius: 10px; border: 1px solid var(--line); background: var(--soft); white-space: nowrap; }
+  .tag.decided { border-color: #1d6a4a; color: #1d6a4a; background: #e2f1e9; }
+  .tag.open { border-color: #8a4b00; color: #8a4b00; background: #fbefdc; }
+  ul { margin: 4px 0; padding-left: 20px; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th, td { text-align: left; vertical-align: top; padding: 5px 10px 5px 0; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
+  tr:first-child > * { border-top: 0; }
+  th { font-weight: 500; color: var(--ink2); overflow-wrap: normal; }
+  .actors th:first-child { width: 190px; } .actors th, .actors td { padding-right: 16px; overflow-wrap: normal; } .actors .lnk { white-space: nowrap; }
+  tr.new td { color: var(--path); font-weight: 600; }
+  /* walkthrough list and steps */
+  .pick { display: block; width: 100%; text-align: left; border: 1px solid transparent; background: none; border-radius: 7px; padding: 6px 8px; }
+  .picks { max-height: 40vh; overflow-y: auto; }
+  .pick:hover { background: var(--soft); }
+  .pick[aria-current=true] { border-color: var(--path); background: #faeaf1; }
+  ol.steps { list-style: none; margin: 0; padding: 0; border-left: 3px solid #e7a9c6; margin-left: 8px; }
+  ol.steps .pick { margin-left: 6px; width: calc(100% - 6px); }
+  ol.steps .shared { color: var(--ink2); }
+  .dots { float: right; letter-spacing: 2px; font-size: 12px; }
+  .dots .user { color: var(--user); } .dots .data { color: var(--data); }
+  .branch { margin: 2px 0 6px 22px; font-size: 13.5px; }
+  .nav { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 10px; }
+  .nav button { border: 1px solid var(--line); background: #fff; border-radius: 7px; padding: 7px 14px; }
+  .nav button:disabled { color: #9aa5ae; cursor: default; }
+  .three { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-top: 12px; }
+  .view { border-top: 4px solid; }
+  .view.system { border-top-color: var(--system); } .view.user { border-top-color: var(--user); } .view.data { border-top-color: var(--data); }
+  .view > h2 { font-size: 15px; }
+  .view.system > h2 { color: var(--system); } .view.user > h2 { color: var(--user); } .view.data > h2 { color: var(--data); }
+  pre { margin: 4px 0 10px; padding: 8px 10px; background: var(--soft); border-radius: 6px; font: 13px/1.5 ui-monospace, Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .view img { max-width: 100%; }
+  iframe { width: 100%; height: calc(100vh - 110px); min-height: 520px; border: 1px solid var(--line); border-radius: 10px; background: #fff; display: block; }
+  .find { border-top: 1px solid var(--line); padding: 12px 0; }
+  .find:first-of-type { border-top: 0; }
+  /* map */
+  .lane { fill: #f8fafb; stroke: var(--line); }
+  .lane-t, .band-t { font-size: 13px; fill: var(--ink2); }
+  .band-l { stroke: var(--line); stroke-dasharray: 4 5; }
+  .edge { fill: none; stroke: #8a97a2; stroke-width: 1.5; }
+  .edge.open { stroke-dasharray: 6 4; } .edge.future { stroke-dasharray: 2 4; }
+  .hit { fill: none; stroke: transparent; stroke-width: 14; cursor: pointer; }
+  .edge.on { stroke: var(--ink); stroke-width: 2.4; } .edge.trail { stroke: #e08db3; stroke-width: 2.4; } .edge.now { stroke: var(--path); stroke-width: 4; }
+  .part { cursor: pointer; }
+  .part rect.box { fill: #fff; stroke: #51606d; stroke-width: 1.4; }
+  .part.decided rect.box, .part.given rect.box { stroke-width: 2.4; } .part.open rect.box { stroke-dasharray: 6 4; } .part.future rect.box { stroke-dasharray: 2 4; }
+  .part.store rect.box { fill: #eceff2; } .part.person rect.box { fill: var(--user-f); } .part.external rect.box { fill: #e9e6f3; }
+  .part text { font-size: 14px; font-weight: 600; fill: var(--ink); } .part text.sub { font-size: 12px; font-weight: 400; fill: var(--ink2); }
+  .part.on rect.box { stroke: var(--ink); stroke-width: 3; } .part.now rect.box { stroke: var(--path); stroke-width: 4; }
+  .dim .edge:not(.on):not(.now):not(.trail) { opacity: .25; } .dim .part:not(.on):not(.now):not(.trail) { opacity: .45; }
+  .label rect { fill: #fff; stroke: var(--line); } .label text { font-size: 13px; fill: var(--ink); }
+  @media (max-width: 1000px) { main, main.walk { grid-template-columns: minmax(0, 1fr); } .three { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<header>
+  <h1 id="title"></h1>
+  <div class="tabs" role="tablist">
+    <button role="tab" data-tab="map">Map</button>
+    <button role="tab" data-tab="mockup">Mockup</button>
+    <button role="tab" data-tab="actors">Actors</button>
+    <span id="own"></span>
+    <button role="tab" data-tab="walk">Walkthroughs</button>
+    <button role="tab" data-tab="questions">Questions</button>
+  </div>
+  <span class="state muted" id="state"></span>
+</header>
+<main id="main"></main>
+<script>
+const MAP = /*MAP_DATA*/null;
+
+// ---------- data
+const byId = list => Object.fromEntries(list.map(x => [x.id, x]));
+const parts = byId(MAP.parts), conns = byId(MAP.connections), routes = MAP.routes;
+const esc = s => String(s ?? "").replace(/[&<>"]/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]));
+const KIND = { person: "person", part: "part", store: "store", external: "outside system" };
+const VIEW = { system: "System", user: "User", data: "Data" };
+const FOUND = { asked: "Waiting for your answer", fixed: "Changed without asking you", answered: "Settled by you", "for-users": "To ask real users" };
+const tag = s => `<span class="tag ${esc(s)}">${esc(s)}</span>`;
+const place = at => conns[at] ? `${parts[conns[at].from].name} → ${parts[conns[at].to].name}` : `Inside ${parts[at].name}`;
+const go = (kind, id, text) => `<button class="lnk" data-${kind}="${esc(id)}">${esc(text)}</button>`;
+const state = { tab: "map", walk: MAP.walkthroughs[0]?.id, step: 0, sel: null, screen: null };
+
+// ---------- map geometry: a fixed grid, with edges routed through the gutters between cells
+const X0 = 46, Y0 = 52, CW = 200, RH = 128, BW = 150, BH = 62;
+const laneOf = c => MAP.lanes.find(l => c >= l.cols[0] && c <= l.cols[1]);
+const rows = MAP.bands.map(b => b.row).sort((a, b) => a - b), cols = Math.max(...MAP.lanes.map(l => l.cols[1])) + 1;
+const left = c => X0 + c * CW, top_ = r => Y0 + rows.indexOf(r) * RH;
+const cell = id => { const [c, r] = parts[id].cell; return { c, r: rows.indexOf(r), x: left(c), y: top_(r) }; };
+const taken = new Set(MAP.parts.map(p => `${p.cell[0]},${rows.indexOf(p.cell[1])}`));
+const between = (a, b, at) => { for (let i = Math.min(a, b) + 1; i < Math.max(a, b); i++) if (taken.has(at(i))) return false; return true; };
+
+function plan(c) {
+  const A = cell(c.from), B = cell(c.to);
+  if (A.c === B.c && between(A.r, B.r, r => `${A.c},${r}`)) return { a: B.r > A.r ? "bottom" : "top", b: B.r > A.r ? "top" : "bottom", via: [] };
+  if (A.r === B.r && between(A.c, B.c, i => `${i},${A.r}`)) return { a: B.c > A.c ? "right" : "left", b: B.c > A.c ? "left" : "right", via: [] };
+  const down = B.r >= A.r;
+  const hA = down ? A.r : A.r - 1, hB = B.r > A.r ? B.r - 1 : B.r;
+  const a = down ? "bottom" : "top", b = B.r > A.r ? "top" : "bottom";
+  return { a, b, via: hA === hB ? [`h${hA}`] : [`h${hA}`, `v${B.c > A.c ? B.c - 1 : B.c}`, `h${hB}`] };
+}
+const plans = Object.fromEntries(MAP.connections.map(c => [c.id, plan(c)]));
+
+// Ends on one side of a box are spread in the order of where they lead, so lines do not cross at the box.
+const ends = {}, tracks = {};
+{
+  const sides = {}, users = {};
+  for (const c of MAP.connections) {
+    (sides[`${c.from}|${plans[c.id].a}`] ??= []).push({ key: `${c.id}:a`, other: cell(c.to) });
+    (sides[`${c.to}|${plans[c.id].b}`] ??= []).push({ key: `${c.id}:b`, other: cell(c.from) });
+    for (const g of plans[c.id].via) (users[g] ??= []).push(c.id);
+  }
+  for (const [k, list] of Object.entries(sides)) {
+    const [id, side] = k.split("|"), box = cell(id), flat = side === "top" || side === "bottom";
+    list.sort((u, w) => (flat ? u.other.x - w.other.x : u.other.y - w.other.y) || u.key.localeCompare(w.key));
+    list.forEach((e, i) => {
+      const off = (i - (list.length - 1) / 2) * Math.min(18, (flat ? BW - 20 : BH - 14) / list.length);
+      ends[e.key] = flat ? { x: box.x + BW / 2 + off, y: side === "top" ? box.y : box.y + BH } : { x: side === "left" ? box.x : box.x + BW, y: box.y + BH / 2 + off };
+    });
+  }
+  for (const [g, ids] of Object.entries(users)) ids.forEach((id, i) => { tracks[`${g}|${id}`] = (i - (ids.length - 1) / 2) * Math.min(8, 40 / ids.length); });
+}
+function points(c) {
+  const a = ends[`${c.id}:a`], b = ends[`${c.id}:b`], P = plans[c.id];
+  if (!P.via.length) {
+    if (P.a === "left" || P.a === "right") { const x = (a.x + b.x) / 2; return [a, { x, y: a.y }, { x, y: b.y }, b]; }
+    const y = (a.y + b.y) / 2; return [a, { x: a.x, y }, { x: b.x, y }, b];
+  }
+  const at = g => (g[0] === "h" ? Y0 + +g.slice(1) * RH + BH + (RH - BH) / 2 : left(+g.slice(1)) + BW + (CW - BW) / 2) + tracks[`${g}|${c.id}`];
+  const y1 = at(P.via[0]);
+  if (P.via.length === 1) return [a, { x: a.x, y: y1 }, { x: b.x, y: y1 }, b];
+  const x = at(P.via[1]), y2 = at(P.via[2]);
+  return [a, { x: a.x, y: y1 }, { x, y: y1 }, { x, y: y2 }, { x: b.x, y: y2 }, b];
+}
+
+/** Draw the map. `mark` gives a part or connection id its class: on, trail or now. */
+function mapSvg(mark) {
+  const W = left(cols - 1) + BW + 22, H = Y0 + (rows.length - 1) * RH + BH + 44;
+  const arrow = (id, color) => `<marker id="${id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0L10,5L0,10z" fill="${color}"/></marker>`;
+  const lanes = MAP.lanes.map(l => {
+    const x = left(l.cols[0]) - 18, w = left(l.cols[1]) + BW + 18 - x;
+    return `<rect class="lane" x="${x}" y="8" width="${w}" height="${H - 16}" rx="10"/><text class="lane-t" x="${x + 12}" y="30">${esc(l.label)}</text>`;
+  }).join("");
+  const bands = MAP.bands.map(b => {
+    const y = top_(b.row) + BH / 2, line = top_(b.row) - (RH - BH) / 2;
+    return `<text class="band-t" text-anchor="middle" transform="translate(16 ${y}) rotate(-90)">${esc(b.label)}</text>${rows.indexOf(b.row) ? `<line class="band-l" x1="28" x2="${W - 6}" y1="${line}" y2="${line}"/>` : ""}`;
+  }).join("");
+  const labels = [];
+  const edges = MAP.connections.map(c => {
+    const pts = points(c), d = "M" + pts.map(p => `${p.x},${p.y}`).join("L"), cls = mark[c.id] || "";
+    if (cls === "now") {
+      let best = 0, mid = pts[0];
+      pts.slice(1).forEach((p, i) => { const n = Math.abs(p.x - pts[i].x) + Math.abs(p.y - pts[i].y); if (n > best) { best = n; mid = { x: (p.x + pts[i].x) / 2, y: (p.y + pts[i].y) / 2 }; } });
+      // The gap between two neighbours is narrower than most labels, so the label goes below the boxes.
+      const straight = !plans[c.id].via.length && pts[0].x !== pts.at(-1).x;
+      if (straight) mid = { x: (pts[0].x + pts.at(-1).x) / 2, y: cell(c.from).y + BH + 16 };
+      const w = c.carries.length * 7 + 16, x = Math.max(w / 2 + 4, Math.min(W - w / 2 - 4, mid.x));
+      labels.push(`<g class="label" pointer-events="none"><rect x="${x - w / 2}" y="${mid.y - 12}" width="${w}" height="23" rx="5"/><text x="${x}" y="${mid.y + 4}" text-anchor="middle">${esc(c.carries)}</text></g>`);
+    }
+    const head = { now: "a-now", on: "a-on", trail: "a-trail" }[cls] || "a";
+    return `<path class="edge ${c.status} ${cls}" d="${d}" marker-end="url(#${head})"/><path class="hit" data-sel="${esc(c.id)}" d="${d}"><title>${esc(place(c.id))}: ${esc(c.carries)}</title></path>`;
+  }).join("");
+  const boxes = MAP.parts.map(p => {
+    const { x, y } = cell(p.id), rx = p.kind === "person" ? BH / 2 : p.kind === "store" ? 2 : 9;
+    return `<g class="part ${p.kind} ${p.status} ${mark[p.id] || ""}" data-sel="${esc(p.id)}" tabindex="0" role="button" aria-label="${esc(p.name)}, ${KIND[p.kind]}, ${p.status}">
+      <rect class="box" x="${x}" y="${y}" width="${BW}" height="${BH}" rx="${rx}"/>
+      <text x="${x + BW / 2}" y="${y + 27}" text-anchor="middle">${esc(p.name)}</text><text class="sub" x="${x + BW / 2}" y="${y + 45}" text-anchor="middle">${KIND[p.kind]}, ${p.status}</text></g>`;
+  }).join("");
+  return `<svg viewBox="0 0 ${W} ${H}" class="${Object.keys(mark).length ? "dim" : ""}" role="group" aria-label="System map"><defs>${arrow("a", "#8a97a2")}${arrow("a-on", "#17212b")}${arrow("a-trail", "#e08db3")}${arrow("a-now", "#b0185e")}</defs>${lanes}${bands}${edges}${boxes}${labels.join("")}</svg>`;
+}
+
+// ---------- the Map tab
+const passes = id => Object.values(routes).filter(r => r.steps.some(s => s.at === id || (conns[s.at] && (conns[s.at].from === id || conns[s.at].to === id))));
+const walkList = list => list.length ? `<ul>${list.map(r => `<li>${go("walk", r.id, `${r.id} ${r.title}`)}</li>`).join("")}</ul>` : `<p class="muted">No walkthrough.</p>`;
+function decisionHtml(d) {
+  return `<h3>${esc(d.id)} ${esc(d.question)}</h3>${tag(d.decided ? "decided" : "open")}
+    <ul>${d.options.map(o => `<li><b>${esc(o.name)}</b>${o.name === d.drawn ? " (drawn)" : ""}: ${esc(o.effect)}</li>`).join("")}</ul>
+    <p class="small">${d.decided ? esc(d.decided) : `Waits on: ${esc(d.waits_on)}`}${d.record ? ` Recorded in ${esc(d.record)}.` : ""}</p>`;
+}
+function details() {
+  const p = parts[state.sel], c = conns[state.sel];
+  if (c) return `<h2>${esc(place(c.id))}</h2>${tag(c.status)}<p>Carries: ${esc(c.carries)}</p><h3>Walkthroughs that use it</h3>${walkList(Object.values(routes).filter(r => r.steps.some(s => s.at === c.id)))}`;
+  if (!p) return `<h2>How the parts fit together</h2><p>Look the whole map over before you follow one case. Click a part to see what a change to it reaches. ${MAP.lanes.some(l => l.label) ? "Columns show who owns a part. " : ""}${MAP.bands.some(b => b.label) ? "Rows show how often it runs or how long it lasts. " : ""}A dashed outline is not decided.</p>${MAP.decisions.map(decisionHtml).join("")}`;
+  const line = (e, other) => `<li>${go("sel", other, parts[other].name)}: ${esc(e.carries)}</li>`;
+  const ins = MAP.connections.filter(e => e.to === p.id), outs = MAP.connections.filter(e => e.from === p.id);
+  const list = items => items.length ? `<ul>${items.join("")}</ul>` : `<p class="muted">Nothing.</p>`;
+  return `<h2>${esc(p.name)}</h2>${tag(p.status)}<p>${esc(p.does)}</p>${p.starts ? `<p>Starts: ${esc(p.starts)}</p>` : ""}${p.notes ? `<p class="muted">${esc(p.notes)}</p>` : ""}
+    ${p.kind === "person" && screens().some(x => x.who === p.id) ? `<h3>Screens in the mockup</h3><ul>${screens().filter(x => x.who === p.id).map(x => `<li>${go("screen", x.name, x.name)}</li>`).join("")}</ul>` : ""}
+    ${p.code ? `<h3>Files to open</h3><ul>${p.code.map(f => `<li><code>${esc(f)}</code></li>`).join("")}</ul>` : ""}
+    <h3>Gets</h3>${list(ins.map(e => line(e, e.from)))}<h3>Gives</h3>${list(outs.map(e => line(e, e.to)))}
+    <h3>Walk these again after a change</h3>${walkList(passes(p.id))}
+    ${MAP.decisions.filter(d => d.affects.includes(p.id)).map(decisionHtml).join("")}`;
+}
+function mapMarks() {
+  const mark = {}, id = state.sel;
+  if (parts[id]) for (const c of MAP.connections) if (c.from === id || c.to === id) mark[c.id] = mark[c.from] = mark[c.to] = "on";
+  if (parts[id]) mark[id] = "now";
+  if (conns[id]) { mark[id] = "now"; mark[conns[id].from] = mark[conns[id].to] = "on"; }
+  return mark;
+}
+
+// ---------- the Mockup tab: the whole mockup, beside where the map uses each screen
+function screens() {
+  const found = {};
+  for (const r of Object.values(routes)) r.steps.forEach((s, i) => { if (s.user?.screen && !s.shared) (found[s.user.screen] ??= { name: s.user.screen, who: s.user.who, steps: [] }).steps.push({ walk: r.id, index: i, text: s.text }); });
+  return Object.values(found);
+}
+function mockupTab() {
+  const list = screens().map(x => `<h3>${go("screen", x.name, `${parts[x.who].name}: ${x.name}`)}</h3><ul>${x.steps.map(s => `<li><button class="lnk" data-walk="${esc(s.walk)}" data-at="${s.index}">${esc(`${s.walk} step ${s.index + 1}`)}</button>: ${esc(s.text)}</li>`).join("")}</ul>`).join("");
+  return `<iframe title="Mockup" sandbox="allow-scripts"></iframe><aside class="card"><h2>What people see and do</h2><p>Use the mockup as one person at a time. If something is missing or makes no sense, the map probably has to change too.</p>${list}</aside>`;
+}
+
+// ---------- a project's own tab: its file, with the map put in the same slot as here
+function ownPage(tab) {
+  const { tabs, mockup, ...facts } = MAP;
+  const json = JSON.stringify(facts).replace(/</g, "\\u003c");
+  return tab.html.replace("/*MAP_DATA*/null", () => json);
+}
+
+// ---------- the Actors tab: every state against every person, so that a gap is an empty row
+function actorTab() {
+  const rows = MAP.states.values.map(st => {
+    const people = MAP.actor_table.filter(a => a.state === st.name);
+    return people.map((a, i) => {
+      const cells = a.views.length ? a.views.map(v => `<tr>${i === 0 && v === a.views[0] ? "@" : ""}<td>${esc(parts[a.who].name)}</td><td>${esc(v.sees)}</td><td>${v.can.length ? esc(v.can.join(", ")) : "Nothing"}</td><td>${esc(v.if_nothing)}</td><td><button class="lnk" data-walk="${esc(v.walk)}" data-at="${v.index}">${esc(`${v.walk} step ${v.index + 1}`)}</button></td></tr>`).join("")
+        : `<tr>${i === 0 ? "@" : ""}<td>${esc(parts[a.who].name)}</td><td colspan="4">${a.note ? esc(a.note) : `<span class="tag open">Nobody has said</span>`}</td></tr>`;
+      return cells;
+    }).join("").replace("@", `<th rowspan="${people.reduce((n, a) => n + Math.max(1, a.views.length), 0)}"><b>${esc(st.name)}</b><br><span class="small">${esc(st.means)}</span></th>`);
+  }).join("");
+  return `<section class="card"><h2>What each person can do, at every stage</h2><p>Read it as one person at a time. Can they decide with what they see? Is there an action for every reason they are here? What happens if they do nothing?</p>
+    <table class="actors"><tr><th>Stage</th><th>Person</th><th>Sees</th><th>Can do</th><th>If they do nothing</th><th>Where</th></tr>${rows}</table></section>`;
+}
+
+// ---------- the Walkthroughs tab
+function rail() {
+  const r = routes[state.walk];
+  const picks = Object.values(routes).map(w => `<button class="pick" data-walk="${esc(w.id)}" aria-current="${w.id === r.id}"><b>${esc(w.id)}</b> ${esc(w.title)}${w.status ? ` ${tag(w.status)}` : ""}</button>`).join("");
+  const steps = r.steps.map((s, i) => {
+    const seen = `<span class="dots" aria-hidden="true">${s.user ? `<span class="user">●</span>` : ""}${s.data ? `<span class="data">●</span>` : ""}</span>`;
+    const others = r.branches.filter(b => b.index === i);
+    return `<li><button class="pick ${s.shared ? "shared" : ""}" data-step="${i}" aria-current="${i === state.step}">${seen}${i + 1}. ${esc(s.text)}</button>
+      ${others.length ? `<div class="branch">${esc(s.asks)} Here: <b>${esc(s.answer)}</b>.${others.map(b => `<br>${go("walk", b.id, `${b.answer} (${b.id})`)}`).join("")}</div>` : ""}</li>`;
+  }).join("");
+  const end = r.rejoin ? `Continues in ${go("walk", r.rejoin.id, r.rejoin.id)} at step ${r.rejoin.index + 1}.` : `Ends: ${esc(r.end)}.`;
+  const got = MAP.results.walkthroughs?.[r.id];
+  const trial = r.expect ? `<p class="small">Expected: ${esc(r.expect)}. The trial gave: ${esc(got.got)}. ${got.holds ? tag("holds") : `<span class="tag open">does not hold</span>`}</p>` : "";
+  return `<div class="card"><div class="picks">${picks}</div><h3>Steps in ${esc(r.id)}</h3><p class="small muted">${anywhere("user") ? `<span class="dots" style="float:none"><span class="user">●</span></span> a person sees something ` : ""}${anywhere("data") ? `<span class="dots" style="float:none"><span class="data">●</span></span> data to look at` : ""}</p><ol class="steps">${steps}</ol><p class="small">${end}</p>${trial}</div>`;
+}
+const anywhere = key => Object.values(routes).some(r => r.steps.some(s => s[key]));
+function stepViews() {
+  const r = routes[state.walk], s = r.steps[state.step], before = state.step ? r.steps[state.step - 1].state : {};
+  const rec = MAP.records?.[r.record], u = s.user, d = s.data;
+  const filled = (rec?.fields ?? []).filter(f => f.name in s.state);
+  const system = `<p><b>${esc(place(s.at))}</b></p><p>${esc(s.text)}</p>${s.rule ? `<p class="small">Rule ${esc(s.rule)}</p>` : ""}
+    ${rec ? `<h3>${esc(rec.title)} after this step</h3>` : ""}${!rec ? "" : filled.length ? `<table>${filled.map(f => `<tr class="${String(before[f.name]) !== String(s.state[f.name]) ? "new" : ""}"><th title="${esc(f.means)}">${esc(f.name)}</th><td>${esc(s.state[f.name])}</td></tr>`).join("")}</table>` : `<p class="muted">Empty.</p>`}`;
+  const user = u ? `<p><b>${esc(parts[u.who].name)}</b> sees: ${esc(u.sees)}</p><p>Can do: ${u.can.length ? esc(u.can.join(", ")) : "nothing"}</p><p>If they do nothing: ${esc(u.if_nothing)}</p>${u.screen ? `<p>${go("screen", u.screen, `Open this screen in the mockup`)}</p>` : ""}` : `<p class="muted">Nobody sees this step.</p>`;
+  const data = d ? `<p>${esc(d.note)}</p>${d.before ? `<h3>Before</h3><pre>${esc(d.before)}</pre>` : ""}${d.after ? `<h3>After</h3><pre>${esc(d.after)}</pre>` : ""}${d.picture ? `<img src="${d.picture}" alt="${esc(d.note)}">` : ""}` : `<p class="muted">${s.sets ? "Only the fields marked under System change." : "The data does not change here."}</p>`;
+  const box = (k, html) => `<section class="card view ${k}"><h2>${VIEW[k]}</h2>${html}</section>`;
+  return `<div class="three">${box("system", system)}${anywhere("user") ? box("user", user) : ""}${anywhere("data") ? box("data", data) : ""}</div>`;
+}
+function walkMarks() {
+  const mark = {}, r = routes[state.walk];
+  r.steps.slice(0, state.step + 1).forEach((s, i) => {
+    const cls = i === state.step ? "now" : "trail", c = conns[s.at];
+    if (c) { mark[c.from] ??= "trail"; mark[c.to] = cls; }
+    mark[s.at] = cls;
+  });
+  // A part passed earlier keeps only the trail; the current step owns the strong mark.
+  const now = r.steps[state.step].at;
+  for (const id in mark) if (mark[id] === "now" && id !== now && id !== conns[now]?.to) mark[id] = "trail";
+  return mark;
+}
+
+// ---------- the Questions tab: what waits for the partner, and what was changed without asking
+function questions() {
+  const card = f => `<div class="find"><b>${esc(f.id)}</b> <span class="small muted">seen on the ${esc({ map: "map", mockup: "mockup", actors: "actor table" }[f.seen_in] ?? `${f.seen_in} tab`)}</span><p>${esc(f.flaw)}</p>
+    ${f.recommend && !f.answer ? `<p><b>Recommended:</b> ${esc(f.recommend)}</p>` : ""}${f.answer ? `<p><b>Your answer:</b> ${esc(f.answer)}</p>` : ""}${f.change ? `<p><b>Change:</b> ${esc(f.change)}</p>` : ""}${f.basis ? `<p class="small muted">Follows from: ${esc(f.basis)}</p>` : ""}
+    <p class="small">Touches: ${f.touched.map(t => routes[t] ? go("walk", t, t) : parts[t] || conns[t] ? go("onmap", t, parts[t]?.name || place(t)) : esc(t)).join(", ")}</p></div>`;
+  const groups = Object.entries(FOUND).map(([k, title]) => { const list = MAP.findings.filter(f => f.status === k); return list.length ? `<section class="card"><h2>${title} (${list.length})</h2>${list.map(card).join("")}</section><br>` : ""; }).join("");
+  const gaps = MAP.left.filter(x => !x.startsWith("finding"));
+  return `<div>${groups}${gaps.length ? `<section class="card"><h2>Still open</h2><ul>${gaps.map(x => `<li>${esc(x)}</li>`).join("")}</ul></section>` : ""}</div>`;
+}
+
+// ---------- render
+function render() {
+  const main = document.getElementById("main");
+  document.querySelectorAll("[data-tab]").forEach(b => b.setAttribute("aria-selected", b.dataset.tab === state.tab));
+  const own = MAP.tabs.find(t => t.file === state.tab);
+  main.className = own ? "full" : { walk: "walk", map: "", mockup: "", actors: "wide", questions: "wide" }[state.tab];
+  if (own) {
+    main.innerHTML = `<iframe title="${esc(own.name)}" sandbox="allow-scripts"></iframe>`;
+    main.querySelector("iframe").srcdoc = ownPage(own);
+  } else if (state.tab === "questions") main.innerHTML = questions();
+  else if (state.tab === "actors") main.innerHTML = actorTab();
+  else if (state.tab === "map") main.innerHTML = `<div class="card mapbox">${mapSvg(mapMarks())}</div><aside class="card">${details()}</aside>`;
+  else if (state.tab === "mockup") {
+    main.innerHTML = mockupTab();
+    main.querySelector("iframe").srcdoc = MAP.mockup.replace(/^\s*<!doctype[^>]*>|^/i, found => `${found}<script>window.START_SCREEN=${JSON.stringify(state.screen || "")}<\/script>`);
+  } else {
+    const r = routes[state.walk];
+    main.innerHTML = `${rail()}<div><div class="nav"><button data-move="-1" ${state.step ? "" : "disabled"}>Previous</button><button data-move="1" ${state.step < r.steps.length - 1 ? "" : "disabled"}>Next</button><span>Step ${state.step + 1} of ${r.steps.length}${r.steps[state.step].when ? `, ${esc(r.steps[state.step].when)}` : ""}</span>${MAP.example ? `<span class="small muted">Example: ${esc(MAP.example)}</span>` : ""}</div><div class="card mapbox">${mapSvg(walkMarks())}</div>${stepViews()}</div>`;
+    const list = main.querySelector(".picks"), picked = list.querySelector("[aria-current=true]");
+    list.scrollTop = picked.offsetTop - list.offsetTop - list.clientHeight / 2;
+  }
+}
+function openWalk(id, step) {
+  const r = routes[id];
+  state.tab = "walk"; state.walk = id;
+  state.step = step ?? (r.parent ? r.parent.index + 1 : 0);
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-tab],[data-screen],[data-walk],[data-step],[data-move],[data-onmap],[data-sel]");
+  if (!b) return;
+  const d = b.dataset;
+  if (d.tab) state.tab = d.tab;
+  else if (d.screen) { state.tab = "mockup"; state.screen = d.screen; }
+  else if (d.walk) openWalk(d.walk, d.at && +d.at);
+  else if (d.step) state.step = +d.step;
+  else if (d.move) state.step += +d.move;
+  else { const id = d.onmap || d.sel; state.sel = state.tab === "map" && state.sel === id ? null : id; state.tab = "map"; }
+  const at = document.activeElement?.dataset.move;
+  render();
+  if (at) document.querySelector(`[data-move="${at}"]`)?.focus();
+});
+document.addEventListener("keydown", e => {
+  if ((e.key === "Enter" || e.key === " ") && e.target.matches?.("g[data-sel]")) { e.preventDefault(); e.target.dispatchEvent(new MouseEvent("click", { bubbles: true })); return; }
+  if (state.tab !== "walk" || !["ArrowLeft", "ArrowRight"].includes(e.key)) return;
+  state.step = Math.max(0, Math.min(routes[state.walk].steps.length - 1, state.step + (e.key === "ArrowRight" ? 1 : -1)));
+  render();
+});
+addEventListener("message", e => { if (routes[e.data?.walk]) { openWalk(e.data.walk, e.data.step); render(); } });
+document.getElementById("own").innerHTML = MAP.tabs.map(t => `<button role="tab" data-tab="${esc(t.file)}">${esc(t.name)}</button>`).join("");
+if (!MAP.actor_table.length) document.querySelector("[data-tab=actors]").remove();
+if (!MAP.mockup) document.querySelector("[data-tab=mockup]").remove();
+document.title = `${MAP.title}: system map`;
+document.getElementById("title").textContent = MAP.title;
+const waiting = MAP.findings.filter(f => f.status === "asked").length;
+document.getElementById("state").textContent = `${waiting} ${waiting === 1 ? "question" : "questions"} for you`;
+render();
+</script>
+</body>
+</html>

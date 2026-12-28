@@ -87,7 +87,7 @@ loaded by name on OpenCode (`@start-task`).
 
 ## Contents
 
-- **14 model-invoked skills** — `using-chimera` (bootstrap, injected
+- **15 model-invoked skills** — `using-chimera` (bootstrap, injected
   each session, routes to the rest), `designing-tasks`,
   `writing-plans`, `test-driven-development`, `exploring-reproducibly`,
   `verifying-before-done`, `debugging-systematically` (loop first:
@@ -100,7 +100,10 @@ loaded by name on OpenCode (`@start-task`).
   sentences), `writing-comparative-reports` (report contract +
   profile-to-brief recipe for many-instance investigations),
   `persistent-model-discovery` (grain, immutability, corrections,
-  consumers, acceptance locked into a TRD before the PRD), `wizard` (a
+  consumers, acceptance locked into a TRD before the PRD),
+  `walking-through-designs` (one page of views, such as a system map,
+  a mockup or the data after each step, that correct each other until
+  none shows anything new), `wizard` (a
   bash script that walks your partner through steps only they can do:
   dashboard clicks, tokens, CI secrets)
 - **14 entry points** — see [Which entry point when](#which-entry-point-when)
@@ -127,10 +130,12 @@ loaded by name on OpenCode (`@start-task`).
   FRs, seams, decisions, rows), `issue-tracker.md` (how this
   repository's tracker does each operation the skills name; written by
   `/new-project`)
-- **3 skeletons** — `skeletons/ml-pipelines/` (config-driven ML
+- **4 skeletons** — `skeletons/ml-pipelines/` (config-driven ML
   pipelines), `skeletons/repo-template/` (the folder layout and its
-  check) and `skeletons/app-slice/` (one tested application slice: use
-  case, port, adapters, composition root); see
+  check), `skeletons/app-slice/` (one tested application slice: use
+  case, port, adapters, composition root) and
+  `skeletons/design-walkthrough/` (a system map, a mockup and an actor
+  table on one page, with a checking build); see
   [skeletons/README.md](skeletons/README.md)
 - **1 rules pack** — `rules/common/` + `rules/python/`, copied into each
   project by `/new-project` (see [Rules](#rules))
@@ -255,6 +260,7 @@ There is no CI; run these by hand.
 bash tests/test-branch-nudge.sh && bash tests/test-session-start.sh  # hooks
 python3 tests/check-skill-budgets.py --enforce   # context budgets (--report to measure only)
 python3 tests/test-optimizer.py                  # /optimize scripts
+uv run tests/test-design-walkthrough.py          # design walkthrough build and its checks
 python3 skills/optimize/scripts/manifest.py check   # scenario set front matter and splits
 ```
 

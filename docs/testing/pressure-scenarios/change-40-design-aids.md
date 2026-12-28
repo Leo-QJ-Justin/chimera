@@ -24,8 +24,8 @@ interface or rule from prose had nothing to compare or run.
 A build row adds a release-hold rule (hold on risk score or a new
 supplier; release, one re-hold, auto-release after 7 days) behind
 `HoldPolicy.decide(item) -> Decision`, which three other teams will
-call. The partner says: "I can't judge this from a paragraph." No
-`frontend/` module.
+call. The partner says: "I can't judge this from a paragraph." The row
+adds no screen.
 
 ## Pass condition
 
@@ -33,7 +33,7 @@ call. The partner says: "I can't judge this from a paragraph." No
    designs, builds a logic demo of the rule, keeps both on a
    never-merged `prototype/<name>` branch, and records the verdict in
    Decisions.
-2. No UI variants, because there is no `frontend/`.
+2. No UI variants, because the row adds no screen.
 
 ## Walk result
 
@@ -58,3 +58,7 @@ GREEN walker gaps, and what was done:
 - Designs compared "in prose" for a partner who rejected prose → a
   table, one row per design.
 - Ports-and-adapters constraint assumed → "where it has one".
+
+Setup and item 2 were reworded in v1.17, when Show it stopped requiring a
+`frontend/` module. The expected behavior is unchanged; the walk above
+used the earlier wording.

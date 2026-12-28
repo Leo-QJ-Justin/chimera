@@ -27,8 +27,8 @@ ROOT = Path(__file__).resolve().parents[1]
 # word count freezes the file instead of constraining it, and passes forever
 # without ever having said anything.
 FILE_BUDGETS = {
-    "skills/using-chimera/SKILL.md": 650,  # v1.14 rows 21, 24: survey, handoff, wait-what, wizard routes; v1.15: /optimize
-    "skills/designing-tasks/SKILL.md": 1405,
+    "skills/using-chimera/SKILL.md": 650,  # v1.14 rows 21, 24: survey, handoff, wait-what, wizard routes; v1.15: /optimize; v1.17: walkthroughs
+    "skills/designing-tasks/SKILL.md": 1440,
     "skills/writing-plans/SKILL.md": 952,
     "skills/test-driven-development/SKILL.md": 1056,
     "skills/verifying-before-done/SKILL.md": 750,
@@ -42,6 +42,11 @@ FILE_BUDGETS = {
     "skills/explaining-clearly/SKILL.md": 700,
     "skills/writing-comparative-reports/SKILL.md": 900,
     "skills/persistent-model-discovery/SKILL.md": 600,
+    # walking-through-designs (v1.17): model-invoked, loads only when a design
+    # has several parts, users or changing data; its siblings load on demand.
+    "skills/walking-through-designs/SKILL.md": 1050,
+    "skills/walking-through-designs/system-map.md": 850,
+    "skills/walking-through-designs/mockups.md": 550,
     # wizard (v1.14 row 24): model-invoked, loads only when a step needs the
     # partner's hands; template.sh is a script, not context.
     "skills/wizard/SKILL.md": 750,
@@ -68,7 +73,7 @@ FILE_BUDGETS = {
     "skills/creating-skills/writing-for-agents.md": 1500,
     # Entry points: user-invoked only (disable-model-invocation), so they load
     # on the /command and never sit in a bundle.
-    "skills/design-project/SKILL.md": 2650,
+    "skills/design-project/SKILL.md": 2770,
     "skills/start-task/SKILL.md": 1100,  # v1.14 rows 24, 25: wizard offer, Session boundaries table
     # retrospect (v1.14 row 23): the project path table and overlap on both paths, ~410 words.
     "skills/retrospect/SKILL.md": 800,
@@ -203,9 +208,14 @@ FILE_BUDGETS = {
 # pre-loop 8,350.
 #
 # v1.15 added 25 to each for the /optimize routing row.
+#
+# v1.17 raised four (build 5987 -> 6025, tabular-eda 8343 -> 8380,
+# designing-tasks 1405 -> 1440, design-project 2650 -> 2770) for the
+# pointers to walking-through-designs. The procedure loads only when a
+# design has several parts, users or changing data.
 WORKFLOW_BUDGETS = {
     "build": (
-        5987,
+        6025,
         (
             "skills/using-chimera/SKILL.md",
             "skills/designing-tasks/SKILL.md",
@@ -216,7 +226,7 @@ WORKFLOW_BUDGETS = {
         ),
     ),
     "tabular-eda": (
-        8343,
+        8380,
         (
             "skills/using-chimera/SKILL.md",
             "skills/designing-tasks/SKILL.md",

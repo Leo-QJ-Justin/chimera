@@ -50,6 +50,10 @@ You MUST create a todo for each item and complete them in order:
    - **Design aids:** for a public interface that is hard to change, a
      rule your partner must try, or a UI, load
      [design-aids.md](design-aids.md) now.
+   - **Walkthroughs:** if the task adds or reshapes a flow that people
+     or several parts take part in, or `project/walkthroughs/` exists,
+     invoke chimera:walking-through-designs before step 5. Present its
+     result with the design.
 5. **Present the design** — use sections scaled to complexity; confirm each.
    Present rules per *Approve Against Cases, Not Prose*.
 6. **Write the design doc** — `project/specs/YYYY-MM-DD-<topic>.md`, commit it.

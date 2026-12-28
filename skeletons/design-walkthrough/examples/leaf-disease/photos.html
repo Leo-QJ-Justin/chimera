@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Photos after each step</title>
+<!-- A tab of system-map.html. build.py's page puts the map in the MAP_DATA slot; names and cases come from there. -->
+<style>
+  body { margin: 0; padding: 16px; font: 15px/1.5 system-ui, sans-serif; color: #17212b; background: #fff; }
+  h2 { font-size: 17px; margin: 22px 0 6px; }
+  p { margin: 4px 0 10px; max-width: 900px; }
+  table { border-collapse: collapse; }
+  th, td { border: 1px solid #cbd3d9; padding: 8px; text-align: left; vertical-align: top; }
+  th { font-weight: 600; }
+  img { display: block; width: 130px; }
+  small { display: block; max-width: 170px; font-size: 13px; font-weight: 400; color: #51606d; }
+  button { font: inherit; font-weight: 600; border: 0; background: none; padding: 0; color: #264f92; text-decoration: underline; cursor: pointer; }
+  .n { font-size: 20px; font-weight: 600; }
+  .no { color: #8a4b00; background: #fbefdc; padding: 0 6px; }
+</style>
+</head>
+<body>
+<p>Made-up photos. The network does not exist yet: the score is a stand-in, the share of clearly yellow or brown pixels.
+  This shows what the steps do to a photo, not how good a network will be. Click a case to follow it on the map.</p>
+<main></main>
+<script>
+const MAP = /*MAP_DATA*/null;
+const esc = s => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;");
+const part = id => MAP.parts.find(p => p.id === id);
+const percent = x => `${Math.round(100 * x)}%`;
+const table = (version, withDoes) => {
+  const head = ["colour", "leaf", "tiles"].map(id => `<th>${esc(part(id).name)}${withDoes ? `<small>${esc(part(id).does)}</small>` : ""}</th>`).join("");
+  const rows = Object.values(MAP.routes).filter(r => MAP.results.walkthroughs[r.id]).map(r => {
+    const result = MAP.results.walkthroughs[r.id], v = result[version];
+    return `<tr><th><button data-walk="${r.id}">${r.id}</button><small>${esc(r.title)}</small></th>
+      <td><img src="${result.photo}" alt="">${result.true_share ? `<small>Sick share: ${percent(result.true_share)}</small>` : ""}</td>
+      <td><img src="${v.colour}" alt=""></td>
+      <td><img src="${v.leaf}" alt="">${v.leaf_kept == null ? "" : `<small>Keeps ${percent(v.leaf_kept)} of the leaf</small>`}</td>
+      <td><img src="${v.tiles}" alt=""><small>${v.tile_count} tiles</small></td>
+      <td>${v.score == null ? `<b>${esc(v.reason ? `Reason: ${v.reason}` : "No score and no reason")}</b>` : `<span class="n">${v.score.toFixed(2)}</span>`}
+        <small>Expected: ${esc(r.expect)}</small>${version === "now" && !result.holds ? `<small class="no">Does not hold</small>` : ""}</td></tr>`;
+  }).join("");
+  return `<table><tr><th>Case</th><th>Photo</th>${head}<th>Result</th></tr>${rows}</table>`;
+};
+document.querySelector("main").innerHTML = `<h2>The steps on the map now</h2>${table("now", true)}<h2>The steps as first drafted</h2>${table("draft", false)}`;
+document.addEventListener("click", e => { const walk = e.target.dataset.walk; if (walk) parent.postMessage({ walk, step: 0 }, "*"); });
+</script>
+</body>
+</html>

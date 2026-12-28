@@ -27,7 +27,7 @@ create a folder: `scripts/check_layout.py` fails on any folder not listed here.
 
 | Folder | Holds | Lifecycle |
 |---|---|---|
-| `project/` | `STATUS.md`, `requirements.md`, `design.md`, `roadmap.md`; `specs/` (before work), `adr/` (decisions), `findings/` (learned by doing), `research/` (gathered from outside), `issues/` (local tracker), `out-of-scope/` (rejected requests) | Committed records |
+| `project/` | `STATUS.md`, `requirements.md`, `design.md`, `roadmap.md`; `specs/` (before work), `adr/` (decisions), `findings/` (learned by doing), `research/` (gathered from outside), `walkthroughs/` (the design followed step by step), `issues/` (local tracker), `out-of-scope/` (rejected requests) | Committed records |
 | `src/`, `tests/` | Product code and its tests | Committed, tested |
 | `scripts/` | Repo tooling | Committed |
 | `plans/` | Task plans | Gitignored working state |

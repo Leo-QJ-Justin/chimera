@@ -48,6 +48,12 @@ a `run` module cannot both exist.}}
 
 ## Module table
 
+{{When `project/walkthroughs/system-map.html` exists, link to it here and
+in Data flow. The map owns the parts, their connections and the
+walkthroughs: this table then keeps only the columns the map does not
+hold (outputs contract, determinism), and Data flow keeps only the
+safeguards.}}
+
 | Module | Responsibility | Inputs | Outputs | Depends on | Determinism |
 |--------|----------------|--------|---------|------------|----------|
 | {{name}} | {{one clear purpose}} | {{shapes named in Concepts}} | {{shapes named in Concepts}} | {{modules}} | {{deterministic \| probabilistic}} |
