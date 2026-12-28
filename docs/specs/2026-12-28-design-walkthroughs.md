@@ -62,7 +62,7 @@ The rounds run one after another. One round covers all walkthroughs.
 
 | Moment | What happens |
 |---|---|
-| `/design-project`, before the PRD | First loop. Its results go into the PRD; the endings become *Done when* lines |
+| `/design-project`, before the PRD | First loop, on a rough map sketched from the brainstorm, the data brief and the approved commitments, or from the distilled documents. Its results go into the PRD; the endings become *Done when* lines |
 | `/design-project`, system design | The map is updated to the modules and walked again |
 | `designing-tasks`, before the design is presented | When a task adds or reshapes a flow, or the project has a map |
 | `finishing-a-branch`, Step 0b | Unchanged. It already updates documents that the diff made stale |
@@ -78,7 +78,7 @@ The rounds run one after another. One round covers all walkthroughs.
 | A skill of its own, loaded on demand | Text in `/design-project` | none | none |
 | One page for all projects; project-specific drawings enter as pictures | A page per project | Two projects need the same new drawing | the per-project copies |
 | Mockups allowed without `frontend/` | Keep the limit | none | design-aids PT3 condition |
-| Word ceilings raised by about 35 to 70 words in four places | Cut other text first | The next compression pass | none |
+| Word ceilings raised by about 35 to 120 words in four places | Cut other text first | The next compression pass | none |
 
 ## What the build checks, and what it cannot
 

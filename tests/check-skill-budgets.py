@@ -73,7 +73,7 @@ FILE_BUDGETS = {
     "skills/creating-skills/writing-for-agents.md": 1500,
     # Entry points: user-invoked only (disable-model-invocation), so they load
     # on the /command and never sit in a bundle.
-    "skills/design-project/SKILL.md": 2720,
+    "skills/design-project/SKILL.md": 2770,
     "skills/start-task/SKILL.md": 1100,  # v1.14 rows 24, 25: wizard offer, Session boundaries table
     # retrospect (v1.14 row 23): the project path table and overlap on both paths, ~410 words.
     "skills/retrospect/SKILL.md": 800,
@@ -210,7 +210,7 @@ FILE_BUDGETS = {
 # v1.15 added 25 to each for the /optimize routing row.
 #
 # v1.17 raised four (build 5987 -> 6025, tabular-eda 8343 -> 8380,
-# designing-tasks 1405 -> 1440, design-project 2650 -> 2720) for the
+# designing-tasks 1405 -> 1440, design-project 2650 -> 2770) for the
 # pointers to walking-through-designs. The procedure loads only when a
 # design has several parts, users or changing data.
 WORKFLOW_BUDGETS = {

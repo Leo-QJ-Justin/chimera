@@ -76,7 +76,9 @@ Phase 1b BIND             (Ch. 8) convert evidence into commitments,
    ↓
 Phase 1c walkthroughs     (v1.17) when the idea has several parts,
    people who act, or changing data → walking-through-designs, before
-   the PRD: one example through system, user and data → findings logged
+   the PRD: a rough map (people, steps, screens; no modules) sketched
+   from the brainstorm, brief and commitments, or the distilled corpus →
+   one example through system, user and data → findings logged
    → fixed when an agreed requirement settles it, else asked with a
    recommendation → every walkthrough again, until a full round with
    harder examples finds nothing new → partner walks it → endings feed

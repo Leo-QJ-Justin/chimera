@@ -134,8 +134,12 @@ them.
 
 First, when the idea has several parts, people who act on it, or data
 that changes on the way, run chimera:walking-through-designs on one real
-example. Its fixes and answered questions go into the PRD; each
-walkthrough's ending is a candidate *Done when*.
+example. Sketch the map from the Phase 1 brainstorm, the Phase 1a brief
+and the approved commitments; in distill mode, from the corpus. Keep it
+rough: people, main steps and simple screens, no modules, which Phase 3
+designs. Little is agreed yet, so expect more questions than fixes. Its
+fixes and answered questions go into the PRD; each walkthrough's ending
+is a candidate *Done when*.
 
 Fill the type-matched PRD template into `project/requirements.md`, written against
 the Phase 1a brief and the Phase 1b commitments:
