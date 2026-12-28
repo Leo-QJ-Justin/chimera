@@ -7,18 +7,21 @@ follows [SemVer](https://semver.org/).
 ## [Unreleased]
 
 ### Added
-- **`walking-through-designs` skill:** draw a design as three views (a
-  system map, a clickable mockup, a table of what each person can do at
-  every stage) that take turns. What one shows changes the others; the
-  agent fixes what agreed requirements settle, asks about the rest, and
-  goes on until no view shows anything new. `/design-project` runs it before
-  the PRD and again at system design; `designing-tasks` runs it when a
-  task adds or reshapes a flow. Walked in `change-72`.
-- **`skeletons/design-walkthrough/`:** the page behind it. One YAML map,
-  one optional mockup, an actor table built from the map, and a build that refuses broken references, dead
-  ends, values used before they are set, and a mockup whose buttons
-  differ from the actions the map allows. Checked by
-  `tests/test-design-walkthrough.py`.
+- **`walking-through-designs` skill:** draw a design as several views on
+  one page (always a system map; a clickable mockup, a table of what each
+  person can do at every stage, or a drawing of the data where the design
+  needs it) that take turns. What one shows changes the others; the agent
+  fixes what agreed requirements settle, asks about the rest, and goes on
+  until no view shows anything new. `/design-project` runs it before the
+  PRD and again at system design; `designing-tasks` runs it when a task
+  adds or reshapes a flow. Walked in `change-72`.
+- **`skeletons/design-walkthrough/`:** the page behind it. One YAML map
+  feeds every tab, and a project adds tabs of its own in any form. The
+  build refuses broken references, dead ends, values used before they are
+  set, and a mockup whose buttons differ from the actions the map allows;
+  it lists each trial result that is not what a walkthrough expects. Two
+  made-up examples: a loan desk people use and a photo pipeline. Checked
+  by `tests/test-design-walkthrough.py`.
 
 ### Changed
 - **Mockups during discovery:** design-aids and `/wayfinding` no longer

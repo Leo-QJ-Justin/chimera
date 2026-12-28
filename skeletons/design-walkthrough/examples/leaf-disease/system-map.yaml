@@ -1,0 +1,239 @@
+# The design, in one file. ../../build.py checks it and writes system-map.html.
+# This is a made-up example for a pipeline that no person clicks through:
+# farms upload leaf photos, and every night each photo gets a disease score.
+# ../equipment-loans is the example for a design that people use.
+#
+# It has no mockup, no stages and no actor table. Its own tabs, photos.html and
+# farms.html, show what the steps do to photos. try_steps.py runs the steps on
+# made-up photos and writes results.json; each `expect` below is compared with it.
+
+title: Leaf disease scores
+example: One spotted leaf, photographed by different cameras.
+results: results.json
+
+tabs:
+  - {name: Photos, file: photos.html}
+  - {name: Training farms, file: farms.html}
+
+bands:
+  - {row: 0, label: "Nightly, per photo"}
+  - {row: 1, label: Kept}
+  - {row: 2, label: "Training, once"}
+
+parts:
+  - {id: farm, name: Farms, cell: [0, 0], kind: external, status: given, does: Upload photos from any camera.}
+  - {id: load, name: Load photos, cell: [1, 0], starts: every night, does: Opens each new photo. One bad file does not stop the rest.}
+  - {id: colour, name: Fix colour, cell: [2, 0], status: open, does: Corrects each colour from a dark and a light card in the photo.}
+  - {id: leaf, name: Find the leaf, cell: [3, 0], status: open, does: "Outlines the whole leaf, sick parts too."}
+  - {id: tiles, name: Cut tiles, cell: [4, 0], does: "Brings the leaf to one size, then cuts tiles of 64 by 64 pixels."}
+  - {id: score, name: Score tiles, cell: [5, 0], status: open, does: "Scores each tile with the network and averages them, weighted by leaf area."}
+  - {id: rows, name: Result rows, cell: [3, 1], kind: store, does: "One row per photo: photo id, farm, and a score or a reason."}
+  - {id: labelled, name: Labelled photos, cell: [0, 2], kind: store, status: open, does: "One row per photo: farm, and the sick share of the leaf."}
+  - {id: split, name: Split by farm, cell: [1, 2], does: Puts each farm whole into one of three groups.}
+  - {id: prepare, name: Prepare photos, cell: [2, 2], does: "Runs the nightly steps: fix colour, find the leaf, cut tiles."}
+  - {id: fit, name: Fit networks, cell: [3, 2], does: Learns from the fitting farms.}
+  - {id: choose, name: Choose settings, cell: [4, 2], does: Picks one network on the choosing farm.}
+  - {id: report, name: Test once, cell: [5, 2], does: Measures the final network on the test farm.}
+
+connections: # arrows follow the data
+  - {id: c-photo, from: farm, to: load, carries: photos}
+  - {id: c-pixels, from: load, to: colour, carries: pixels}
+  - {id: c-fixed, from: colour, to: leaf, carries: fixed pixels}
+  - {id: c-outline, from: leaf, to: tiles, carries: leaf outline}
+  - {id: c-tiles, from: tiles, to: score, carries: tiles}
+  - {id: c-score, from: score, to: rows, carries: score}
+  - {id: c-broken, from: load, to: rows, carries: "reason: file cannot be opened"}
+  - {id: c-nocard, from: colour, to: rows, carries: "reason: card not readable"}
+  - {id: c-noleaf, from: leaf, to: rows, carries: "reason: no leaf, or too small"}
+  - {id: c-labelled, from: labelled, to: split, carries: photos and labels}
+  - {id: c-groups, from: split, to: prepare, carries: three groups of farms}
+  - {id: c-fit, from: prepare, to: fit, carries: fitting tiles}
+  - {id: c-choose, from: prepare, to: choose, carries: choosing tiles}
+  - {id: c-test, from: prepare, to: report, carries: test tiles}
+  - {id: c-networks, from: fit, to: choose, carries: networks}
+  - {id: c-final, from: choose, to: report, carries: final network}
+  - {id: c-use, from: choose, to: score, carries: final network}
+
+walkthroughs: # P1 to P10 are the photos that try_steps.py draws
+  - id: P1
+    title: Spotted leaf, plain camera
+    expect: a score near the sick share of the leaf
+    steps:
+      - id: photo
+        at: c-photo
+        text: A farm uploads the photo.
+        asks: What is different about this photo?
+        answer: Nothing
+      - {id: open, at: c-pixels, text: The file opens., asks: "Does the file open?", answer: "Yes"}
+      - {id: colour, at: colour, text: The card gives the true dark and light.}
+      - {at: c-fixed, text: The corrected photo goes on.}
+      - {id: outline, at: leaf, text: "The whole leaf is kept, spots too."}
+      - {at: c-outline, text: The outline goes on.}
+      - {id: size, at: tiles, text: The leaf is brought to one size and all of it is cut into tiles.}
+      - {at: c-tiles, text: The tiles go to the network.}
+      - {at: c-score, text: One score is saved.}
+    end: One row with a score
+  - id: P2
+    title: The same leaf, a warm and darker camera
+    from: P1#photo
+    answer: A colour cast
+    expect: the same score as P1
+    steps:
+      - {at: c-pixels, text: The photo opens.}
+      - {at: colour, text: The card takes the cast away.}
+    rejoin: P1#outline
+  - id: P3
+    title: The same leaf, flat light and one glare pixel
+    from: P1#photo
+    answer: Flat light and glare
+    expect: the same score as P1
+    steps:
+      - {at: c-pixels, text: The photo opens.}
+      - {at: colour, text: The card decides. One very bright pixel changes nothing.}
+    rejoin: P1#outline
+  - id: P4
+    title: The same leaf, twice the pixels
+    from: P1#photo
+    answer: More pixels
+    expect: the same score as P1
+    steps:
+      - {at: c-pixels, text: The photo opens.}
+      - {at: c-fixed, text: The corrected photo goes on.}
+      - {at: c-outline, text: The outline has twice the pixels across.}
+    rejoin: P1#size
+  - id: P5
+    title: Mostly yellow leaf
+    from: P1#photo
+    answer: Yellow
+    expect: a high score
+    steps:
+      - {at: c-pixels, text: The photo opens.}
+      - {at: c-fixed, text: The corrected photo goes on.}
+      - {at: leaf, text: Yellow is still leaf.}
+      - {at: c-outline, text: The outline goes on.}
+    rejoin: P1#size
+  - id: P6
+    title: Mostly brown leaf
+    from: P1#photo
+    answer: Brown
+    expect: a high score
+    steps:
+      - {at: c-pixels, text: The photo opens.}
+      - {at: c-fixed, text: The corrected photo goes on.}
+      - {at: leaf, text: Brown is still leaf.}
+      - {at: c-outline, text: The outline goes on.}
+    rejoin: P1#size
+  - id: P7
+    title: The leaf is far away
+    from: P1#photo
+    answer: A very small leaf
+    expect: a reason
+    steps:
+      - {at: c-pixels, text: The photo opens.}
+      - {at: c-fixed, text: The corrected photo goes on.}
+      - {at: c-noleaf, text: The leaf has too few pixels to judge.}
+    end: One row with the reason
+  - id: P8
+    title: Soil, no leaf
+    from: P1#photo
+    answer: No leaf
+    expect: a reason
+    steps:
+      - {at: c-pixels, text: The photo opens.}
+      - {at: c-fixed, text: The corrected photo goes on.}
+      - {at: c-noleaf, text: There is nothing to outline.}
+    end: One row with the reason
+  - id: P9
+    title: Black photo
+    from: P1#photo
+    answer: Black
+    expect: a reason
+    steps:
+      - {at: c-pixels, text: The photo opens.}
+      - {at: c-nocard, text: The card cannot be read.}
+    end: One row with the reason
+  - id: P10
+    title: The same leaf on green weeds
+    from: P1#photo
+    answer: A green background
+    expect: the same score as P1
+    steps:
+      - {at: c-pixels, text: The photo opens.}
+      - {at: c-fixed, text: The corrected photo goes on.}
+      - {at: leaf, text: The background is as green as the leaf.}
+      - {at: c-outline, text: The outline goes on.}
+    rejoin: P1#size
+  - id: P11
+    title: The file is broken
+    from: P1#open
+    answer: "No"
+    steps:
+      - {at: c-broken, text: The reason is saved and the next photo starts.}
+    end: One row with the reason
+  - id: T1
+    title: Training
+    steps:
+      - {at: c-labelled, text: The labelled photos are read.}
+      - {at: split, text: "Four farms go to fitting, one to choosing and one to the test."}
+      - {at: c-groups, text: The groups stay apart from here on.}
+      - {at: c-fit, text: The fitting farms' tiles train several networks.}
+      - {at: c-choose, text: The choosing farm's tiles compare them.}
+      - {at: c-networks, text: The networks arrive.}
+      - {at: c-final, text: One is chosen.}
+      - {at: c-test, text: The test farm is used for the first and only time.}
+      - {at: c-use, text: The same network runs every night.}
+    end: The test result comes from a farm that chose nothing
+
+findings:
+  - id: L1
+    seen_in: Photos
+    flaw: "\"Greener than the average pixel\" cut the sick spots off the leaf. A mostly brown leaf got no score at all."
+    status: fixed
+    basis: "Agreed requirement: every photo gets a score, or a reason."
+    change: The step now outlines the whole leaf. How it does that is L6.
+    touched: [leaf, P1, P6]
+  - id: L2
+    seen_in: Photos
+    flaw: The two ends of the leaf fell in no tile, and a camera with more pixels gave five times as many tiles.
+    status: fixed
+    basis: "Agreed requirement: the same leaf scores the same whatever camera took it."
+    change: The leaf is brought to one size first, and the tiles cover all of it.
+    touched: [tiles, P1, P4]
+  - id: L3
+    seen_in: map
+    flaw: No arrow took a reason to the result rows. A photo without a leaf vanished.
+    status: fixed
+    basis: "Agreed requirement: every photo gets a score, or a reason."
+    change: Three arrows carry a reason, one from each step that can fail.
+    touched: [c-broken, c-nocard, c-noleaf]
+  - id: L4
+    seen_in: Training farms
+    flaw: Shuffled tiles put every farm in training and in the test, and the test tiles also chose the settings.
+    status: fixed
+    basis: "Agreed requirement: the test farms never fit or choose anything."
+    change: Farms are split whole into three groups. The third is used once.
+    touched: [split, choose, report, T1]
+  - id: L5
+    seen_in: Photos
+    flaw: Stretching the brightness left the colour of the camera in the photo, so one leaf got two scores.
+    status: asked
+    recommend: "Farms hold a small dark and light card beside the leaf. It is drawn that way here. The labelled photos need the card too."
+    touched: [colour, prepare, P2, P3]
+  - id: L6
+    seen_in: Photos
+    flaw: On green weeds the trial finds only the sick spots and gives a very high score, without a warning.
+    status: asked
+    recommend: Train a small outliner on hand-drawn outlines, with yellow and brown leaves and weeds among them.
+    touched: [leaf, P10]
+  - id: L7
+    seen_in: map
+    flaw: Nothing says if the score is the sick share of the leaf or the chance that the leaf is sick. The two need different averages.
+    status: asked
+    recommend: The sick share, averaged by leaf area.
+    touched: [score]
+  - id: L8
+    seen_in: map
+    flaw: The labelled photos show green leaves only. The network would never have seen a yellow or a brown one.
+    status: asked
+    recommend: Collect labelled yellow and brown leaves before training.
+    touched: [labelled]

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Training farms</title>
+<!-- A tab of system-map.html. build.py's page puts the map in the MAP_DATA slot. -->
+<style>
+  body { margin: 0; padding: 16px; font: 15px/1.5 system-ui, sans-serif; color: #17212b; background: #fff; }
+  h2 { font-size: 17px; margin: 22px 0 6px; }
+  table { border-collapse: collapse; }
+  th, td { border: 1px solid #cbd3d9; padding: 8px 12px; text-align: left; }
+  i { display: inline-block; width: 13px; height: 13px; margin: 1px; background: #b9c6cf; }
+  i.test { background: #b0185e; }
+  i.choose { background: #e0a030; }
+  .photo { display: inline-block; margin-right: 12px; white-space: nowrap; }
+</style>
+</head>
+<body>
+<p>Six made-up farms, five photos each, eight tiles per photo. One square is one tile:
+  <i></i> used to fit, <i class="choose"></i> used to choose, <i class="test"></i> used for the test.</p>
+<main></main>
+<script>
+const MAP = /*MAP_DATA*/null;
+const table = farms => `<table>${farms.map((photos, n) => {
+  const groups = new Set(photos.flat());
+  return `<tr><th>Farm ${n + 1}</th><td>${photos.map(tiles => `<span class="photo">${tiles.map(g => `<i class="${g}"></i>`).join("")}</span>`).join("")}</td>
+    <td>${groups.size > 1 ? `In ${groups.size} groups` : "In one group"}</td></tr>`;
+}).join("")}</table>`;
+document.querySelector("main").innerHTML = `<h2>Now: each farm stays whole</h2>${table(MAP.results.farms.now)}
+  <h2>As first drafted: tiles shuffled, and the test tiles also chose the settings</h2>${table(MAP.results.farms.draft)}`;
+</script>
+</body>
+</html>

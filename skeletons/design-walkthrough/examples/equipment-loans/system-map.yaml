@@ -1,13 +1,13 @@
 # The design, in one file. build.py checks it and writes system-map.html.
-# This is a made-up example: a desk that lends equipment. Replace it with
-# your own system and keep the same keys.
+# This is a made-up example for a design that people use: a desk that lends
+# equipment. ../leaf-disease is the example for a pipeline.
 #
 # Three views show this one design: the map, the mockup (mockup.html) and the
 # actor table. They take turns: what one shows changes the others.
 #
-# One example runs through everything. Each step may show three perspectives
-# on it: `text` and `sets` (system), `user` (what a person sees and can do)
-# and `data` (what the data looks like).
+# A step may show three perspectives on it: `text` and `sets` (system), `user`
+# (what a person sees and can do) and `data` (what the data looks like). A
+# part or connection without a `status` is proposed.
 
 title: Equipment loans
 example: Maya asks to borrow the projector from 5 to 6 November.
@@ -59,26 +59,18 @@ parts:
   - id: reader
     name: Request reader
     cell: [1, 0]
-    kind: part
-    status: proposed
     does: Takes the item and the dates out of the borrower's own words. Says so when it is not sure.
   - id: checker
     name: Availability check
     cell: [2, 0]
-    kind: part
-    status: proposed
     does: Compares the dates with the loan calendar and saves the request.
   - id: inbox
     name: Desk inbox
     cell: [3, 0]
-    kind: part
-    status: proposed
     does: Shows staff the requests that wait for them and carries out each decision.
   - id: notices
     name: Notice sender
     cell: [4, 0]
-    kind: part
-    status: proposed
     does: Emails the borrower every outcome and offer.
   - id: staff
     name: Desk staff
@@ -96,35 +88,32 @@ parts:
     name: Requests
     cell: [3, 1]
     kind: store
-    status: proposed
     does: One row per request, with its state.
   - id: reminder
     name: Reminder job
     cell: [4, 2]
-    kind: part
-    status: proposed
     starts: every morning at 08:00
     does: Finds requests that have waited for staff for more than a day.
     # Once code exists, list its files here and build.py checks that they exist:
     # code: [src/loans/reminder.py]
 
 connections: # arrows follow the data
-  - {id: c-ask, from: borrower, to: reader, carries: request in plain words, status: proposed}
-  - {id: c-facts, from: reader, to: checker, carries: "item, from, to", status: proposed}
-  - {id: c-unsure, from: reader, to: inbox, carries: wording it cannot read, status: proposed}
+  - {id: c-ask, from: borrower, to: reader, carries: request in plain words}
+  - {id: c-facts, from: reader, to: checker, carries: "item, from, to"}
+  - {id: c-unsure, from: reader, to: inbox, carries: wording it cannot read}
   - {id: c-booked, from: calendar, to: checker, carries: days already lent, status: open}
-  - {id: c-save, from: checker, to: requests, carries: new request, status: proposed}
-  - {id: c-checked, from: checker, to: inbox, carries: request to decide, status: proposed}
-  - {id: c-fixed, from: inbox, to: checker, carries: corrected or offered dates, status: proposed}
-  - {id: c-show, from: inbox, to: staff, carries: request on screen, status: proposed}
-  - {id: c-decide, from: staff, to: inbox, carries: decision, status: proposed}
-  - {id: c-state, from: inbox, to: requests, carries: new state, status: proposed}
+  - {id: c-save, from: checker, to: requests, carries: new request}
+  - {id: c-checked, from: checker, to: inbox, carries: request to decide}
+  - {id: c-fixed, from: inbox, to: checker, carries: corrected or offered dates}
+  - {id: c-show, from: inbox, to: staff, carries: request on screen}
+  - {id: c-decide, from: staff, to: inbox, carries: decision}
+  - {id: c-state, from: inbox, to: requests, carries: new state}
   - {id: c-book, from: inbox, to: calendar, carries: "days lent, held or free again", status: open}
-  - {id: c-tell, from: inbox, to: notices, carries: outcome or offer, status: proposed}
-  - {id: c-email, from: notices, to: borrower, carries: email, status: proposed}
-  - {id: c-reply, from: borrower, to: inbox, carries: answer or withdrawal, status: proposed}
-  - {id: c-waiting, from: requests, to: reminder, carries: requests over a day old, status: proposed}
-  - {id: c-remind, from: reminder, to: inbox, carries: reminder, status: proposed}
+  - {id: c-tell, from: inbox, to: notices, carries: outcome or offer}
+  - {id: c-email, from: notices, to: borrower, carries: email}
+  - {id: c-reply, from: borrower, to: inbox, carries: answer or withdrawal}
+  - {id: c-waiting, from: requests, to: reminder, carries: requests over a day old}
+  - {id: c-remind, from: reminder, to: inbox, carries: reminder}
 
 decisions:
   - id: D1

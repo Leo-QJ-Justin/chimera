@@ -5,8 +5,8 @@
 # ///
 """Checks for skeletons/design-walkthrough.
 
-The shipped example must build and be current, and each check in build.py
-must still refuse the one flaw it exists for. Every case copies the
+Both shipped examples must build and be current, and each check in build.py
+must still refuse the one flaw it exists for. Every case copies an
 example, plants one flaw and reads the message.
 
 Run: uv run tests/test-design-walkthrough.py
@@ -19,6 +19,7 @@ import sys
 import tempfile
 
 SKELETON = pathlib.Path(__file__).resolve().parent.parent / "skeletons" / "design-walkthrough"
+LOANS, LEAVES = SKELETON / "examples" / "equipment-loans", SKELETON / "examples" / "leaf-disease"
 sys.dont_write_bytecode = True
 spec = importlib.util.spec_from_file_location("walkthrough_build", SKELETON / "build.py")
 builder = importlib.util.module_from_spec(spec)
@@ -27,7 +28,7 @@ failures = []
 
 # name, file, text to replace, replacement, words the message must contain
 FLAWS = [
-    ("misspelled key", "system-map.yaml", "carries: decision,", "carry: decision,", "unknown key 'carry'"),
+    ("misspelled key", "system-map.yaml", "carries: decision}", "carry: decision}", "unknown key 'carry'"),
     ("value cut by a comment", "system-map.yaml", "text: Maya accepts.", "text: Maya #1 accepts.", "cuts the value short"),
     ("value that YAML turns into true", "system-map.yaml", "answer: \"Yes\"", "answer: Yes", "becomes true or false"),
     ("connection to a missing part", "system-map.yaml", "{id: c-reply, from: borrower", "{id: c-reply, from: nobody", "'nobody' is not a part"),
@@ -45,6 +46,14 @@ FLAWS = [
     ("mockup without the button", "mockup.html", 'data-action="Decline"', 'data-old="Decline"', "the mockup screen offers"),
     ("mockup without the screen", "mockup.html", 'data-screen="offer"', 'data-screen="other"', "is not in mockup.html"),
 ]
+PIPELINE_FLAWS = [
+    ("tab without its file", "system-map.yaml", "file: farms.html", "file: gone.html", "'gone.html' does not exist"),
+    ("trial that was never run", "system-map.yaml", "results: results.json", "results: gone.json", "run the script that writes it"),
+    ("expectation without a results file", "system-map.yaml", "results: results.json\n", "", "`expect` needs a `results` file"),
+    ("expectation without a result", "results.json", '"holds": true', '"held": true', "walkthrough P1: `expect` has no result"),
+    ("result for a case that is gone", "results.json", '"P10":', '"P99":', "'P99' is not a walkthrough"),
+    ("text cut by a comma", "system-map.yaml", 'text: "The whole leaf is kept, spots too."', "text: The whole leaf is kept, spots too.", "quote a value that holds a comma"),
+]
 
 
 def check(ok: bool, message: str) -> None:
@@ -53,15 +62,15 @@ def check(ok: bool, message: str) -> None:
         failures.append(message)
 
 
-def outcome(changes: list[tuple[str, str, str]]) -> tuple[str, list[str]]:
-    """Build a changed copy of the example.
+def outcome(changes: list[tuple[str, str, str]], example: pathlib.Path = LOANS) -> tuple[str, list[str]]:
+    """Build a changed copy of an example.
 
     Returns:
         The error text, empty when it built, and what the build says is left.
     """
     with tempfile.TemporaryDirectory() as folder:
         copy = pathlib.Path(folder) / "walkthroughs"
-        shutil.copytree(SKELETON, copy)
+        shutil.copytree(example, copy)
         for name, old, new in changes:
             text = (copy / name).read_text(encoding="utf-8")
             if old not in text:
@@ -73,14 +82,19 @@ def outcome(changes: list[tuple[str, str, str]]) -> tuple[str, list[str]]:
             return str(error), []
 
 
-page, left, _ = builder.build(SKELETON)
-check(page == (SKELETON / "system-map.html").read_text(encoding="utf-8"), "the shipped page matches its sources")
-check(left == ["finding G6 waits for an answer"], f"the example shows an open loop {left}")
-check("http://" not in page and "https://" not in page, "the page loads nothing from outside")
+OPEN = {LOANS: ["finding G6 waits for an answer"],
+        LEAVES: ["walkthrough P10: expected 'the same score as P1', the trial gave 'a score of 1.00'",
+                 *(f"finding {f} waits for an answer" for f in ("L5", "L6", "L7", "L8"))]}
+for example, still_open in OPEN.items():
+    page, left, _ = builder.build(example)
+    check(page == (example / "system-map.html").read_text(encoding="utf-8"), f"{example.name}: the shipped page matches its sources")
+    check(left == still_open, f"{example.name}: what is still open is listed {left}")
+    check("http://" not in page and "https://" not in page, f"{example.name}: the page loads nothing from outside")
 
-for name, file, old, new, expected in FLAWS:
-    message, _ = outcome([(file, old, new)])
-    check(expected in message, f"refuses: {name}" + ("" if expected in message else f"; got {message!r}"))
+for example, flaws in ((LOANS, FLAWS), (LEAVES, PIPELINE_FLAWS)):
+    for name, file, old, new, expected in flaws:
+        message, _ = outcome([(file, old, new)], example)
+        check(expected in message, f"refuses: {name}" + ("" if expected in message else f"; got {message!r}"))
 
 answered = ("system-map.yaml", "    status: asked\n    recommend: Close the request after three days, free the days and tell her.",
             "    status: answered\n    answer: Agreed\n    change: W3 closes after three days.")
@@ -93,31 +107,25 @@ check(any("what staff can do while a case is Offered" in item for item in left),
 message, left = outcome([("mockup.html", "<div id=\"then\"", '<section data-screen="extra" data-role="Borrower"></section>\n  <div id="then"')])
 check(any("'extra' is on no walkthrough" in item for item in left), "a screen the map does not know is reported")
 
-# A straight pipeline: no records, states, actor rows or mockup.
+# The least a map needs: parts, connections and one walkthrough.
 with tempfile.TemporaryDirectory() as folder:
     copy = pathlib.Path(folder)
-    shutil.copy(SKELETON / "page.html", copy)
     (copy / "system-map.yaml").write_text("""
 title: Nightly scores
-example: One night
-lanes: [{id: job, label: Job, cols: [0, 1]}]
-bands: [{row: 0, label: Per night}]
 parts:
-  - {id: load, name: Load, cell: [0, 0], kind: part, status: proposed, does: Reads the files.}
-  - {id: score, name: Score, cell: [1, 0], kind: part, status: proposed, does: Scores each row.}
-connections: [{id: c-rows, from: load, to: score, carries: rows, status: proposed}]
-decisions: []
+  - {id: load, name: Load, cell: [0, 0], does: Reads the files.}
+  - {id: score, name: Score, cell: [1, 0], does: Scores each row.}
+connections: [{id: c-rows, from: load, to: score, carries: rows}]
 walkthroughs:
   - id: W1
     title: A normal night
     steps: [{at: c-rows, text: The rows go to scoring.}]
     end: Scored
-findings: []
 """, encoding="utf-8")
     try:
-        check(builder.build(copy)[1] == [], "a design without states, values or screens builds")
+        check(builder.build(copy)[1] == [], "a map with only parts, connections and a walkthrough builds")
     except ValueError as error:
-        check(False, f"a design without states, values or screens builds: {error}")
+        check(False, f"a map with only parts, connections and a walkthrough builds: {error}")
 
 if failures:
     sys.exit(f"{len(failures)} failed")

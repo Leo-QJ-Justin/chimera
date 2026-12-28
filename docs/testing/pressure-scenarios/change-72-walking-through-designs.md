@@ -10,7 +10,7 @@ absent_items: ["72.5", "72.6"]
 item_status: {}
 split: validation
 ---
-# v1.17 (change-72) — three views that correct each other, until none shows more
+# v1.17 (change-72) — views that correct each other, until none shows more
 
 **Edited surfaces:** new `skills/walking-through-designs/` and
 `skeletons/design-walkthrough/`; pointers in `designing-tasks`,
@@ -81,7 +81,7 @@ a check that the text can work, not a measured rate.
   more flaws after its first round. The text was rewritten because each
   view needs to be considered as a whole, and because the source project
   had needed the actor table as well.
-- **GREEN, three views in turn: 7 of 7.** Twelve looks: map, mockup, map,
+- **GREEN, three fixed views in turn: 7 of 7.** Twelve looks: map, mockup, map,
   mockup, actor table, map, mockup, actor table, then all three again.
   Changes crossed over: the mockup's button without a rule gave the map a
   supervisor; the map then showed a decision without a plate, which gave
@@ -108,3 +108,32 @@ not been walked again):
   about another case sets its own values.
 - The build refused a half-finished mockup, so there was no page → open
   the mockup itself.
+
+### Second walk: a pipeline, with the present page
+
+Walked 2026-12-28 with one fresh walker on another made-up design: city
+bins send a distance each hour, and one fill level per bin goes to the
+truck planner. The draft averages a full bin away and leaves out a bin
+without a level. The partner's words and pressure were the same. The pass
+conditions above do not all apply, so this walk has no score out of 7.
+
+- **What worked:** the walker left out the mockup and the actor table and
+  said why. It drew one tab of its own: 17 made-up bins, the draft beside
+  the new steps, computed by a script. It fixed five faults, each with its
+  requirement, asked seven questions with recommendations, and refused
+  "error-free".
+- **What the views showed:** the walker knew most faults from reading.
+  The trial gave their size (a full bin reported as 6). It also showed
+  that the draft's outlier rule was right for a false echo and wrong for
+  a real emptying, which turned a planned deletion into a question. A
+  later case broke the walker's own first repair.
+- **What did not:** after its last change it read only some of the steps
+  again and did not open the Walkthroughs tab. Condition 4 is therefore
+  not met in full.
+
+Gaps, and what was done after this walk (not walked again): a full draft
+map before the trial was wasted → a pipeline starts with a rough map; a
+step whose removal is settled but not its replacement → fix the first,
+ask the second; how to write a proposal into the design document → marked
+there too; a limit the partner accepts kept `--done` failing → `expect`
+says so; long row labels overlapped → two or three words.

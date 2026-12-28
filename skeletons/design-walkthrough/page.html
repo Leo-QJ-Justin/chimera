@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>System map</title>
 <!-- The renderer for system-map.html. build.py puts the checked map in the MAP_DATA slot. This file holds no project
-     content: change system-map.yaml, and give a step a `data.picture` where a project needs its own drawing. -->
+     content: change system-map.yaml, and add a file under `tabs` where a project needs its own drawing. Each tab file
+     gets the map in the same slot, and opens a walkthrough here with parent.postMessage({walk: "W1", step: 0}, "*"). -->
 <style>
   :root {
     color-scheme: light;
@@ -24,12 +25,14 @@
   p { margin: 4px 0 8px; }
   .muted { color: var(--ink2); }
   .small { font-size: 13px; }
-  .tabs { display: flex; gap: 4px; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 4px; }
+  #own { display: contents; }
   .tabs button { border: 0; background: none; padding: 8px 12px; border-radius: 6px; }
   .tabs button[aria-selected=true] { background: var(--ink); color: #fff; }
   .state { margin-left: auto; font-size: 13px; }
   main { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 14px; padding: 14px 20px; align-items: start; }
   main.walk { grid-template-columns: 300px minmax(0, 1fr); }
+  main.full { grid-template-columns: minmax(0, 1fr); }
   main.wide { grid-template-columns: minmax(0, 1fr); max-width: 1000px; margin: 0 auto; }
   .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; min-width: 0; }
   .mapbox { overflow-x: auto; padding: 8px; }
@@ -60,7 +63,7 @@
   .nav { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 10px; }
   .nav button { border: 1px solid var(--line); background: #fff; border-radius: 7px; padding: 7px 14px; }
   .nav button:disabled { color: #9aa5ae; cursor: default; }
-  .three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
+  .three { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-top: 12px; }
   .view { border-top: 4px solid; }
   .view.system { border-top-color: var(--system); } .view.user { border-top-color: var(--user); } .view.data { border-top-color: var(--data); }
   .view > h2 { font-size: 15px; }
@@ -96,6 +99,7 @@
     <button role="tab" data-tab="map">Map</button>
     <button role="tab" data-tab="mockup">Mockup</button>
     <button role="tab" data-tab="actors">Actors</button>
+    <span id="own"></span>
     <button role="tab" data-tab="walk">Walkthroughs</button>
     <button role="tab" data-tab="questions">Questions</button>
   </div>
@@ -216,7 +220,7 @@ function decisionHtml(d) {
 function details() {
   const p = parts[state.sel], c = conns[state.sel];
   if (c) return `<h2>${esc(place(c.id))}</h2>${tag(c.status)}<p>Carries: ${esc(c.carries)}</p><h3>Walkthroughs that use it</h3>${walkList(Object.values(routes).filter(r => r.steps.some(s => s.at === c.id)))}`;
-  if (!p) return `<h2>How the parts fit together</h2><p>Look the whole map over before you follow one case. Click a part to see what a change to it reaches. Columns show who owns a part. Rows show how often it runs or how long it lasts. A dashed outline is not decided.</p>${MAP.decisions.map(decisionHtml).join("")}`;
+  if (!p) return `<h2>How the parts fit together</h2><p>Look the whole map over before you follow one case. Click a part to see what a change to it reaches. ${MAP.lanes.some(l => l.label) ? "Columns show who owns a part. " : ""}${MAP.bands.some(b => b.label) ? "Rows show how often it runs or how long it lasts. " : ""}A dashed outline is not decided.</p>${MAP.decisions.map(decisionHtml).join("")}`;
   const line = (e, other) => `<li>${go("sel", other, parts[other].name)}: ${esc(e.carries)}</li>`;
   const ins = MAP.connections.filter(e => e.to === p.id), outs = MAP.connections.filter(e => e.from === p.id);
   const list = items => items.length ? `<ul>${items.join("")}</ul>` : `<p class="muted">Nothing.</p>`;
@@ -246,6 +250,13 @@ function mockupTab() {
   return `<iframe title="Mockup" sandbox="allow-scripts"></iframe><aside class="card"><h2>What people see and do</h2><p>Use the mockup as one person at a time. If something is missing or makes no sense, the map probably has to change too.</p>${list}</aside>`;
 }
 
+// ---------- a project's own tab: its file, with the map put in the same slot as here
+function ownPage(tab) {
+  const { tabs, mockup, ...facts } = MAP;
+  const json = JSON.stringify(facts).replace(/</g, "\\u003c");
+  return tab.html.replace("/*MAP_DATA*/null", () => json);
+}
+
 // ---------- the Actors tab: every state against every person, so that a gap is an empty row
 function actorTab() {
   const rows = MAP.states.values.map(st => {
@@ -271,8 +282,11 @@ function rail() {
       ${others.length ? `<div class="branch">${esc(s.asks)} Here: <b>${esc(s.answer)}</b>.${others.map(b => `<br>${go("walk", b.id, `${b.answer} (${b.id})`)}`).join("")}</div>` : ""}</li>`;
   }).join("");
   const end = r.rejoin ? `Continues in ${go("walk", r.rejoin.id, r.rejoin.id)} at step ${r.rejoin.index + 1}.` : `Ends: ${esc(r.end)}.`;
-  return `<div class="card"><div class="picks">${picks}</div><h3>Steps in ${esc(r.id)}</h3><p class="small muted"><span class="dots" style="float:none"><span class="user">●</span></span> a person sees something, <span class="dots" style="float:none"><span class="data">●</span></span> data to look at</p><ol class="steps">${steps}</ol><p class="small">${end}</p></div>`;
+  const got = MAP.results.walkthroughs?.[r.id];
+  const trial = r.expect ? `<p class="small">Expected: ${esc(r.expect)}. The trial gave: ${esc(got.got)}. ${got.holds ? tag("holds") : `<span class="tag open">does not hold</span>`}</p>` : "";
+  return `<div class="card"><div class="picks">${picks}</div><h3>Steps in ${esc(r.id)}</h3><p class="small muted">${anywhere("user") ? `<span class="dots" style="float:none"><span class="user">●</span></span> a person sees something ` : ""}${anywhere("data") ? `<span class="dots" style="float:none"><span class="data">●</span></span> data to look at` : ""}</p><ol class="steps">${steps}</ol><p class="small">${end}</p>${trial}</div>`;
 }
+const anywhere = key => Object.values(routes).some(r => r.steps.some(s => s[key]));
 function stepViews() {
   const r = routes[state.walk], s = r.steps[state.step], before = state.step ? r.steps[state.step - 1].state : {};
   const rec = MAP.records?.[r.record], u = s.user, d = s.data;
@@ -282,7 +296,7 @@ function stepViews() {
   const user = u ? `<p><b>${esc(parts[u.who].name)}</b> sees: ${esc(u.sees)}</p><p>Can do: ${u.can.length ? esc(u.can.join(", ")) : "nothing"}</p><p>If they do nothing: ${esc(u.if_nothing)}</p>${u.screen ? `<p>${go("screen", u.screen, `Open this screen in the mockup`)}</p>` : ""}` : `<p class="muted">Nobody sees this step.</p>`;
   const data = d ? `<p>${esc(d.note)}</p>${d.before ? `<h3>Before</h3><pre>${esc(d.before)}</pre>` : ""}${d.after ? `<h3>After</h3><pre>${esc(d.after)}</pre>` : ""}${d.picture ? `<img src="${d.picture}" alt="${esc(d.note)}">` : ""}` : `<p class="muted">${s.sets ? "Only the fields marked under System change." : "The data does not change here."}</p>`;
   const box = (k, html) => `<section class="card view ${k}"><h2>${VIEW[k]}</h2>${html}</section>`;
-  return `<div class="three">${box("system", system)}${box("user", user)}${box("data", data)}</div>`;
+  return `<div class="three">${box("system", system)}${anywhere("user") ? box("user", user) : ""}${anywhere("data") ? box("data", data) : ""}</div>`;
 }
 function walkMarks() {
   const mark = {}, r = routes[state.walk];
@@ -299,20 +313,24 @@ function walkMarks() {
 
 // ---------- the Questions tab: what waits for the partner, and what was changed without asking
 function questions() {
-  const card = f => `<div class="find"><b>${esc(f.id)}</b> <span class="small muted">seen on the ${esc(f.seen_in === "actors" ? "actor table" : f.seen_in)}</span><p>${esc(f.flaw)}</p>
+  const card = f => `<div class="find"><b>${esc(f.id)}</b> <span class="small muted">seen on the ${esc({ map: "map", mockup: "mockup", actors: "actor table" }[f.seen_in] ?? `${f.seen_in} tab`)}</span><p>${esc(f.flaw)}</p>
     ${f.recommend && !f.answer ? `<p><b>Recommended:</b> ${esc(f.recommend)}</p>` : ""}${f.answer ? `<p><b>Your answer:</b> ${esc(f.answer)}</p>` : ""}${f.change ? `<p><b>Change:</b> ${esc(f.change)}</p>` : ""}${f.basis ? `<p class="small muted">Follows from: ${esc(f.basis)}</p>` : ""}
     <p class="small">Touches: ${f.touched.map(t => routes[t] ? go("walk", t, t) : parts[t] || conns[t] ? go("onmap", t, parts[t]?.name || place(t)) : esc(t)).join(", ")}</p></div>`;
   const groups = Object.entries(FOUND).map(([k, title]) => { const list = MAP.findings.filter(f => f.status === k); return list.length ? `<section class="card"><h2>${title} (${list.length})</h2>${list.map(card).join("")}</section><br>` : ""; }).join("");
   const gaps = MAP.left.filter(x => !x.startsWith("finding"));
-  return `<div>${groups}${gaps.length ? `<section class="card"><h2>Not drawn yet</h2><ul>${gaps.map(x => `<li>${esc(x)}</li>`).join("")}</ul></section>` : ""}</div>`;
+  return `<div>${groups}${gaps.length ? `<section class="card"><h2>Still open</h2><ul>${gaps.map(x => `<li>${esc(x)}</li>`).join("")}</ul></section>` : ""}</div>`;
 }
 
 // ---------- render
 function render() {
   const main = document.getElementById("main");
   document.querySelectorAll("[data-tab]").forEach(b => b.setAttribute("aria-selected", b.dataset.tab === state.tab));
-  main.className = { walk: "walk", map: "", mockup: "", actors: "wide", questions: "wide" }[state.tab];
-  if (state.tab === "questions") main.innerHTML = questions();
+  const own = MAP.tabs.find(t => t.file === state.tab);
+  main.className = own ? "full" : { walk: "walk", map: "", mockup: "", actors: "wide", questions: "wide" }[state.tab];
+  if (own) {
+    main.innerHTML = `<iframe title="${esc(own.name)}" sandbox="allow-scripts"></iframe>`;
+    main.querySelector("iframe").srcdoc = ownPage(own);
+  } else if (state.tab === "questions") main.innerHTML = questions();
   else if (state.tab === "actors") main.innerHTML = actorTab();
   else if (state.tab === "map") main.innerHTML = `<div class="card mapbox">${mapSvg(mapMarks())}</div><aside class="card">${details()}</aside>`;
   else if (state.tab === "mockup") {
@@ -320,7 +338,9 @@ function render() {
     main.querySelector("iframe").srcdoc = MAP.mockup.replace(/^\s*<!doctype[^>]*>|^/i, found => `${found}<script>window.START_SCREEN=${JSON.stringify(state.screen || "")}<\/script>`);
   } else {
     const r = routes[state.walk];
-    main.innerHTML = `${rail()}<div><div class="nav"><button data-move="-1" ${state.step ? "" : "disabled"}>Previous</button><button data-move="1" ${state.step < r.steps.length - 1 ? "" : "disabled"}>Next</button><span>Step ${state.step + 1} of ${r.steps.length}${r.steps[state.step].when ? `, ${esc(r.steps[state.step].when)}` : ""}</span><span class="small muted">Example: ${esc(MAP.example)}</span></div><div class="card mapbox">${mapSvg(walkMarks())}</div>${stepViews()}</div>`;
+    main.innerHTML = `${rail()}<div><div class="nav"><button data-move="-1" ${state.step ? "" : "disabled"}>Previous</button><button data-move="1" ${state.step < r.steps.length - 1 ? "" : "disabled"}>Next</button><span>Step ${state.step + 1} of ${r.steps.length}${r.steps[state.step].when ? `, ${esc(r.steps[state.step].when)}` : ""}</span>${MAP.example ? `<span class="small muted">Example: ${esc(MAP.example)}</span>` : ""}</div><div class="card mapbox">${mapSvg(walkMarks())}</div>${stepViews()}</div>`;
+    const list = main.querySelector(".picks"), picked = list.querySelector("[aria-current=true]");
+    list.scrollTop = picked.offsetTop - list.offsetTop - list.clientHeight / 2;
   }
 }
 function openWalk(id, step) {
@@ -348,6 +368,8 @@ document.addEventListener("keydown", e => {
   state.step = Math.max(0, Math.min(routes[state.walk].steps.length - 1, state.step + (e.key === "ArrowRight" ? 1 : -1)));
   render();
 });
+addEventListener("message", e => { if (routes[e.data?.walk]) { openWalk(e.data.walk, e.data.step); render(); } });
+document.getElementById("own").innerHTML = MAP.tabs.map(t => `<button role="tab" data-tab="${esc(t.file)}">${esc(t.name)}</button>`).join("");
 if (!MAP.actor_table.length) document.querySelector("[data-tab=actors]").remove();
 if (!MAP.mockup) document.querySelector("[data-tab=mockup]").remove();
 document.title = `${MAP.title}: system map`;

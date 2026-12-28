@@ -101,8 +101,9 @@ loaded by name on OpenCode (`@start-task`).
   profile-to-brief recipe for many-instance investigations),
   `persistent-model-discovery` (grain, immutability, corrections,
   consumers, acceptance locked into a TRD before the PRD),
-  `walking-through-designs` (a system map, a mockup and an actor table
-  that correct each other until none shows anything new), `wizard` (a
+  `walking-through-designs` (one page of views, such as a system map,
+  a mockup or the data after each step, that correct each other until
+  none shows anything new), `wizard` (a
   bash script that walks your partner through steps only they can do:
   dashboard clicks, tokens, CI secrets)
 - **14 entry points** — see [Which entry point when](#which-entry-point-when)

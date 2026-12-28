@@ -78,14 +78,15 @@ Phase 1c walkthroughs     (v1.17) when the idea has several parts,
    people who act, or changing data → walking-through-designs, before
    the PRD: a rough map (people, steps, screens; no modules) sketched
    from the brainstorm, brief and commitments, or the distilled corpus →
-   three views take turns: system map → mockup → actor table (every
-   state × every person) → map again; each is pondered as a whole, then
-   followed case by case → findings logged → fixed when an agreed
+   views take turns, one tab each on one page: system map → mockup when
+   people see screens → actor table (every state × every person) when a
+   case waits in stages → a drawing of the project's own when the flaw
+   would sit in the data, computed by a trial of the steps → map again;
+   each is pondered as a whole, then followed case by case → findings logged → fixed when an agreed
    requirement settles it, else asked with a recommendation → the change
    is carried into the other views → until every view, looked over since
    the last change, shows nothing new → partner looks → endings feed
-   *Done when*; states and actor table only when a case waits in stages;
-   one home: project/walkthroughs/
+   *Done when*; one home: project/walkthroughs/
    ↓
 Phase 1c PRD              written against brief + commitments;
                           cites them, never re-litigates them;
@@ -162,8 +163,8 @@ designing-tasks:
     prototype/<name> branch, verdict in Decisions (v1.14)
   walkthroughs: a task that adds or reshapes a flow, or a project
     with project/walkthroughs/ → walking-through-designs before the
-    design is presented: map changed first, then mockup and actor
-    table looked over, the affected walkthroughs shown with the design
+    design is presented: map changed first, then the other
+    views looked over, the affected walkthroughs shown with the design
     (v1.17)
   scope check: work that spans several PRs is a feature → feature
     spec (templates/feature-spec.md): new FRs, seams, decisions,

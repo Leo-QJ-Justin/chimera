@@ -1,18 +1,20 @@
 # Walking Through Designs — the system map
 
 > Sibling of `SKILL.md`. **Load when:** you are about to write or change
-> `project/walkthroughs/system-map.yaml`.
+> `project/walkthroughs/system-map.yaml`, or draw a tab of your own.
 
-Copy the folder [design-walkthrough](../../skeletons/design-walkthrough/)
-to `project/walkthroughs/`. Its `system-map.yaml` is a complete made-up
-example: keep the keys, replace the content. Then:
+Copy `build.py` and `page.html` from
+[design-walkthrough](../../skeletons/design-walkthrough/) to
+`project/walkthroughs/`, with the files of the closer example:
+`equipment-loans` for a design people use, `leaf-disease` for a pipeline.
+Replace the content and drop every key you do not need. Then:
 
 ```bash
 uv run project/walkthroughs/build.py
 ```
 
 It writes `system-map.html`, one file that opens offline by double-click,
-or lists every error and writes nothing. The YAML, the mockup and the
+or lists every error and writes nothing. The sources and the
 page go into the same commit. Never edit the page. An earlier draft map
 or mockup becomes a pointer to this folder.
 
@@ -36,10 +38,10 @@ change that came from the mockup or the actor table:
   store, outside system or person. More than about fifteen parts means
   two levels: draw one map per area.
 - **Position:** a column is who owns the part; a row is how often it runs
-  or how long it lasts. Choose the rows so that a part in the wrong row
+  or how long it lasts, in two or three words. Choose the rows so that a part in the wrong row
   is a visible mistake.
-- **Status:** `given`, `decided`, `proposed`, `open`, `future`. A part
-  is `decided` only after your human partner said so.
+- **Status:** `given`, `decided`, `proposed` (when left out), `open`,
+  `future`. `decided` only after your human partner said so.
 - **Connections:** the arrow follows the data. A lookup is one arrow,
   from the store to the reader.
 - **Decisions:** every open question that would change the drawing, with
@@ -69,8 +71,20 @@ rule (`rule: R4`) and the build checks that the rule exists.
 
 ## Data to look at
 
-Give a step `data.before` and `data.after` with real values: the email
-and the fields taken from it, the row before and after cleaning. For an
-image, a table or a chart, save a picture beside the map and name it in
-`data.picture`. Where data is confidential, the committed map holds
+For one step, give it `data.before` and `data.after` with real values, or
+a `data.picture`. To compare many cases side by side, draw a tab.
+
+**A tab of your own** is an HTML file listed under `tabs`, in any form
+that shows the flaw best. The page fills its `/*MAP_DATA*/null` slot, so
+take names and cases from there and never type them again. It is a view
+like the others: look it over, and carry what it shows into the map.
+
+**Run the steps; do not draw what you expect.** A small script does what
+the design says to made-up cases, awkward ones included, and writes the
+file named in `results`. Give a walkthrough an `expect`, and its result
+`holds` and `got`: the build lists each case that does not come out as
+expected. When your human partner accepts a limit, `expect` says so. Say what is a stand-in, such as a network that does not exist
+yet. The script tests the design and never becomes product code.
+
+Where data is confidential, the committed map holds
 made-up values that show the same difficulty, and says so.

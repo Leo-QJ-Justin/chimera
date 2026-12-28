@@ -98,7 +98,7 @@ The labels and mapping are defined once, in `templates/issue-tracker.md`;
 | **System map** | `project/walkthroughs/system-map.yaml` and the page built from it: the one home for a design's parts, connections, walkthroughs and findings. | living system model, architecture diagram |
 | **Walkthrough** | One case followed step by step through a design, to an ending. Each step can say what the system does, what a person sees and what the data looks like. Not a *walk*, which runs a pressure scenario. | user journey, trace |
 | **Mockup** | A throwaway, clickable page with made-up data that shows what each person sees at a step. | prototype, where production code is not meant |
-| **View** | One of three drawings of a design that correct each other: the system map, the mockup, the actor table. | |
+| **View** | One of the drawings of a design that correct each other, each on its own tab of one page: always the system map; the mockup, the actor table or a drawing of the project's own where the design needs it. | |
 | **Actor table** | Every state a case can be in against every person: what they see, can do, and what happens if they do nothing. Built from the system map. | actor view, permissions matrix |
 | **Finding (design)** | A flaw a walkthrough showed, with its fix and what the fix follows from, or its question. Entries live in the system map, not in `project/findings/`. | issue, bug |
 

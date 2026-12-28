@@ -5,11 +5,12 @@
 """Check system-map.yaml and build system-map.html from it.
 
 The map is the one home for parts, connections, walkthroughs and findings.
-page.html is the renderer and holds no project content. Any error stops the
-build, because a page with a missing step looks complete. The checks cover
+page.html draws the tabs every project shares and holds no project content;
+a project adds its own drawings under `tabs`. Any error stops the build,
+because a page with a missing step looks complete. The checks cover
 references and dead ends, never whether a rule is the right one.
 
-Run: uv run project/walkthroughs/build.py [--steps] [--done]
+Run: uv run project/walkthroughs/build.py [folder] [--steps] [--done]
 """
 
 import argparse
@@ -30,9 +31,10 @@ VIEWS = {"map", "mockup", "actors"}
 # Allowed keys per element; True marks a required one. A misspelled key is an
 # error because the page would otherwise drop the value without a sign.
 SHAPES: dict[str, dict[str, bool]] = {
-    "map": {"title": True, "example": True, "rules": False, "lanes": True, "bands": True, "records": False,
-            "states": False, "actors": False, "parts": True, "connections": True, "decisions": True, "walkthroughs": True,
-            "findings": True},
+    "map": {"title": True, "example": False, "rules": False, "tabs": False, "results": False, "lanes": False,
+            "bands": False, "records": False, "states": False, "actors": False, "parts": True, "connections": True,
+            "decisions": False, "walkthroughs": True, "findings": False},
+    "tab": {"name": True, "file": True},
     "lane": {"id": True, "label": True, "cols": True},
     "band": {"row": True, "label": True},
     "record": {"title": True, "fields": True},
@@ -40,14 +42,14 @@ SHAPES: dict[str, dict[str, bool]] = {
     "states": {"field": True, "values": True},
     "state": {"name": True, "means": True},
     "actor": {"state": True, "who": True, "note": True},
-    "part": {"id": True, "name": True, "cell": True, "kind": True, "status": True, "does": True, "starts": False,
+    "part": {"id": True, "name": True, "cell": True, "kind": False, "status": False, "does": True, "starts": False,
              "notes": False, "code": False},
-    "connection": {"id": True, "from": True, "to": True, "carries": True, "status": True},
+    "connection": {"id": True, "from": True, "to": True, "carries": True, "status": False},
     "decision": {"id": True, "question": True, "affects": True, "options": True, "drawn": True, "waits_on": False,
                  "record": False, "decided": False},
     "option": {"name": True, "effect": True},
     "walkthrough": {"id": True, "title": True, "status": False, "record": False, "from": False, "answer": False, "steps": True,
-                    "rejoin": False, "end": False},
+                    "rejoin": False, "end": False, "expect": False},
     "step": {"id": False, "at": True, "text": True, "when": False, "rule": False, "reads": False, "sets": False,
              "asks": False, "answer": False, "user": False, "data": False},
     "user": {"who": True, "sees": True, "can": True, "if_nothing": True, "screen": False},
@@ -55,7 +57,7 @@ SHAPES: dict[str, dict[str, bool]] = {
     "finding": {"id": True, "seen_in": True, "flaw": True, "status": True, "basis": False,
                 "change": False, "recommend": False, "answer": False, "touched": True},
 }
-LISTS = {"actors": "actor", "lanes": "lane", "bands": "band", "parts": "part", "connections": "connection", "decisions": "decision",
+LISTS = {"tabs": "tab", "actors": "actor", "lanes": "lane", "bands": "band", "parts": "part", "connections": "connection", "decisions": "decision",
          "walkthroughs": "walkthrough", "findings": "finding"}
 
 
@@ -114,6 +116,20 @@ def shape_errors(m: object) -> list[str]:
     return errors
 
 
+def with_defaults(m: dict) -> dict:
+    """Return the map with every optional part filled in, so that a short map needs only what it uses.
+
+    A part or connection without a status is `proposed`, because nobody has agreed to it yet.
+    """
+    parts = [{"kind": "part", "status": "proposed", **p} for p in m["parts"]]
+    columns = max((p["cell"][0] for p in parts), default=0)
+    rows = sorted({p["cell"][1] for p in parts})
+    return {"tabs": [], "decisions": [], "findings": [],
+            "lanes": [{"id": "all", "label": "", "cols": [0, columns]}],
+            "bands": [{"row": row, "label": ""} for row in rows],
+            **m, "parts": parts, "connections": [{"status": "proposed", **c} for c in m["connections"]]}
+
+
 def anchor_index(steps: list[dict], anchor: str) -> int | None:
     """Return the position of the step with this id, or None."""
     return next((i for i, s in enumerate(steps) if s.get("id") == anchor), None)
@@ -157,7 +173,7 @@ def resolve(m: dict) -> tuple[dict[str, dict], list[str]]:
             state = {**state, **s.get("sets", {})}
             s["state"] = state
         routes[wid] = {"id": wid, "title": w["title"], "status": w.get("status"), "record": record, "answer": w.get("answer"),
-                       "end": w.get("end"), "steps": steps, "parent": parent, "branches": [], "rejoin": None}
+                       "end": w.get("end"), "expect": w.get("expect"), "steps": steps, "parent": parent, "branches": [], "rejoin": None}
         return routes[wid]
 
     for wid in walks:
@@ -215,16 +231,33 @@ def structure_errors(m: dict, repo: Path) -> list[str]:
             errors.append(f"actor row {a['state']} / {a['who']}: state is not in states: {sorted(names)}")
         if parts.get(a["who"], {}).get("kind") != "person":
             errors.append(f"actor row {a['state']} / {a['who']}: who is not a person on the map")
+    views = VIEWS | {t["name"] for t in m["tabs"]}
     needs = {"fixed": ("basis", "change"), "asked": ("recommend",), "answered": ("answer", "change"), "for-users": ()}
     for f in m["findings"]:
         where = f"finding {f['id']}"
         if f["status"] not in FINDING_STATUSES:
             errors.append(f"{where}: status {f['status']!r}; allowed: {sorted(FINDING_STATUSES)}")
         errors += [f"{where}: status {f['status']!r} needs {k!r}" for k in needs.get(f["status"], ()) if k not in f]
-        if f["seen_in"] not in VIEWS:
-            errors.append(f"{where}: seen_in {f['seen_in']!r}; allowed: {sorted(VIEWS)}")
+        if f["seen_in"] not in views:
+            errors.append(f"{where}: seen_in {f['seen_in']!r}; allowed: {sorted(views)}")
         errors += [f"{where}: touched {t!r} is not an id in the map" for t in f["touched"] if t not in ids]
     return errors
+
+
+def read_results(m: dict, here: Path) -> tuple[dict, list[str]]:
+    """Return what a trial of the steps computed, and one message per missing or incomplete result."""
+    if "results" not in m:
+        return {}, [f"walkthrough {w['id']}: `expect` needs a `results` file" for w in m["walkthroughs"] if "expect" in w]
+    path = here / m["results"]
+    if not path.exists():
+        return {}, [f"results {m['results']!r} does not exist; run the script that writes it"]
+    results = json.loads(path.read_text(encoding="utf-8"))
+    found = results.get("walkthroughs", {})
+    walks = {w["id"]: w for w in m["walkthroughs"]}
+    errors = [f"results: {wid!r} is not a walkthrough" for wid in found if wid not in walks]
+    errors += [f"walkthrough {wid}: `expect` has no result with `holds` and `got`" for wid, w in walks.items()
+               if "expect" in w and not {"holds", "got"} <= found.get(wid, {}).keys()]
+    return results, errors
 
 
 def screen_names(mockup_text: str) -> set[str]:
@@ -329,7 +362,7 @@ def actor_table(m: dict, routes: dict[str, dict]) -> list[dict]:
     return rows
 
 
-def open_ends(m: dict, routes: dict[str, dict], screens: set[str], actors: list[dict]) -> list[str]:
+def open_ends(m: dict, routes: dict[str, dict], screens: set[str], actors: list[dict], results: dict) -> list[str]:
     """Return what the design still leaves unanswered. These are work, not errors."""
     left = []
     walked = {s["at"] for r in routes.values() for s in r["steps"]}
@@ -339,6 +372,8 @@ def open_ends(m: dict, routes: dict[str, dict], screens: set[str], actors: list[
     left += [f"mockup screen {name!r} is on no walkthrough" for name in sorted(screens - used)]
     left += [f"actor table: nobody has said what {a['who']} can do while a case is {a['state']}"
              for a in actors if not a["views"] and not a["note"]]
+    left += [f"walkthrough {wid}: expected {r['expect']!r}, the trial gave {results['walkthroughs'][wid]['got']!r}"
+             for wid, r in routes.items() if r["expect"] and not results["walkthroughs"][wid]["holds"]]
     left += [f"finding {f['id']} waits for an answer" for f in m["findings"] if f["status"] == "asked"]
     return left
 
@@ -383,10 +418,16 @@ def build(here: Path) -> tuple[str, list[str], str]:
         ValueError: The map has errors; the message lists every one found.
     """
     text = (here / "system-map.yaml").read_text(encoding="utf-8")
-    m = yaml.safe_load(text)
+    try:
+        m = yaml.safe_load(text)
+    except yaml.YAMLError as error:
+        raise ValueError(f"system-map.yaml cannot be read; quote text that holds a comma, colon or question mark\n{error}") from error
     errors = silent_changes(text) + shape_errors(m)
     if not errors:
-        errors = structure_errors(m, repo_root(here))
+        m = with_defaults(m)
+        results, errors = read_results(m, here)
+        errors += structure_errors(m, repo_root(here))
+        errors += [f"tab {t['name']}: file {t['file']!r} does not exist" for t in m["tabs"] if not (here / t["file"]).exists()]
     if not errors:
         routes, errors = resolve(m)
         errors = errors or walkthrough_errors(m, routes, here)
@@ -395,22 +436,26 @@ def build(here: Path) -> tuple[str, list[str], str]:
     mockup = here / "mockup.html"
     screens = screen_names(mockup.read_text(encoding="utf-8")) if mockup.exists() else set()
     actors = actor_table(m, routes)
-    left = open_ends(m, routes, screens, actors)
+    left = open_ends(m, routes, screens, actors, results)
     embed_pictures(routes, here)
-    data = {**m, "routes": routes, "left": left, "actor_table": actors,
+    tabs = [{**t, "html": (here / t["file"]).read_text(encoding="utf-8")} for t in m["tabs"]]
+    data = {**m, "routes": routes, "left": left, "actor_table": actors, "results": results, "tabs": tabs,
             "mockup": mockup.read_text(encoding="utf-8") if mockup.exists() else None}
     payload = json.dumps(data, ensure_ascii=False, default=str).replace("<", "\\u003c")
-    page = (here / "page.html").read_text(encoding="utf-8")
-    return page.replace("/*MAP_DATA*/null", payload), left, steps_text(m, routes)
+    page = (Path(__file__).resolve().parent / "page.html").read_text(encoding="utf-8")
+    # Only the first slot: page.html names the marker again where it fills a project's own tab.
+    return page.replace("/*MAP_DATA*/null", payload, 1), left, steps_text(m, routes)
 
 
 def main() -> None:
     """Write system-map.html; with --done, also fail while something is left to do."""
     parser = argparse.ArgumentParser(description="Check system-map.yaml and build system-map.html.")
-    parser.add_argument("--done", action="store_true", help="fail while an answer, a screen or an actor row is missing")
+    parser.add_argument("folder", nargs="?", type=Path, default=Path(__file__).resolve().parent,
+                        help="the folder that holds system-map.yaml; this script's own by default")
+    parser.add_argument("--done", action="store_true", help="fail while anything is left to do")
     parser.add_argument("--steps", action="store_true", help="also print every step of every walkthrough")
     args = parser.parse_args()
-    here = Path(__file__).resolve().parent
+    here = args.folder.resolve()
     try:
         page, left, steps = build(here)
     except ValueError as error:

@@ -6,25 +6,25 @@ description: Use when a design has several parts, a person who uses it, or data 
 # Walking Through Designs
 
 Rules that read well one at a time still fail together, and no single
-picture shows every failure. Draw the design as three views and let them
-correct each other: what one shows changes the design, and a changed
-design shows something new in the others.
+picture shows every failure. Draw the design as several views on one
+page and let them correct each other: what one shows changes the design,
+and a changed design shows something new in the others.
 
 | View | Shows | Reveals |
 |---|---|---|
-| **System map** | every part, what passes between them, and what the data looks like at each step | a part with no job, a missing arrow, a value nobody provides or that reads two ways, a path with no ending |
-| **Mockup** | what each person has in front of them, usable by clicking | an action they need and lack, a choice that makes no sense, a form that fits one case only |
-| **Actor table** | every state a case can be in, against every person | a person nobody thought about at that stage, and what happens when someone does nothing |
+| **System map**, always | every part, what passes between them, and what the data looks like at each step | a part with no job, a missing arrow, a value nobody provides or that reads two ways, a path with no ending |
+| **Mockup**, when people see screens | what each person has in front of them, usable by clicking | an action they need and lack, a choice that makes no sense, a form that fits one case only |
+| **Actor table**, when a case waits in stages | every state a case can be in, against every person | a person nobody thought about at that stage, and what happens when someone does nothing |
+| **A drawing of your own**, when the flaw would sit in the data | what the steps really do to it: photos after each step, rows before and after, which group each item is in | a step that destroys what it needs, a result that changes when it must not, a group that leaks into another |
 
-Use what the design needs. A case that waits in stages needs states and
-the actor table; a pipeline that runs straight through usually needs
-neither, and with no user, no mockup. Say in one line what you left out.
+Pick the views this design needs and give each a tab. Say in one line
+what you left out.
 
 **REQUIRED:** the views live in `project/walkthroughs/`, copied from
 [skeletons/design-walkthrough/](../../skeletons/design-walkthrough/).
-Load [system-map.md](system-map.md) before drawing the map and
-[mockups.md](mockups.md) before drawing the mockup or reading the actor
-table.
+Load [system-map.md](system-map.md) before drawing the map or a tab of
+your own, and [mockups.md](mockups.md) before drawing the mockup or
+reading the actor table.
 
 ## The loop
 
@@ -41,18 +41,19 @@ table.
    showed the flaw: a button added to the mockup alone hides it.
 5. **Carry the change into the other views.** From mockup or table to
    map: what part, arrow, field, state or path must exist for this to be
-   possible? From map to mockup and table: who sees this new state or
-   value, and what can they do?
-6. **Build, then look over the next view:** map, mockup, actor table,
-   map again. Draw the mockup only after a first look over the map.
+   possible? From the map outward: who sees this new state or value,
+   what can they do, and what does the changed step do to the data?
+6. **Build, then look over the next view,** and after the last one the
+   map again. Draw the other views only after a first look over the map.
+   For a pipeline keep that first map rough and try the steps on data
+   next: that shows the most.
    When the build refuses a half-finished mockup, open `mockup.html`
    itself.
-7. **When all three are quiet, try harder cases:** two at the same time,
+7. **When every view is quiet, try harder cases:** two at the same time,
    a change of mind halfway, an old case after a rule change, the first
    and the last allowed value.
 
-Never draw the views once and check that they match: three views that
-agree can be wrong together. Each turn asks what this view shows that
+Never draw the views once and check that they match: views that agree can be wrong together. Each turn asks what this view shows that
 the last one could not.
 
 ## Fix or ask
@@ -66,10 +67,12 @@ The first row that matches decides.
 | is not settled by them: a gap, two rules in conflict, a new action, a new mechanism, someone else who decides | Ask, with a recommendation, even when your answer looks obvious. |
 | needs a real user or data you do not have | Log it as a question for them. Never invent the answer. |
 
-Keep working on everything a question does not block. Draw a
-recommendation only where a walkthrough cannot reach its ending without
-one, and mark it `proposed`: a drawn mechanism reads as an agreed one,
-and each brings flaws of its own.
+When a requirement settles that a step must go but not what replaces it,
+fix the first and ask the second. Keep working on everything a question
+does not block. Draw a recommendation only where a walkthrough cannot
+reach its ending without one, and mark it `proposed`, in the design
+document too: a drawn mechanism reads as an agreed one, and each brings
+flaws of its own.
 
 ## When to stop
 
@@ -93,7 +96,7 @@ Send three things, in this order:
    recommendation, then the rest in a line each;
 2. the fixes you made, one line each, with what each follows from;
 3. `system-map.html`: ask them to look over the map first, then use the
-   mockup as each person.
+   mockup as each person and study the other tabs.
 
 You know what the design is supposed to do; they do not have that blind
 spot. What they find goes through the loop again.
