@@ -91,12 +91,14 @@ a check that the text can work, not a measured rate.
   table that a late reply reopens a closed appeal.
 
 A limit: the walker said that its last looks at the mockup and the map were
-light. The build cannot tell a real look from a recorded one.
+light. The build cannot detect that.
 
 GREEN walker gaps, and what was done after the walk (this changed text has
 not been walked again):
 
-- A quiet round looks like a skipped one → every round needs a note.
+- A log of every look could not show whether a look was real, and was
+  partly written afterwards → the log is gone; only questions and changes
+  made without asking are kept.
 - Its first read of every step came in round 9 and still found flaws →
   `build.py --steps` prints them all, from the first look.
 - "Ask" and "fix" both matched a screen change → one row for what is not
@@ -106,6 +108,3 @@ not been walked again):
   about another case sets its own values.
 - The build refused a half-finished mockup, so there was no page → open
   the mockup itself.
-
-Not changed: one small repair makes all three views due again. That cost
-three light looks here; watch whether it does so in real projects.

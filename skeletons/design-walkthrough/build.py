@@ -24,15 +24,14 @@ import yaml
 
 STATUSES = {"given", "decided", "proposed", "open", "future"}
 KINDS = {"person", "part", "store", "external"}
-FINDING_STATUSES = {"fixed", "reworked", "asked", "answered", "for-users"}
-PERSPECTIVES = {"system", "user", "data"}
-LOOKED_OVER = {"map", "mockup", "actors"}
+FINDING_STATUSES = {"fixed", "asked", "answered", "for-users"}
+VIEWS = {"map", "mockup", "actors"}
 
 # Allowed keys per element; True marks a required one. A misspelled key is an
 # error because the page would otherwise drop the value without a sign.
 SHAPES: dict[str, dict[str, bool]] = {
     "map": {"title": True, "example": True, "rules": False, "lanes": True, "bands": True, "records": True,
-            "states": False, "actors": False, "parts": True, "connections": True, "decisions": True, "walkthroughs": True, "rounds": True,
+            "states": False, "actors": False, "parts": True, "connections": True, "decisions": True, "walkthroughs": True,
             "findings": True},
     "lane": {"id": True, "label": True, "cols": True},
     "band": {"row": True, "label": True},
@@ -53,12 +52,11 @@ SHAPES: dict[str, dict[str, bool]] = {
              "asks": False, "answer": False, "user": False, "data": False},
     "user": {"who": True, "sees": True, "can": True, "if_nothing": True, "screen": False},
     "data": {"note": True, "before": False, "after": False, "picture": False},
-    "round": {"n": True, "by": True, "over": True, "walked": True, "note": True},
-    "finding": {"id": True, "round": True, "seen_in": True, "flaw": True, "status": True, "basis": False,
+    "finding": {"id": True, "seen_in": True, "flaw": True, "status": True, "basis": False,
                 "change": False, "recommend": False, "answer": False, "touched": True},
 }
 LISTS = {"actors": "actor", "lanes": "lane", "bands": "band", "parts": "part", "connections": "connection", "decisions": "decision",
-         "walkthroughs": "walkthrough", "rounds": "round", "findings": "finding"}
+         "walkthroughs": "walkthrough", "findings": "finding"}
 
 
 def silent_changes(text: str) -> list[str]:
@@ -98,7 +96,7 @@ def shape_errors(m: object) -> list[str]:
             where = f"{key}[{i}]"
             if not test(x, kind, where):
                 continue
-            where = f"{kind} {x.get('id', x.get('n', i))}"
+            where = f"{kind} {x.get('id', i)}"
             for option in x.get("options") or [] if kind == "decision" else []:
                 test(option, "option", f"{where} option")
             for n, step in enumerate(x.get("steps") or [], 1) if kind == "walkthrough" else []:
@@ -179,7 +177,7 @@ def resolve(m: dict) -> tuple[dict[str, dict], list[str]]:
 
 
 def structure_errors(m: dict, repo: Path) -> list[str]:
-    """Return broken references among lanes, parts, connections, decisions, rounds and findings."""
+    """Return broken references among lanes, parts, connections, decisions and findings."""
     errors: list[str] = []
     parts = {p["id"]: p for p in m["parts"]}
     ids = [x["id"] for key in ("parts", "connections", "decisions", "walkthroughs", "findings") for x in m[key]]
@@ -217,24 +215,14 @@ def structure_errors(m: dict, repo: Path) -> list[str]:
             errors.append(f"actor row {a['state']} / {a['who']}: state is not in states: {sorted(names)}")
         if parts.get(a["who"], {}).get("kind") != "person":
             errors.append(f"actor row {a['state']} / {a['who']}: who is not a person on the map")
-    walks = {w["id"] for w in m["walkthroughs"]}
-    numbers = [r["n"] for r in m["rounds"]]
-    if numbers != list(range(1, len(numbers) + 1)):
-        errors.append(f"rounds must be numbered 1, 2, 3 in order; got {numbers}")
-    errors += [f"round {r['n']}: walked {w!r}, which is not a walkthrough"
-               for r in m["rounds"] for w in r["walked"] if w not in walks]
-    errors += [f"round {r['n']}: over {r['over']!r}; allowed: {sorted(LOOKED_OVER)}"
-               for r in m["rounds"] if r["over"] not in LOOKED_OVER]
-    needs = {"fixed": ("basis", "change"), "reworked": ("change",), "asked": ("recommend",), "answered": ("answer", "change"), "for-users": ()}
+    needs = {"fixed": ("basis", "change"), "asked": ("recommend",), "answered": ("answer", "change"), "for-users": ()}
     for f in m["findings"]:
         where = f"finding {f['id']}"
         if f["status"] not in FINDING_STATUSES:
             errors.append(f"{where}: status {f['status']!r}; allowed: {sorted(FINDING_STATUSES)}")
         errors += [f"{where}: status {f['status']!r} needs {k!r}" for k in needs.get(f["status"], ()) if k not in f]
-        if f["seen_in"] not in PERSPECTIVES:
-            errors.append(f"{where}: seen_in {f['seen_in']!r}; allowed: {sorted(PERSPECTIVES)}")
-        if f["round"] not in numbers:
-            errors.append(f"{where}: round {f['round']} is not in rounds")
+        if f["seen_in"] not in VIEWS:
+            errors.append(f"{where}: seen_in {f['seen_in']!r}; allowed: {sorted(VIEWS)}")
         errors += [f"{where}: touched {t!r} is not an id in the map" for t in f["touched"] if t not in ids]
     return errors
 
@@ -341,11 +329,7 @@ def actor_table(m: dict, routes: dict[str, dict]) -> list[dict]:
 
 
 def open_ends(m: dict, routes: dict[str, dict], screens: set[str], actors: list[dict]) -> list[str]:
-    """Return what still keeps the loop from stopping. These are work, not errors.
-
-    A finding changes the design, so the map, the mockup and the actor table must
-    each be looked over in a round after the last one that had a finding.
-    """
+    """Return what the design still leaves unanswered. These are work, not errors."""
     left = []
     walked = {s["at"] for r in routes.values() for s in r["steps"]}
     left += [f"connection {c['id']} is on no walkthrough" for c in m["connections"]
@@ -354,19 +338,7 @@ def open_ends(m: dict, routes: dict[str, dict], screens: set[str], actors: list[
     left += [f"mockup screen {name!r} is on no walkthrough" for name in sorted(screens - used)]
     left += [f"actor table: nobody has said what {a['who']} can do while a case is {a['state']}"
              for a in actors if not a["views"] and not a["note"]]
-    changed = max((f["round"] for f in m["findings"] if f["status"] != "for-users"), default=0)
-    for name in ["map"] + (["mockup"] if screens else []) + (["actors"] if actors else []):
-        title = "actor table" if name == "actors" else name
-        last = next((r for r in reversed(m["rounds"]) if r["over"] == name), None)
-        if last is None:
-            left.append(f"the {title} has not been looked over")
-        elif last["n"] <= changed:
-            left.append(f"look over the {title} again: round {changed} found something after or during its last round")
-        elif missing := sorted(set(routes) - set(last["walked"])):
-            left.append(f"round {last['n']} did not walk {', '.join(missing)}")
     left += [f"finding {f['id']} waits for an answer" for f in m["findings"] if f["status"] == "asked"]
-    if not any(r["by"] == "partner" for r in m["rounds"]):
-        left.append("the partner has not walked it")
     return left
 
 
@@ -432,9 +404,9 @@ def build(here: Path) -> tuple[str, list[str], str]:
 
 
 def main() -> None:
-    """Write system-map.html; with --done, also fail while the loop has work left."""
+    """Write system-map.html; with --done, also fail while something is left to do."""
     parser = argparse.ArgumentParser(description="Check system-map.yaml and build system-map.html.")
-    parser.add_argument("--done", action="store_true", help="fail while a round, an answer or a walkthrough is missing")
+    parser.add_argument("--done", action="store_true", help="fail while an answer, a screen or an actor row is missing")
     parser.add_argument("--steps", action="store_true", help="also print every step of every walkthrough")
     args = parser.parse_args()
     here = Path(__file__).resolve().parent

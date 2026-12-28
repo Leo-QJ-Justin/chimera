@@ -35,7 +35,7 @@ table.
    case, with the questions in its file. Then follow every walkthrough
    in it, every step in one go: `build.py --steps` prints them. Write
    what you see, not what the design intends.
-4. **Log each flaw as a finding, then fix it or ask** (next section).
+4. **Fix each flaw or ask** (next section), and log which.
    Fix the rule or requirement and the map, not only the view that
    showed the flaw: a button added to the mockup alone hides it.
 5. **Carry the change into the other views.** From mockup or table to
@@ -44,7 +44,6 @@ table.
    value, and what can they do?
 6. **Build, then look over the next view:** map, mockup, actor table,
    map again. Draw the mockup only after a first look over the map.
-   Record a round only after looking, with a note of what you looked at.
    When the build refuses a half-finished mockup, open `mockup.html`
    itself.
 7. **When all three are quiet, try harder cases:** two at the same time,
@@ -61,7 +60,7 @@ The first row that matches decides.
 
 | The answer | Do |
 |---|---|
-| repairs something you proposed yourself | Correct it, logged as `reworked`, never as a fix. |
+| repairs something you proposed yourself | Correct it. It needs no log entry. |
 | follows from an agreed requirement or rule | Fix it. Log the change and the line it follows from. |
 | is not settled by them: a gap, two rules in conflict, a new action, a new mechanism, someone else who decides | Ask, with a recommendation, even when your answer looks obvious. |
 | needs a real user or data you do not have | Log it as a question for them. Never invent the answer. |

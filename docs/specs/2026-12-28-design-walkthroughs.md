@@ -59,7 +59,8 @@ flowchart LR
 
 The looks run one after another. Each look first considers the whole
 view, then follows every walkthrough in it. A change makes the earlier
-looks out of date, and the build lists which view needs another.
+looks out of date, so the views are looked over again. No log of the
+looks is kept.
 
 ## Where it runs
 
@@ -74,10 +75,11 @@ looks out of date, and the build lists which view needs another.
 
 | Decision | Rejected | Trigger to revisit | Supersedes |
 |---|---|---|---|
+| Log only open questions and changes made without asking | A log of every look: it records a claim, not a look, and in the test it was filled in afterwards | Views are skipped in real projects | none |
 | Three separate views that take turns, each on its own page | One combined page stepped through case by case: it hid the whole of each view | A view finds nothing in three projects | none |
 | The actor table is built from the map; only empty rows are written by hand | A table written by hand, which repeats what the walkthroughs say | none | none |
 | The agent fixes what an agreed requirement settles, and asks the rest | Ask about every flaw; or fix every flaw | A partner reverses a logged fix twice | none |
-| Stop when every view, looked over since the last change, shows nothing new; never say "error-free" | A fixed number of rounds | Rounds go on past six without the design changing | none |
+| Stop when every view, looked over since the last change, shows nothing new; never say "error-free" | A fixed number of looks | The views keep changing without the design improving | none |
 | The map owns parts, connections and walkthroughs; the design document links to it | Both hold them | Generated sections prove useful | the module table and data flow, in projects with a map |
 | A skill of its own, loaded on demand | Text in `/design-project` | none | none |
 | One page for all projects; project-specific drawings enter as pictures | A page per project | Two projects need the same new drawing | the per-project copies |
@@ -91,20 +93,19 @@ broken references, a value used before it is set, a part that acts before
 anything reaches it, an action or branch that leads nowhere, a person
 without a view, a mockup that disagrees with the map, a fix without its
 basis, and a listed code file that does not exist. It reports, without
-refusing: unused connections, a mockup screen the map does not know, a
-view not looked over since the last change, an empty actor row, unanswered
-questions, and a map that the partner has not walked.
+refusing: unused connections, a mockup screen the map does not know, an empty actor row, unanswered
+questions.
 
 It does not know whether a rule is right, whether people understand a
-screen, or whether a recorded round was really walked.
+screen, or whether a view was really looked over again.
 
 ## Evidence
 
 - `change-72`: one walk without the skill and one with it. Without it the
   agent found flaws well, but did not repeat a full round and gave nothing
   to look at. With it, the three views took turns twelve times and each
-  showed flaws that the others had not. Small edits followed that walk and
-  have not been walked again.
+  showed flaws that the others had not. Edits followed that walk,
+  the removal of the log among them, and have not been walked again.
 - `tests/test-design-walkthrough.py`: every planted flaw is refused.
 
 ## Deferred

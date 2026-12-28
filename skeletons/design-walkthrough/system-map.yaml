@@ -3,8 +3,7 @@
 # your own system and keep the same keys.
 #
 # Three views show this one design: the map, the mockup (mockup.html) and the
-# actor table. They take turns: what one shows changes the others. `rounds`
-# and `findings` keep that record.
+# actor table. They take turns: what one shows changes the others.
 #
 # One example runs through everything. Each step may show three perspectives
 # on it: `text` and `sets` (system), `user` (what a person sees and can do)
@@ -370,44 +369,30 @@ walkthroughs: # the first is the normal path; the others branch from it
         sets: {state: Closed}
     end: Closed, nothing lent
 
-rounds: # one entry per time a view was looked over as a whole: map, mockup or actors
-  - {n: 1, by: agent, over: map, walked: [W1, W5, W6], note: "The first drawing, before any screen existed."}
-  - {n: 2, by: agent, over: mockup, walked: [W1, W2, W5, W6], note: "Used it as staff with a clear, an unclear and a taken request."}
-  - {n: 3, by: agent, over: map, walked: [W1, W2, W3, W4, W5, W6], note: "Asked where each new state leads and what it holds."}
-  - {n: 4, by: agent, over: mockup, walked: [W1, W2, W3, W4, W5, W6], note: "Worked through the desk list with three cases at once."}
-  - {n: 5, by: agent, over: actors, walked: [W1, W2, W3, W4, W5, W6], note: "Read every row, first as the borrower, then as staff."}
-  - {n: 6, by: agent, over: map, walked: [W1, W2, W3, W4, W5, W6, W7], note: "Read every step again with W7 in it."}
-  - {n: 7, by: agent, over: mockup, walked: [W1, W2, W3, W4, W5, W6, W7], note: "Clicked every button as both people."}
-  - {n: 8, by: agent, over: actors, walked: [W1, W2, W3, W4, W5, W6, W7], note: "Read every row again. Closed now has a reason for both people."}
-
-findings:
+findings: # questions for the partner, and what was changed without asking
   - id: G1
-    round: 1
-    seen_in: system
+    seen_in: map
     flaw: No arrow led from Decline to the borrower, so Maya never heard anything.
     status: fixed
     basis: "Agreed requirement: the borrower is told every outcome."
     change: W5 now sends an email with the reason.
     touched: [W5, c-tell]
   - id: G2
-    round: 1
-    seen_in: data
+    seen_in: map
     flaw: "The reader took \"5/11\" as 5 November, but it can also mean 11 May."
     status: fixed
     basis: "Agreed requirement: staff settle anything the reader is not sure about."
     change: The reader leaves the dates empty and passes the wording on. The mockup got a screen to fill them in.
     touched: [reader, c-unsure, W2]
   - id: G3
-    round: 2
-    seen_in: user
+    seen_in: mockup
     flaw: After staff filled in the dates, the next screen could not say if the projector was free. The map sent those dates past the availability check.
     status: fixed
     basis: "Agreed requirement: one item is never lent to two people on one day."
     change: The map sends corrected dates back through the check.
     touched: [c-fixed, W2]
   - id: G4
-    round: 2
-    seen_in: user
+    seen_in: mockup
     flaw: With a taken projector on the screen, staff could only decline. They would want to offer other days.
     status: answered
     recommend: Add an offer that the borrower can accept or refuse.
@@ -415,29 +400,25 @@ findings:
     change: The map got a new state, Offered, and two new walkthroughs. The mockup got the button and the borrower's screen.
     touched: [inbox, W3, W4]
   - id: G5
-    round: 3
-    seen_in: system
+    seen_in: map
     flaw: The new offer went out without a check, and nobody held the days while Maya decided.
     status: fixed
     basis: "Agreed requirement: one item is never lent to two people on one day."
     change: Offered dates go through the check and are held until Maya answers.
     touched: [W3, W4, c-fixed, c-book]
   - id: G6
-    round: 3
-    seen_in: system
+    seen_in: map
     flaw: Nothing leads out of the state Offered if Maya never answers, and the days stay held.
     status: asked
     recommend: Close the request after three days, free the days and tell her.
     touched: [W3]
   - id: G7
-    round: 4
-    seen_in: user
+    seen_in: mockup
     flaw: The mockup draws one shared list. We do not know if staff work from a list or one request at a time.
     status: for-users
     touched: [inbox, staff]
   - id: G8
-    round: 5
-    seen_in: user
+    seen_in: actors
     flaw: The row for WaitingForStaff and Borrower was empty. Maya could not withdraw a request she no longer needs, on the map or on a screen.
     status: answered
     recommend: Let her withdraw it while staff have not decided.

@@ -37,11 +37,8 @@
   main.walk svg { max-height: 44vh; }
   .lnk { border: 0; background: none; padding: 0; color: var(--system); text-decoration: underline; text-underline-offset: 2px; text-align: left; vertical-align: top; }
   .tag { display: inline-block; font-size: 12.5px; padding: 0 8px; border-radius: 10px; border: 1px solid var(--line); background: var(--soft); white-space: nowrap; }
-  .tag.decided, .tag.fixed, .tag.answered { border-color: #1d6a4a; color: #1d6a4a; background: #e2f1e9; }
-  .tag.open, .tag.asked { border-color: #8a4b00; color: #8a4b00; background: #fbefdc; }
-  .tag.system { color: var(--system); border-color: var(--system); background: var(--system-f); }
-  .tag.user { color: var(--user); border-color: var(--user); background: var(--user-f); }
-  .tag.data { color: var(--data); border-color: var(--data); background: var(--data-f); }
+  .tag.decided { border-color: #1d6a4a; color: #1d6a4a; background: #e2f1e9; }
+  .tag.open { border-color: #8a4b00; color: #8a4b00; background: #fbefdc; }
   ul { margin: 4px 0; padding-left: 20px; }
   table { border-collapse: collapse; width: 100%; font-size: 14px; }
   th, td { text-align: left; vertical-align: top; padding: 5px 10px 5px 0; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
@@ -100,7 +97,7 @@
     <button role="tab" data-tab="mockup">Mockup</button>
     <button role="tab" data-tab="actors">Actors</button>
     <button role="tab" data-tab="walk">Walkthroughs</button>
-    <button role="tab" data-tab="rounds">Rounds</button>
+    <button role="tab" data-tab="questions">Questions</button>
   </div>
   <span class="state muted" id="state"></span>
 </header>
@@ -114,8 +111,8 @@ const parts = byId(MAP.parts), conns = byId(MAP.connections), routes = MAP.route
 const esc = s => String(s ?? "").replace(/[&<>"]/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]));
 const KIND = { person: "person", part: "part", store: "store", external: "outside system" };
 const VIEW = { system: "System", user: "User", data: "Data" };
-const FOUND = { asked: "waits for your answer", fixed: "fixed, from what you agreed", answered: "settled by you", "for-users": "to ask real users", reworked: "corrected in the agent's own proposal" };
-const tag = s => `<span class="tag ${esc(s)}">${esc(VIEW[s] || FOUND[s] || s)}</span>`;
+const FOUND = { asked: "Waiting for your answer", fixed: "Changed without asking you", answered: "Settled by you", "for-users": "To ask real users" };
+const tag = s => `<span class="tag ${esc(s)}">${esc(s)}</span>`;
 const place = at => conns[at] ? `${parts[conns[at].from].name} → ${parts[conns[at].to].name}` : `Inside ${parts[at].name}`;
 const go = (kind, id, text) => `<button class="lnk" data-${kind}="${esc(id)}">${esc(text)}</button>`;
 const state = { tab: "map", walk: MAP.walkthroughs[0]?.id, step: 0, sel: null, screen: null };
@@ -300,26 +297,22 @@ function walkMarks() {
   return mark;
 }
 
-// ---------- the Rounds tab: how the views changed each other
-function rounds() {
-  const card = f => `<div class="find"><b>${esc(f.id)}</b> ${tag(f.seen_in)} ${tag(f.status)}<p>${esc(f.flaw)}</p>
+// ---------- the Questions tab: what waits for the partner, and what was changed without asking
+function questions() {
+  const card = f => `<div class="find"><b>${esc(f.id)}</b> <span class="small muted">seen on the ${esc(f.seen_in === "actors" ? "actor table" : f.seen_in)}</span><p>${esc(f.flaw)}</p>
     ${f.recommend && !f.answer ? `<p><b>Recommended:</b> ${esc(f.recommend)}</p>` : ""}${f.answer ? `<p><b>Your answer:</b> ${esc(f.answer)}</p>` : ""}${f.change ? `<p><b>Change:</b> ${esc(f.change)}</p>` : ""}${f.basis ? `<p class="small muted">Follows from: ${esc(f.basis)}</p>` : ""}
     <p class="small">Touches: ${f.touched.map(t => routes[t] ? go("walk", t, t) : parts[t] || conns[t] ? go("onmap", t, parts[t]?.name || place(t)) : esc(t)).join(", ")}</p></div>`;
-  const asked = MAP.findings.filter(f => f.status === "asked");
-  const story = MAP.rounds.map(r => {
-    const found = MAP.findings.filter(f => f.round === r.n);
-    return `<section class="card"><h2>Round ${r.n}: ${r.by === "partner" ? "you" : "the agent"} looked over the ${r.over === "actors" ? "actor table" : esc(r.over)}</h2><p>${esc(r.note)}</p><p class="small muted">Followed ${esc(r.walked.join(", "))}</p>${found.length ? found.map(card).join("") : "<p>Nothing new.</p>"}</section>`;
-  }).join("<br>");
-  const left_ = MAP.left.length ? `<ul>${MAP.left.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : `<p>Nothing. The loop can stop.</p>`;
-  return `<div>${asked.length ? `<section class="card"><h2>Waiting for your answer (${asked.length})</h2>${asked.map(card).join("")}</section><br>` : ""}<section class="card"><h2>Left to do</h2>${left_}</section><br>${story}</div>`;
+  const groups = Object.entries(FOUND).map(([k, title]) => { const list = MAP.findings.filter(f => f.status === k); return list.length ? `<section class="card"><h2>${title} (${list.length})</h2>${list.map(card).join("")}</section><br>` : ""; }).join("");
+  const gaps = MAP.left.filter(x => !x.startsWith("finding"));
+  return `<div>${groups}${gaps.length ? `<section class="card"><h2>Not drawn yet</h2><ul>${gaps.map(x => `<li>${esc(x)}</li>`).join("")}</ul></section>` : ""}</div>`;
 }
 
 // ---------- render
 function render() {
   const main = document.getElementById("main");
   document.querySelectorAll("[data-tab]").forEach(b => b.setAttribute("aria-selected", b.dataset.tab === state.tab));
-  main.className = { walk: "walk", map: "", mockup: "", actors: "wide", rounds: "wide" }[state.tab];
-  if (state.tab === "rounds") main.innerHTML = rounds();
+  main.className = { walk: "walk", map: "", mockup: "", actors: "wide", questions: "wide" }[state.tab];
+  if (state.tab === "questions") main.innerHTML = questions();
   else if (state.tab === "actors") main.innerHTML = actorTab();
   else if (state.tab === "map") main.innerHTML = `<div class="card mapbox">${mapSvg(mapMarks())}</div><aside class="card">${details()}</aside>`;
   else if (state.tab === "mockup") {
@@ -360,7 +353,7 @@ if (!MAP.mockup) document.querySelector("[data-tab=mockup]").remove();
 document.title = `${MAP.title}: system map`;
 document.getElementById("title").textContent = MAP.title;
 const waiting = MAP.findings.filter(f => f.status === "asked").length;
-document.getElementById("state").textContent = `${MAP.rounds.length} rounds, ${waiting} ${waiting === 1 ? "question" : "questions"} for you`;
+document.getElementById("state").textContent = `${waiting} ${waiting === 1 ? "question" : "questions"} for you`;
 render();
 </script>
 </body>

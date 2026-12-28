@@ -75,7 +75,7 @@ def outcome(changes: list[tuple[str, str, str]]) -> tuple[str, list[str]]:
 
 page, left, _ = builder.build(SKELETON)
 check(page == (SKELETON / "system-map.html").read_text(encoding="utf-8"), "the shipped page matches its sources")
-check(left == ["finding G6 waits for an answer", "the partner has not walked it"], f"the example shows an open loop {left}")
+check(left == ["finding G6 waits for an answer"], f"the example shows an open loop {left}")
 check("http://" not in page and "https://" not in page, "the page loads nothing from outside")
 
 for name, file, old, new, expected in FLAWS:
@@ -84,25 +84,8 @@ for name, file, old, new, expected in FLAWS:
 
 answered = ("system-map.yaml", "    status: asked\n    recommend: Close the request after three days, free the days and tell her.",
             "    status: answered\n    answer: Agreed\n    change: W3 closes after three days.")
-ALL = "walked: [W1, W2, W3, W4, W5, W6, W7]"
-LAST = "  - {n: 8, by: agent, over: actors, " + ALL + ', note: "Read every row again. Closed now has a reason for both people."}\n'
-
-
-def with_rounds(extra: str) -> tuple[str, str, str]:
-    return ("system-map.yaml", LAST, LAST + extra)
-
-
-message, left = outcome([answered, with_rounds("  - {n: 9, by: partner, over: mockup, " + ALL + ", note: Used it as staff.}\n")])
-check(not message and not left, f"an answered, partner-walked design has nothing left {message or left or ''}")
-
-message, left = outcome([("system-map.yaml", "  - id: G7\n    round: 4", "  - id: G7\n    round: 7"),
-                         ("system-map.yaml", "    status: for-users", "    status: reworked\n    change: One list per person.")])
-check(any("look over the mockup again" in item for item in left), "a flaw the mockup showed asks for the mockup again")
-check(any("look over the map again" in item for item in left), "a flaw the mockup showed asks for the map again")
-check(not any("actor table again" in item for item in left), "a view looked over after that flaw still counts")
-
-message, left = outcome([("system-map.yaml", LAST, "")])
-check(any("look over the actor table again" in item for item in left), "the actor table must be looked over after the last change")
+message, left = outcome([answered])
+check(not message and not left, f"an answered design has nothing left {message or left or ''}")
 
 message, left = outcome([("system-map.yaml", '  - {state: Offered, who: staff, note: "See it in the list. Nothing to do: the borrower acts next."}\n', "")])
 check(any("what staff can do while a case is Offered" in item for item in left), "a person without an answer for a state is reported")
