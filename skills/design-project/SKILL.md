@@ -132,6 +132,11 @@ them.
 
 ## Phase 1c — PRD
 
+First, when the idea has several parts, people who act on it, or data
+that changes on the way, run chimera:walking-through-designs on one real
+example. Its fixes and answered questions go into the PRD; each
+walkthrough's ending is a candidate *Done when*.
+
 Fill the type-matched PRD template into `project/requirements.md`, written against
 the Phase 1a brief and the Phase 1b commitments:
 
@@ -261,6 +266,10 @@ here and not in an ADR. Delete the section for every other project.
 Data flows and module pipelines are mermaid `flowchart`; schedules are
 mermaid `gantt`. ASCII arrows are correct only for a single linear chain,
 and repo layout stays a text tree.
+
+When `project/walkthroughs/` exists, update the map to this design and
+walk every walkthrough again; the design document links to the map
+instead of repeating its parts.
 
 **Self-check before presenting:** the STE pass is run; every domain
 noun matches the PRD Terms table; every other name in the document has

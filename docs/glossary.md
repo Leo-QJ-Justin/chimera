@@ -95,6 +95,10 @@ The labels and mapping are defined once, in `templates/issue-tracker.md`;
 | **Ruling** | A decision the controller makes without the partner, logged as `Ruling: what - why - cost if wrong`. Never for a must-ask item. | |
 | **Vertical slice** | A row or plan task that delivers one behavior through every module it needs, tested end to end. | horizontal layer, module-by-module rows |
 | **Walking skeleton** | Row 1: the thinnest input-to-output path through every module, tested end to end. ML: the whole pipeline on a sample, with a baseline. | |
+| **System map** | `project/walkthroughs/system-map.yaml` and the page built from it: the one home for a design's parts, connections, walkthroughs and findings. | living system model, architecture diagram |
+| **Walkthrough** | One example followed step by step through a design, to an ending. Each step can show three perspectives: system, user, data. Not a *walk*, which runs a pressure scenario. | user journey, trace |
+| **Mockup** | A throwaway, clickable page with made-up data that shows what each person sees at a step. | prototype, where production code is not meant |
+| **Finding (design)** | A flaw a walkthrough showed, with its fix and what the fix follows from, or its question. Entries live in the system map, not in `project/findings/`. | issue, bug |
 
 ## Optimization
 

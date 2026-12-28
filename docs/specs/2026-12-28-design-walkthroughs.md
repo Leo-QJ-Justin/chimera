@@ -1,0 +1,112 @@
+# Chimera improvement spec — 2026-12-28: walking through a design
+
+> Written in Simplified Technical English (ASD-STE100 register). Audience:
+> an agent that edits the chimera repository. Each section states a
+> decision and its reason.
+
+**Mode:** build. **Branch:** `claude/project-thread-8jttxy`. **Status:**
+draft, for review in the pull request.
+
+## Problem
+
+Chimera designs in text: rules, tables, module lists. Each line can be
+right while the whole is wrong. Two private projects, an application with
+model calls and a machine-learning pipeline, used pictures of the design
+during development. They showed three things:
+
+1. A map of the parts, with one example followed through it, shows steps
+   that miss an input and paths with no ending.
+2. The map alone is not enough. A mockup shows flaws that the map cannot,
+   because it takes the view of the person who uses the system.
+3. The two projects each had their own copy of the page and the build
+   script. The copies had moved apart.
+
+Chimera had no step that uses such pictures, and allowed a mockup only
+where a `frontend/` module exists.
+
+## What is added
+
+| Piece | Path | Role |
+|---|---|---|
+| Skill | `skills/walking-through-designs/` | The loop, what to fix and what to ask, when to stop |
+| Starter kit | `skeletons/design-walkthrough/` | One YAML map, one mockup, one build, one page |
+| Test | `tests/test-design-walkthrough.py` | Plants one flaw per check and expects the build to refuse it |
+
+One example runs through three perspectives at once:
+
+- **system:** which part acts, and does it have what it needs;
+- **user:** what a person sees, can do, and what happens if they do
+  nothing;
+- **data:** what the data looks like before and after.
+
+## The loop
+
+```mermaid
+flowchart TD
+  example[pick one example] --> round[walk every walkthrough: system, user, data]
+  round -->|findings| log[log each finding]
+  log -->|an agreed requirement settles it| fix[fix the design]
+  log -->|it does not| ask[ask, with a recommendation]
+  fix --> round
+  round -->|nothing new| harder[try harder examples]
+  harder -->|findings| log
+  harder -->|nothing new| partner[partner walks it and answers]
+  ask --> partner
+  partner -->|findings or answers| log
+  partner -->|nothing left| done[approval gate]
+```
+
+The rounds run one after another. One round covers all walkthroughs.
+
+## Where it runs
+
+| Moment | What happens |
+|---|---|
+| `/design-project`, before the PRD | First loop. Its results go into the PRD; the endings become *Done when* lines |
+| `/design-project`, system design | The map is updated to the modules and walked again |
+| `designing-tasks`, before the design is presented | When a task adds or reshapes a flow, or the project has a map |
+| `finishing-a-branch`, Step 0b | Unchanged. It already updates documents that the diff made stale |
+
+## Decisions
+
+| Decision | Rejected | Trigger to revisit | Supersedes |
+|---|---|---|---|
+| Three perspectives together, on one example | Choose one picture per question | A perspective finds nothing in three projects | none |
+| The agent fixes what an agreed requirement settles, and asks the rest | Ask about every flaw; or fix every flaw | A partner reverses a logged fix twice | none |
+| Stop when a full round finds nothing new; never say "error-free" | A fixed number of rounds | Rounds go on past six without the design changing | none |
+| The map owns parts, connections and walkthroughs; the design document links to it | Both hold them | Generated sections prove useful | the module table and data flow, in projects with a map |
+| A skill of its own, loaded on demand | Text in `/design-project` | none | none |
+| One page for all projects; project-specific drawings enter as pictures | A page per project | Two projects need the same new drawing | the per-project copies |
+| Mockups allowed without `frontend/` | Keep the limit | none | design-aids PT3 condition |
+| Word ceilings raised by about 35 to 70 words in four places | Cut other text first | The next compression pass | none |
+
+## What the build checks, and what it cannot
+
+It refuses: unknown or missing keys, values that YAML cuts or changes,
+broken references, a value used before it is set, a part that acts before
+anything reaches it, an action or branch that leads nowhere, a person
+without a view, a mockup that disagrees with the map, a fix without its
+basis, and a listed code file that does not exist. It reports, without
+refusing: unused connections, a last round that found flaws, unanswered
+questions, and a map that the partner has not walked.
+
+It does not know whether a rule is right, whether people understand a
+screen, or whether a recorded round was really walked.
+
+## Evidence
+
+- `change-72`: one walk without the skill and one with it. Without it the
+  agent found flaws well, but did not repeat a full round and gave
+  nothing to walk through. With it, rounds 2 to 4 found 19 more flaws.
+  The text was edited after that walk and has not been walked again.
+- `tests/test-design-walkthrough.py`: every planted flaw is refused.
+
+## Deferred
+
+| Item | Trigger |
+|---|---|
+| Generate the module table of the design document from the map | A project edits both and they disagree |
+| Shared fragments for walkthroughs that repeat steps | A map passes 20 walkthroughs |
+| Splitting one map into levels, with links between pages | A map passes 15 parts |
+| Moving the two existing private maps to the shared page | Their next edit |
+| Measuring the skill with repeated walks | The first `/optimize` run that touches it |

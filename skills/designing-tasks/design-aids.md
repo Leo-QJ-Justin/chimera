@@ -2,8 +2,8 @@
 
 > Sibling of `SKILL.md`. **Load when:** at Step 4 or 5 the design has a
 > public interface that is hard to change, a rule or state machine your
-> human partner must try before ruling on it, or a user interface in a
-> project with a `frontend/` module.
+> human partner must try before ruling on it, or a user interface whose
+> layout is open.
 
 Prose is a weak way to judge an interface, a rule or a screen. Each aid
 below gives your human partner something to compare or use. Use each aid
@@ -13,7 +13,7 @@ the situation names, and no other; most tasks need none.
 |---|---|---|
 | Public interface: other modules, teams or stored data will depend on it | Design it twice | two or three interfaces side by side |
 | A rule or state machine: approvals, retries, a matcher, a threshold | Logic demo | a page where they run the rule |
-| A screen or flow, `frontend/` present | Show it | rendered variants or a mockup |
+| The layout of a screen | Show it | rendered variants or a mockup |
 
 ## Design it twice
 
@@ -50,7 +50,10 @@ approve becomes a traced case in the task spec, and a test.
 
 ## Show it
 
-Only where the project has a `frontend/` module.
+This is about how a screen looks. To test whether the flow behind it
+works, for each person who uses it, use
+chimera:walking-through-designs instead; its mockup is the first draft
+here. Neither needs a `frontend/` module.
 
 - **Variants:** two or three layouts that differ in structure, not in
   colour, as static pages side by side. Your human partner picks one or

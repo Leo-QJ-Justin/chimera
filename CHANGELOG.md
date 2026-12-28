@@ -6,6 +6,25 @@ follows [SemVer](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+- **`walking-through-designs` skill:** follow one real example through a
+  design from three perspectives at once (system, user, data), fix what
+  the agreed requirements settle, ask about the rest, and walk again
+  until a full round finds nothing new. `/design-project` runs it before
+  the PRD and again at system design; `designing-tasks` runs it when a
+  task adds or reshapes a flow. Walked in `change-72`.
+- **`skeletons/design-walkthrough/`:** the page behind it. One YAML map,
+  one optional mockup, and a build that refuses broken references, dead
+  ends, values used before they are set, and a mockup whose buttons
+  differ from the actions the map allows. Checked by
+  `tests/test-design-walkthrough.py`.
+
+### Changed
+- **Mockups during discovery:** design-aids and `/wayfinding` no longer
+  limit mockups to projects with a `frontend/` module.
+- **System design template:** a project with a system map links to it
+  instead of repeating the parts and the data flow.
+
 ### Fixed
 - **EDA playbooks:** four statements that were wrong. Unequal variances
   go to Welch's ANOVA and Games-Howell, not Kruskal-Wallis. The largest

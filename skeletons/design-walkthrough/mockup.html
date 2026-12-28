@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup: equipment loans</title>
+<!-- A throwaway mockup with made-up data. It saves and sends nothing.
+     Each <section> is one screen: `data-screen` is the name a step in system-map.yaml uses, `data-role` is who
+     sees it. Each button's `data-action` is an action the map lists under `can`, `data-then` says what happens and
+     who acts next, and `data-next` optionally opens another screen. build.py compares the two files. -->
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.5 system-ui, sans-serif; color: #1c2430; background: #f3f5f7; }
+  .draft { background: #fff3cd; border-bottom: 2px dashed #a66b00; color: #6b4500; padding: 6px 16px; font-weight: 600; font-size: 13px; }
+  header { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 10px 16px; background: #fff; border-bottom: 1px solid #d5dbe1; }
+  header b { margin-right: auto; }
+  button { font: inherit; padding: 8px 14px; min-height: 40px; border: 1px solid #1f4f7a; border-radius: 6px; background: #fff; color: #1f4f7a; cursor: pointer; }
+  header button { padding: 2px 8px; min-height: 28px; font-size: 13px; }
+  button.on, button.main { background: #1f4f7a; color: #fff; }
+  button:focus-visible { outline: 3px solid #e08a00; outline-offset: 2px; }
+  main { max-width: 640px; margin: 16px auto; padding: 0 16px; }
+  section { background: #fff; border: 1px solid #d5dbe1; border-radius: 8px; padding: 16px; }
+  h1 { font-size: 20px; margin: 0 0 10px; }
+  dl { display: grid; grid-template-columns: 90px 1fr; gap: 4px 12px; margin: 12px 0; }
+  dt { color: #5a6673; } dd { margin: 0; }
+  textarea, input { font: inherit; width: 100%; padding: 8px; border: 1px solid #9aa7b3; border-radius: 6px; }
+  .quote { border-left: 3px solid #9aa7b3; padding-left: 10px; color: #3c4753; }
+  .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  #then { margin-top: 12px; padding: 12px 16px; border-radius: 8px; background: #e5f3ea; color: #1b5136; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<div class="draft">Draft. Made-up data. Nothing here is saved or sent.</div>
+<header><b>Equipment loans</b><span>View as:</span><span id="roles"></span></header>
+<main>
+  <section data-screen="request" data-role="Borrower">
+    <h1>Borrow something</h1>
+    <label>What do you need, and when?
+      <textarea rows="3">Hi! Can I borrow the projector from 5 to 6 November? Maya</textarea></label>
+    <div class="actions">
+      <button class="main" data-action="Send request" data-then="Sent. Desk staff decide next. You get an email either way.">Send request</button>
+    </div>
+  </section>
+  <section data-screen="decide" data-role="Desk staff">
+    <h1>Request to decide</h1>
+    <p class="quote">Hi! Can I borrow the projector from 5 to 6 November? Maya</p>
+    <dl><dt>Item</dt><dd>Projector</dd><dt>Dates</dt><dd>5 to 6 November 2026</dd><dt>Free?</dt><dd>Yes, both days</dd></dl>
+    <div class="actions">
+      <button class="main" data-action="Lend" data-then="Booked for Maya. She gets an email. Nobody needs to act.">Lend</button>
+      <button data-action="Offer other dates" data-then="Offer sent. Maya answers next." data-next="offer">Offer other dates</button>
+      <button data-action="Decline" data-then="Declined. Maya gets an email with your reason. Nobody needs to act.">Decline</button>
+    </div>
+  </section>
+  <section data-screen="dates" data-role="Desk staff">
+    <h1>Which dates are meant?</h1>
+    <p class="quote">Can I have the projector from 5/11 to 6/11?</p>
+    <dl><dt>From</dt><dd><input aria-label="From" placeholder="5 November 2026"></dd><dt>To</dt><dd><input aria-label="To" placeholder="6 November 2026"></dd></dl>
+    <div class="actions">
+      <button class="main" data-action="Save dates" data-then="Saved. The system checks that the projector is free, then you decide." data-next="decide">Save dates</button>
+    </div>
+  </section>
+  <section data-screen="offer" data-role="Borrower">
+    <h1>Other dates for the projector</h1>
+    <dl><dt>You asked</dt><dd>5 to 6 November 2026</dd><dt>Offered</dt><dd>12 to 13 November 2026</dd></dl>
+    <div class="actions">
+      <button class="main" data-action="Accept" data-then="Booked. Nobody needs to act.">Accept</button>
+      <button data-action="No thanks" data-then="Closed. Nothing is booked.">No thanks</button>
+    </div>
+  </section>
+  <div id="then" role="status" hidden></div>
+</main>
+<script>
+const screens = [...document.querySelectorAll("[data-screen]")];
+const then = document.getElementById("then");
+document.getElementById("roles").innerHTML = screens.map(s => `<button data-pick="${s.dataset.screen}">${s.dataset.role}: ${s.dataset.screen}</button>`).join(" ");
+function show(name, message = "", follow = null) {
+  const screen = screens.find(s => s.dataset.screen === name) || screens[0];
+  screens.forEach(s => { s.hidden = s !== screen; });
+  document.querySelectorAll("[data-pick]").forEach(b => b.classList.toggle("on", b.dataset.pick === screen.dataset.screen));
+  then.hidden = !message;
+  then.textContent = message;
+  if (follow) { const b = document.createElement("button"); b.textContent = "Go to the next screen"; b.dataset.follow = follow; then.append(document.createElement("br"), b); }
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  if (b.dataset.pick) show(b.dataset.pick);
+  else if (b.dataset.follow) show(b.dataset.follow);
+  else if (b.dataset.action) show(b.closest("[data-screen]").dataset.screen, b.dataset.then, b.dataset.next);
+});
+// system-map.html opens the screen of the current step by setting START_SCREEN.
+show(window.START_SCREEN || location.hash.slice(1));
+</script>
+</body>
+</html>
