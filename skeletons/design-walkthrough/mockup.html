@@ -7,7 +7,7 @@
 <!-- A throwaway mockup with made-up data. It saves and sends nothing.
      Each <section> is one screen: `data-screen` is the name a step in system-map.yaml uses, `data-role` is who
      sees it. Each button's `data-action` is an action the map lists under `can`, `data-then` says what happens and
-     who acts next, and `data-next` optionally opens another screen. build.py compares the two files. -->
+     who acts next, `data-next` optionally offers another screen, and `data-open` goes straight to one. build.py compares the two files. -->
 <style>
   :root { color-scheme: light; }
   * { box-sizing: border-box; }
@@ -24,6 +24,7 @@
   h1 { font-size: 20px; margin: 0 0 10px; }
   dl { display: grid; grid-template-columns: 90px 1fr; gap: 4px 12px; margin: 12px 0; }
   dt { color: #5a6673; } dd { margin: 0; }
+  table { width: 100%; border-collapse: collapse; } th, td { text-align: left; padding: 8px 8px 8px 0; border-top: 1px solid #d5dbe1; vertical-align: top; } th { color: #5a6673; font-weight: 500; }
   textarea, input { font: inherit; width: 100%; padding: 8px; border: 1px solid #9aa7b3; border-radius: 6px; }
   .quote { border-left: 3px solid #9aa7b3; padding-left: 10px; color: #3c4753; }
   .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
@@ -42,6 +43,23 @@
     <div class="actions">
       <button class="main" data-action="Send request" data-then="Sent. Desk staff decide next. You get an email either way.">Send request</button>
     </div>
+  </section>
+  <section data-screen="waiting" data-role="Borrower">
+    <h1>Your request</h1>
+    <dl><dt>Item</dt><dd>Projector</dd><dt>Dates</dt><dd>5 to 6 November 2026</dd><dt>Now</dt><dd>Desk staff decide next.</dd></dl>
+    <div class="actions">
+      <button data-action="Withdraw" data-then="Withdrawn. Nothing is booked. Nobody needs to act.">Withdraw</button>
+    </div>
+  </section>
+  <section data-screen="list" data-role="Desk staff">
+    <h1>Open requests</h1>
+    <!-- Different cases side by side. The actions stay the same; only the data changes. -->
+    <table>
+      <tr><th>Who</th><th>What</th><th>Acts next</th><th></th></tr>
+      <tr><td>Maya</td><td>Projector, 5 to 6 November</td><td>You, since 09:00</td><td><button data-action="Open" data-open="decide">Open</button></td></tr>
+      <tr><td>Tom</td><td>Projector, dates unclear</td><td>You, since yesterday</td><td><button data-action="Open" data-open="dates">Open</button></td></tr>
+      <tr><td>Ana</td><td>Camera, offered 12 to 13 November</td><td>Ana, for 9 days</td><td></td></tr>
+    </table>
   </section>
   <section data-screen="decide" data-role="Desk staff">
     <h1>Request to decide</h1>
@@ -88,9 +106,10 @@ document.addEventListener("click", e => {
   if (!b) return;
   if (b.dataset.pick) show(b.dataset.pick);
   else if (b.dataset.follow) show(b.dataset.follow);
+  else if (b.dataset.open) show(b.dataset.open);
   else if (b.dataset.action) show(b.closest("[data-screen]").dataset.screen, b.dataset.then, b.dataset.next);
 });
-// system-map.html opens the screen of the current step by setting START_SCREEN.
+// system-map.html opens a chosen screen by setting START_SCREEN.
 show(window.START_SCREEN || location.hash.slice(1));
 </script>
 </body>

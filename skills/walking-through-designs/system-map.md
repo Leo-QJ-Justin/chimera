@@ -16,6 +16,20 @@ or lists every error and writes nothing. The YAML, the mockup and the
 page go into the same commit. Never edit the page. An earlier draft map
 or mockup becomes a pointer to this folder.
 
+## Ponder it
+
+Look at the whole map before following a case, and again after every
+change that came from the mockup or the actor table:
+
+- What wakes each part? What would be lost without it? Do two parts do
+  one job, or does one do two?
+- Is a part in the wrong column or row? An arrow across a column is an
+  agreement with someone else: do they know?
+- Who writes each store, who reads it, and what does one row mean?
+- Does each name mean one thing, everywhere?
+- What is still `proposed` or `open`, and what waits for it?
+- Which state can a case enter and not leave?
+
 ## What goes in
 
 - **Parts:** the names the system design uses, one part per module,
@@ -31,10 +45,14 @@ or mockup becomes a pointer to this folder.
 - **Decisions:** every open question that would change the drawing, with
   its options, which one is drawn, and who or what it waits on. The
   finding that raised it names the decision and does not repeat it.
+- **States:** every stage a case can be in. The page builds the actor
+  table from them.
 - **Walkthroughs:** the first is the normal path. The others branch from
   a step (`from: W1#decide`) and either end or join again (`rejoin`).
-  Join again only where the rest is the same for this case; when the
-  person now sees or decides something else, walk on to the ending.
+  Join again when the choices from there are the same, and say in the
+  step before what the person now knows that they did not; walk on to an
+  ending when the choices differ. A branch keeps its parent's values:
+  when it is about another case, set its own.
   A walkthrough nobody agreed to yet gets `status: proposed`.
 - **`reads` and `sets`:** what a step needs and what it adds. This is
   how the build finds a step that uses a value nobody has set.

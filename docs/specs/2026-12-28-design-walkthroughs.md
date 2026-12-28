@@ -18,7 +18,10 @@ during development. They showed three things:
    that miss an input and paths with no ending.
 2. The map alone is not enough. A mockup shows flaws that the map cannot,
    because it takes the view of the person who uses the system.
-3. The two projects each had their own copy of the page and the build
+3. A table of every state against every person showed five more gaps
+   that neither the map nor the mockup had shown.
+4. The views changed each other in turns. No single pass found all of it.
+5. The two projects each had their own copy of the page and the build
    script. The copies had moved apart.
 
 Chimera had no step that uses such pictures, and allowed a mockup only
@@ -32,31 +35,31 @@ where a `frontend/` module exists.
 | Starter kit | `skeletons/design-walkthrough/` | One YAML map, one mockup, one build, one page |
 | Test | `tests/test-design-walkthrough.py` | Plants one flaw per check and expects the build to refuse it |
 
-One example runs through three perspectives at once:
+Three views show one design:
 
-- **system:** which part acts, and does it have what it needs;
-- **user:** what a person sees, can do, and what happens if they do
-  nothing;
-- **data:** what the data looks like before and after.
+- **system map:** the parts, what passes between them, the data at each
+  step;
+- **mockup:** what each person has in front of them;
+- **actor table:** every state against every person. The build makes the
+  rows from all combinations, so that a gap is an empty row and not a row
+  that nobody wrote.
 
 ## The loop
 
 ```mermaid
-flowchart TD
-  example[pick one example] --> round[walk every walkthrough: system, user, data]
-  round -->|findings| log[log each finding]
-  log -->|an agreed requirement settles it| fix[fix the design]
-  log -->|it does not| ask[ask, with a recommendation]
-  fix --> round
-  round -->|nothing new| harder[try harder examples]
-  harder -->|findings| log
-  harder -->|nothing new| partner[partner walks it and answers]
-  ask --> partner
-  partner -->|findings or answers| log
-  partner -->|nothing left| done[approval gate]
+flowchart LR
+  map[look over the map] -->|new states, paths, values| mockup[look over the mockup]
+  mockup -->|missing actions, wrong forms| table[look over the actor table]
+  table -->|people nobody thought of| map
+  map & mockup & table -->|a finding| fix[fix it, or ask the partner]
+  fix -->|changed design| map
+  table -->|no view shows anything new| partner[partner looks and answers]
+  partner -->|findings| fix
 ```
 
-The rounds run one after another. One round covers all walkthroughs.
+The looks run one after another. Each look first considers the whole
+view, then follows every walkthrough in it. A change makes the earlier
+looks out of date, and the build lists which view needs another.
 
 ## Where it runs
 
@@ -71,9 +74,10 @@ The rounds run one after another. One round covers all walkthroughs.
 
 | Decision | Rejected | Trigger to revisit | Supersedes |
 |---|---|---|---|
-| Three perspectives together, on one example | Choose one picture per question | A perspective finds nothing in three projects | none |
+| Three separate views that take turns, each on its own page | One combined page stepped through case by case: it hid the whole of each view | A view finds nothing in three projects | none |
+| The actor table is built from the map; only empty rows are written by hand | A table written by hand, which repeats what the walkthroughs say | none | none |
 | The agent fixes what an agreed requirement settles, and asks the rest | Ask about every flaw; or fix every flaw | A partner reverses a logged fix twice | none |
-| Stop when a full round finds nothing new; never say "error-free" | A fixed number of rounds | Rounds go on past six without the design changing | none |
+| Stop when every view, looked over since the last change, shows nothing new; never say "error-free" | A fixed number of rounds | Rounds go on past six without the design changing | none |
 | The map owns parts, connections and walkthroughs; the design document links to it | Both hold them | Generated sections prove useful | the module table and data flow, in projects with a map |
 | A skill of its own, loaded on demand | Text in `/design-project` | none | none |
 | One page for all projects; project-specific drawings enter as pictures | A page per project | Two projects need the same new drawing | the per-project copies |
@@ -87,7 +91,8 @@ broken references, a value used before it is set, a part that acts before
 anything reaches it, an action or branch that leads nowhere, a person
 without a view, a mockup that disagrees with the map, a fix without its
 basis, and a listed code file that does not exist. It reports, without
-refusing: unused connections, a last round that found flaws, unanswered
+refusing: unused connections, a mockup screen the map does not know, a
+view not looked over since the last change, an empty actor row, unanswered
 questions, and a map that the partner has not walked.
 
 It does not know whether a rule is right, whether people understand a
@@ -96,9 +101,10 @@ screen, or whether a recorded round was really walked.
 ## Evidence
 
 - `change-72`: one walk without the skill and one with it. Without it the
-  agent found flaws well, but did not repeat a full round and gave
-  nothing to walk through. With it, rounds 2 to 4 found 19 more flaws.
-  The text was edited after that walk and has not been walked again.
+  agent found flaws well, but did not repeat a full round and gave nothing
+  to look at. With it, the three views took turns twelve times and each
+  showed flaws that the others had not. Small edits followed that walk and
+  have not been walked again.
 - `tests/test-design-walkthrough.py`: every planted flaw is refused.
 
 ## Deferred

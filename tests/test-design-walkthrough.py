@@ -41,6 +41,7 @@ FLAWS = [
     ("walkthrough without an ending", "system-map.yaml", "    end: Closed, nothing lent\n", "", "exactly one of `end` and `rejoin`"),
     ("fix without its basis", "system-map.yaml", '    basis: "Agreed requirement: the borrower is told every outcome."\n', "", "needs 'basis'"),
     ("open decision that waits on nobody", "system-map.yaml", '    waits_on: "IT: can the system read the office calendar?"\n', "", "needs `waits_on`"),
+    ("state that is not in the list", "system-map.yaml", "sets: {state: Lent}", "sets: {state: Gone}", "which is not in states"),
     ("mockup without the button", "mockup.html", 'data-action="Decline"', 'data-old="Decline"', "the mockup screen offers"),
     ("mockup without the screen", "mockup.html", 'data-screen="offer"', 'data-screen="other"', "is not in mockup.html"),
 ]
@@ -72,24 +73,42 @@ def outcome(changes: list[tuple[str, str, str]]) -> tuple[str, list[str]]:
             return str(error), []
 
 
-page, left = builder.build(SKELETON)
+page, left, _ = builder.build(SKELETON)
 check(page == (SKELETON / "system-map.html").read_text(encoding="utf-8"), "the shipped page matches its sources")
-check(left == ["finding G4 waits for an answer", "the partner has not walked it"], f"the example shows an open loop {left}")
+check(left == ["finding G6 waits for an answer", "the partner has not walked it"], f"the example shows an open loop {left}")
 check("http://" not in page and "https://" not in page, "the page loads nothing from outside")
 
 for name, file, old, new, expected in FLAWS:
     message, _ = outcome([(file, old, new)])
     check(expected in message, f"refuses: {name}" + ("" if expected in message else f"; got {message!r}"))
 
-answered = ("system-map.yaml", "    status: asked\n    recommend: Close it after three days and tell her.",
+answered = ("system-map.yaml", "    status: asked\n    recommend: Close the request after three days, free the days and tell her.",
             "    status: answered\n    answer: Agreed\n    change: W3 closes after three days.")
-rounds = ("system-map.yaml", "findings:\n  - id: G1", "  - {n: 4, by: partner, walked: [W1, W2, W3, W4, W5, W6]}\n\nfindings:\n  - id: G1")
-message, left = outcome([answered, rounds])
-check(not message and not left, f"an answered, partner-walked map has nothing left {message or left or ''}")
+ALL = "walked: [W1, W2, W3, W4, W5, W6, W7]"
+LAST = "  - {n: 8, by: agent, over: actors, " + ALL + ', note: "Read every row again. Closed now has a reason for both people."}\n'
 
-late = ("system-map.yaml", "  - id: G3\n    round: 2", "  - id: G3\n    round: 3")
-message, left = outcome([late])
-check(any("another round is due" in item for item in left), "a last round with a finding asks for another")
+
+def with_rounds(extra: str) -> tuple[str, str, str]:
+    return ("system-map.yaml", LAST, LAST + extra)
+
+
+message, left = outcome([answered, with_rounds("  - {n: 9, by: partner, over: mockup, " + ALL + ", note: Used it as staff.}\n")])
+check(not message and not left, f"an answered, partner-walked design has nothing left {message or left or ''}")
+
+message, left = outcome([("system-map.yaml", "  - id: G7\n    round: 4", "  - id: G7\n    round: 7"),
+                         ("system-map.yaml", "    status: for-users", "    status: reworked\n    change: One list per person.")])
+check(any("look over the mockup again" in item for item in left), "a flaw the mockup showed asks for the mockup again")
+check(any("look over the map again" in item for item in left), "a flaw the mockup showed asks for the map again")
+check(not any("actor table again" in item for item in left), "a view looked over after that flaw still counts")
+
+message, left = outcome([("system-map.yaml", LAST, "")])
+check(any("look over the actor table again" in item for item in left), "the actor table must be looked over after the last change")
+
+message, left = outcome([("system-map.yaml", '  - {state: Offered, who: staff, note: "See it in the list. Nothing to do: the borrower acts next."}\n', "")])
+check(any("what staff can do while a case is Offered" in item for item in left), "a person without an answer for a state is reported")
+
+message, left = outcome([("mockup.html", "<div id=\"then\"", '<section data-screen="extra" data-role="Borrower"></section>\n  <div id="then"')])
+check(any("'extra' is on no walkthrough" in item for item in left), "a screen the map does not know is reported")
 
 if failures:
     sys.exit(f"{len(failures)} failed")

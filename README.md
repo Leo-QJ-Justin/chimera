@@ -101,8 +101,8 @@ loaded by name on OpenCode (`@start-task`).
   profile-to-brief recipe for many-instance investigations),
   `persistent-model-discovery` (grain, immutability, corrections,
   consumers, acceptance locked into a TRD before the PRD),
-  `walking-through-designs` (one example followed through system, user
-  and data, fixed and repeated until a round finds nothing new), `wizard` (a
+  `walking-through-designs` (a system map, a mockup and an actor table
+  that correct each other until none shows anything new), `wizard` (a
   bash script that walks your partner through steps only they can do:
   dashboard clicks, tokens, CI secrets)
 - **14 entry points** — see [Which entry point when](#which-entry-point-when)
@@ -133,8 +133,8 @@ loaded by name on OpenCode (`@start-task`).
   pipelines), `skeletons/repo-template/` (the folder layout and its
   check), `skeletons/app-slice/` (one tested application slice: use
   case, port, adapters, composition root) and
-  `skeletons/design-walkthrough/` (a system map, a mockup and the data
-  behind them on one page, with a checking build); see
+  `skeletons/design-walkthrough/` (a system map, a mockup and an actor
+  table on one page, with a checking build); see
   [skeletons/README.md](skeletons/README.md)
 - **1 rules pack** — `rules/common/` + `rules/python/`, copied into each
   project by `/new-project` (see [Rules](#rules))

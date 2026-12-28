@@ -47,6 +47,7 @@
   th, td { text-align: left; vertical-align: top; padding: 5px 10px 5px 0; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
   tr:first-child > * { border-top: 0; }
   th { font-weight: 500; color: var(--ink2); overflow-wrap: normal; }
+  .actors th:first-child { width: 190px; } .actors th, .actors td { padding-right: 16px; overflow-wrap: normal; } .actors .lnk { white-space: nowrap; }
   tr.new td { color: var(--path); font-weight: 600; }
   /* walkthrough list and steps */
   .pick { display: block; width: 100%; text-align: left; border: 1px solid transparent; background: none; border-radius: 7px; padding: 6px 8px; }
@@ -69,7 +70,7 @@
   .view.system > h2 { color: var(--system); } .view.user > h2 { color: var(--user); } .view.data > h2 { color: var(--data); }
   pre { margin: 4px 0 10px; padding: 8px 10px; background: var(--soft); border-radius: 6px; font: 13px/1.5 ui-monospace, Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
   .view img { max-width: 100%; }
-  iframe { width: 100%; height: 600px; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
+  iframe { width: 100%; height: calc(100vh - 110px); min-height: 520px; border: 1px solid var(--line); border-radius: 10px; background: #fff; display: block; }
   .find { border-top: 1px solid var(--line); padding: 12px 0; }
   .find:first-of-type { border-top: 0; }
   /* map */
@@ -95,9 +96,11 @@
 <header>
   <h1 id="title"></h1>
   <div class="tabs" role="tablist">
-    <button role="tab" data-tab="walk">Walkthroughs</button>
     <button role="tab" data-tab="map">Map</button>
-    <button role="tab" data-tab="findings">Findings</button>
+    <button role="tab" data-tab="mockup">Mockup</button>
+    <button role="tab" data-tab="actors">Actors</button>
+    <button role="tab" data-tab="walk">Walkthroughs</button>
+    <button role="tab" data-tab="rounds">Rounds</button>
   </div>
   <span class="state muted" id="state"></span>
 </header>
@@ -111,11 +114,11 @@ const parts = byId(MAP.parts), conns = byId(MAP.connections), routes = MAP.route
 const esc = s => String(s ?? "").replace(/[&<>"]/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]));
 const KIND = { person: "person", part: "part", store: "store", external: "outside system" };
 const VIEW = { system: "System", user: "User", data: "Data" };
-const FOUND = { asked: "Waiting for your answer", fixed: "Fixed, from what you agreed", answered: "Settled by you", "for-users": "To ask real users", reworked: "Corrected in the agent's own proposals" };
-const tag = s => `<span class="tag ${esc(s)}">${esc(VIEW[s] || s)}</span>`;
+const FOUND = { asked: "waits for your answer", fixed: "fixed, from what you agreed", answered: "settled by you", "for-users": "to ask real users", reworked: "corrected in the agent's own proposal" };
+const tag = s => `<span class="tag ${esc(s)}">${esc(VIEW[s] || FOUND[s] || s)}</span>`;
 const place = at => conns[at] ? `${parts[conns[at].from].name} → ${parts[conns[at].to].name}` : `Inside ${parts[at].name}`;
 const go = (kind, id, text) => `<button class="lnk" data-${kind}="${esc(id)}">${esc(text)}</button>`;
-const state = { tab: "walk", walk: MAP.walkthroughs[0]?.id, step: 0, sel: null };
+const state = { tab: "map", walk: MAP.walkthroughs[0]?.id, step: 0, sel: null, screen: null };
 
 // ---------- map geometry: a fixed grid, with edges routed through the gutters between cells
 const X0 = 46, Y0 = 52, CW = 200, RH = 128, BW = 150, BH = 62;
@@ -216,11 +219,12 @@ function decisionHtml(d) {
 function details() {
   const p = parts[state.sel], c = conns[state.sel];
   if (c) return `<h2>${esc(place(c.id))}</h2>${tag(c.status)}<p>Carries: ${esc(c.carries)}</p><h3>Walkthroughs that use it</h3>${walkList(Object.values(routes).filter(r => r.steps.some(s => s.at === c.id)))}`;
-  if (!p) return `<h2>How the parts fit together</h2><p>Click a part to see what a change to it reaches. Columns show who owns a part. Rows show how often it runs or how long it lasts. A dashed outline is not decided.</p>${MAP.decisions.map(decisionHtml).join("")}`;
+  if (!p) return `<h2>How the parts fit together</h2><p>Look the whole map over before you follow one case. Click a part to see what a change to it reaches. Columns show who owns a part. Rows show how often it runs or how long it lasts. A dashed outline is not decided.</p>${MAP.decisions.map(decisionHtml).join("")}`;
   const line = (e, other) => `<li>${go("sel", other, parts[other].name)}: ${esc(e.carries)}</li>`;
   const ins = MAP.connections.filter(e => e.to === p.id), outs = MAP.connections.filter(e => e.from === p.id);
   const list = items => items.length ? `<ul>${items.join("")}</ul>` : `<p class="muted">Nothing.</p>`;
   return `<h2>${esc(p.name)}</h2>${tag(p.status)}<p>${esc(p.does)}</p>${p.starts ? `<p>Starts: ${esc(p.starts)}</p>` : ""}${p.notes ? `<p class="muted">${esc(p.notes)}</p>` : ""}
+    ${p.kind === "person" && screens().some(x => x.who === p.id) ? `<h3>Screens in the mockup</h3><ul>${screens().filter(x => x.who === p.id).map(x => `<li>${go("screen", x.name, x.name)}</li>`).join("")}</ul>` : ""}
     ${p.code ? `<h3>Files to open</h3><ul>${p.code.map(f => `<li><code>${esc(f)}</code></li>`).join("")}</ul>` : ""}
     <h3>Gets</h3>${list(ins.map(e => line(e, e.from)))}<h3>Gives</h3>${list(outs.map(e => line(e, e.to)))}
     <h3>Walk these again after a change</h3>${walkList(passes(p.id))}
@@ -232,6 +236,31 @@ function mapMarks() {
   if (parts[id]) mark[id] = "now";
   if (conns[id]) { mark[id] = "now"; mark[conns[id].from] = mark[conns[id].to] = "on"; }
   return mark;
+}
+
+// ---------- the Mockup tab: the whole mockup, beside where the map uses each screen
+function screens() {
+  const found = {};
+  for (const r of Object.values(routes)) r.steps.forEach((s, i) => { if (s.user?.screen && !s.shared) (found[s.user.screen] ??= { name: s.user.screen, who: s.user.who, steps: [] }).steps.push({ walk: r.id, index: i, text: s.text }); });
+  return Object.values(found);
+}
+function mockupTab() {
+  const list = screens().map(x => `<h3>${go("screen", x.name, `${parts[x.who].name}: ${x.name}`)}</h3><ul>${x.steps.map(s => `<li><button class="lnk" data-walk="${esc(s.walk)}" data-at="${s.index}">${esc(`${s.walk} step ${s.index + 1}`)}</button>: ${esc(s.text)}</li>`).join("")}</ul>`).join("");
+  return `<iframe title="Mockup" sandbox="allow-scripts"></iframe><aside class="card"><h2>What people see and do</h2><p>Use the mockup as one person at a time. If something is missing or makes no sense, the map probably has to change too.</p>${list}</aside>`;
+}
+
+// ---------- the Actors tab: every state against every person, so that a gap is an empty row
+function actorTab() {
+  const rows = MAP.states.values.map(st => {
+    const people = MAP.actor_table.filter(a => a.state === st.name);
+    return people.map((a, i) => {
+      const cells = a.views.length ? a.views.map(v => `<tr>${i === 0 && v === a.views[0] ? "@" : ""}<td>${esc(parts[a.who].name)}</td><td>${esc(v.sees)}</td><td>${v.can.length ? esc(v.can.join(", ")) : "Nothing"}</td><td>${esc(v.if_nothing)}</td><td><button class="lnk" data-walk="${esc(v.walk)}" data-at="${v.index}">${esc(`${v.walk} step ${v.index + 1}`)}</button></td></tr>`).join("")
+        : `<tr>${i === 0 ? "@" : ""}<td>${esc(parts[a.who].name)}</td><td colspan="4">${a.note ? esc(a.note) : `<span class="tag open">Nobody has said</span>`}</td></tr>`;
+      return cells;
+    }).join("").replace("@", `<th rowspan="${people.reduce((n, a) => n + Math.max(1, a.views.length), 0)}"><b>${esc(st.name)}</b><br><span class="small">${esc(st.means)}</span></th>`);
+  }).join("");
+  return `<section class="card"><h2>What each person can do, at every stage</h2><p>Read it as one person at a time. Can they decide with what they see? Is there an action for every reason they are here? What happens if they do nothing?</p>
+    <table class="actors"><tr><th>Stage</th><th>Person</th><th>Sees</th><th>Can do</th><th>If they do nothing</th><th>Where</th></tr>${rows}</table></section>`;
 }
 
 // ---------- the Walkthroughs tab
@@ -253,7 +282,7 @@ function stepViews() {
   const filled = rec.fields.filter(f => f.name in s.state);
   const system = `<p><b>${esc(place(s.at))}</b></p><p>${esc(s.text)}</p>${s.rule ? `<p class="small">Rule ${esc(s.rule)}</p>` : ""}
     <h3>${esc(rec.title)} after this step</h3>${filled.length ? `<table>${filled.map(f => `<tr class="${String(before[f.name]) !== String(s.state[f.name]) ? "new" : ""}"><th title="${esc(f.means)}">${esc(f.name)}</th><td>${esc(s.state[f.name])}</td></tr>`).join("")}</table>` : `<p class="muted">Empty.</p>`}`;
-  const user = u ? `<p><b>${esc(parts[u.who].name)}</b> sees: ${esc(u.sees)}</p><p>Can do: ${u.can.length ? esc(u.can.join(", ")) : "nothing"}</p><p>If they do nothing: ${esc(u.if_nothing)}</p>${u.screen && MAP.mockup ? `<iframe title="Mockup: ${esc(u.screen)}" sandbox="allow-scripts" data-screen="${esc(u.screen)}"></iframe>` : ""}` : `<p class="muted">Nobody sees this step.</p>`;
+  const user = u ? `<p><b>${esc(parts[u.who].name)}</b> sees: ${esc(u.sees)}</p><p>Can do: ${u.can.length ? esc(u.can.join(", ")) : "nothing"}</p><p>If they do nothing: ${esc(u.if_nothing)}</p>${u.screen ? `<p>${go("screen", u.screen, `Open this screen in the mockup`)}</p>` : ""}` : `<p class="muted">Nobody sees this step.</p>`;
   const data = d ? `<p>${esc(d.note)}</p>${d.before ? `<h3>Before</h3><pre>${esc(d.before)}</pre>` : ""}${d.after ? `<h3>After</h3><pre>${esc(d.after)}</pre>` : ""}${d.picture ? `<img src="${d.picture}" alt="${esc(d.note)}">` : ""}` : `<p class="muted">${s.sets ? "Only the fields marked under System change." : "The data does not change here."}</p>`;
   const box = (k, html) => `<section class="card view ${k}"><h2>${VIEW[k]}</h2>${html}</section>`;
   return `<div class="three">${box("system", system)}${box("user", user)}${box("data", data)}</div>`;
@@ -271,29 +300,34 @@ function walkMarks() {
   return mark;
 }
 
-// ---------- the Findings tab
-function findings() {
-  const card = f => `<div class="find"><b>${esc(f.id)}</b> ${tag(f.seen_in)} <span class="small muted">round ${f.round}</span><p>${esc(f.flaw)}</p>
-    ${f.recommend ? `<p><b>Recommended:</b> ${esc(f.recommend)}</p>` : ""}${f.answer ? `<p><b>Your answer:</b> ${esc(f.answer)}</p>` : ""}${f.change ? `<p><b>Change:</b> ${esc(f.change)}</p>` : ""}${f.basis ? `<p class="small muted">Follows from: ${esc(f.basis)}</p>` : ""}
+// ---------- the Rounds tab: how the views changed each other
+function rounds() {
+  const card = f => `<div class="find"><b>${esc(f.id)}</b> ${tag(f.seen_in)} ${tag(f.status)}<p>${esc(f.flaw)}</p>
+    ${f.recommend && !f.answer ? `<p><b>Recommended:</b> ${esc(f.recommend)}</p>` : ""}${f.answer ? `<p><b>Your answer:</b> ${esc(f.answer)}</p>` : ""}${f.change ? `<p><b>Change:</b> ${esc(f.change)}</p>` : ""}${f.basis ? `<p class="small muted">Follows from: ${esc(f.basis)}</p>` : ""}
     <p class="small">Touches: ${f.touched.map(t => routes[t] ? go("walk", t, t) : parts[t] || conns[t] ? go("onmap", t, parts[t]?.name || place(t)) : esc(t)).join(", ")}</p></div>`;
-  const groups = Object.entries(FOUND).map(([k, title]) => { const list = MAP.findings.filter(f => f.status === k); return list.length ? `<section class="card"><h2>${title} (${list.length})</h2>${list.map(card).join("")}</section>` : ""; }).join("<br>");
+  const asked = MAP.findings.filter(f => f.status === "asked");
+  const story = MAP.rounds.map(r => {
+    const found = MAP.findings.filter(f => f.round === r.n);
+    return `<section class="card"><h2>Round ${r.n}: ${r.by === "partner" ? "you" : "the agent"} looked over the ${r.over === "actors" ? "actor table" : esc(r.over)}</h2><p>${esc(r.note)}</p><p class="small muted">Followed ${esc(r.walked.join(", "))}</p>${found.length ? found.map(card).join("") : "<p>Nothing new.</p>"}</section>`;
+  }).join("<br>");
   const left_ = MAP.left.length ? `<ul>${MAP.left.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : `<p>Nothing. The loop can stop.</p>`;
-  const rounds = `<table><tr><th>Round</th><th>By</th><th>Walked</th><th>Found</th></tr>${MAP.rounds.map(r => `<tr><td>${r.n}</td><td>${esc(r.by)}</td><td>${esc(r.walked.join(", "))}</td><td>${MAP.findings.filter(f => f.round === r.n).length || "nothing new"}</td></tr>`).join("")}</table>`;
-  return `<div>${groups}<br><section class="card"><h2>Left before the loop stops</h2>${left_}</section><br><section class="card"><h2>Rounds</h2>${rounds}</section></div>`;
+  return `<div>${asked.length ? `<section class="card"><h2>Waiting for your answer (${asked.length})</h2>${asked.map(card).join("")}</section><br>` : ""}<section class="card"><h2>Left to do</h2>${left_}</section><br>${story}</div>`;
 }
 
 // ---------- render
 function render() {
   const main = document.getElementById("main");
   document.querySelectorAll("[data-tab]").forEach(b => b.setAttribute("aria-selected", b.dataset.tab === state.tab));
-  main.className = { walk: "walk", map: "", findings: "wide" }[state.tab];
-  if (state.tab === "findings") main.innerHTML = findings();
+  main.className = { walk: "walk", map: "", mockup: "", actors: "wide", rounds: "wide" }[state.tab];
+  if (state.tab === "rounds") main.innerHTML = rounds();
+  else if (state.tab === "actors") main.innerHTML = actorTab();
   else if (state.tab === "map") main.innerHTML = `<div class="card mapbox">${mapSvg(mapMarks())}</div><aside class="card">${details()}</aside>`;
-  else {
+  else if (state.tab === "mockup") {
+    main.innerHTML = mockupTab();
+    main.querySelector("iframe").srcdoc = MAP.mockup.replace(/^\s*<!doctype[^>]*>|^/i, found => `${found}<script>window.START_SCREEN=${JSON.stringify(state.screen || "")}<\/script>`);
+  } else {
     const r = routes[state.walk];
     main.innerHTML = `${rail()}<div><div class="nav"><button data-move="-1" ${state.step ? "" : "disabled"}>Previous</button><button data-move="1" ${state.step < r.steps.length - 1 ? "" : "disabled"}>Next</button><span>Step ${state.step + 1} of ${r.steps.length}${r.steps[state.step].when ? `, ${esc(r.steps[state.step].when)}` : ""}</span><span class="small muted">Example: ${esc(MAP.example)}</span></div><div class="card mapbox">${mapSvg(walkMarks())}</div>${stepViews()}</div>`;
-    const frame = main.querySelector("iframe");
-    if (frame) frame.srcdoc = MAP.mockup.replace(/^\s*<!doctype[^>]*>|^/i, found => `${found}<script>window.START_SCREEN=${JSON.stringify(frame.dataset.screen)}<\/script>`);
   }
 }
 function openWalk(id, step) {
@@ -302,11 +336,12 @@ function openWalk(id, step) {
   state.step = step ?? (r.parent ? r.parent.index + 1 : 0);
 }
 document.addEventListener("click", e => {
-  const b = e.target.closest("[data-tab],[data-walk],[data-step],[data-move],[data-onmap],[data-sel]");
+  const b = e.target.closest("[data-tab],[data-screen],[data-walk],[data-step],[data-move],[data-onmap],[data-sel]");
   if (!b) return;
   const d = b.dataset;
   if (d.tab) state.tab = d.tab;
-  else if (d.walk) openWalk(d.walk);
+  else if (d.screen) { state.tab = "mockup"; state.screen = d.screen; }
+  else if (d.walk) openWalk(d.walk, d.at && +d.at);
   else if (d.step) state.step = +d.step;
   else if (d.move) state.step += +d.move;
   else { const id = d.onmap || d.sel; state.sel = state.tab === "map" && state.sel === id ? null : id; state.tab = "map"; }
@@ -320,6 +355,8 @@ document.addEventListener("keydown", e => {
   state.step = Math.max(0, Math.min(routes[state.walk].steps.length - 1, state.step + (e.key === "ArrowRight" ? 1 : -1)));
   render();
 });
+if (!MAP.actor_table.length) document.querySelector("[data-tab=actors]").remove();
+if (!MAP.mockup) document.querySelector("[data-tab=mockup]").remove();
 document.title = `${MAP.title}: system map`;
 document.getElementById("title").textContent = MAP.title;
 const waiting = MAP.findings.filter(f => f.status === "asked").length;

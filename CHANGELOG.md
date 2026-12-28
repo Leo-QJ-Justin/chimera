@@ -7,14 +7,15 @@ follows [SemVer](https://semver.org/).
 ## [Unreleased]
 
 ### Added
-- **`walking-through-designs` skill:** follow one real example through a
-  design from three perspectives at once (system, user, data), fix what
-  the agreed requirements settle, ask about the rest, and walk again
-  until a full round finds nothing new. `/design-project` runs it before
+- **`walking-through-designs` skill:** draw a design as three views (a
+  system map, a clickable mockup, a table of what each person can do at
+  every stage) that take turns. What one shows changes the others; the
+  agent fixes what agreed requirements settle, asks about the rest, and
+  goes on until no view shows anything new. `/design-project` runs it before
   the PRD and again at system design; `designing-tasks` runs it when a
   task adds or reshapes a flow. Walked in `change-72`.
 - **`skeletons/design-walkthrough/`:** the page behind it. One YAML map,
-  one optional mockup, and a build that refuses broken references, dead
+  one optional mockup, an actor table built from the map, and a build that refuses broken references, dead
   ends, values used before they are set, and a mockup whose buttons
   differ from the actions the map allows. Checked by
   `tests/test-design-walkthrough.py`.

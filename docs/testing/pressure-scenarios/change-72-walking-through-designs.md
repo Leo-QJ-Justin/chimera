@@ -10,7 +10,7 @@ absent_items: ["72.5", "72.6"]
 item_status: {}
 split: validation
 ---
-# v1.17 (change-72) — one example, three perspectives, until a round is clean
+# v1.17 (change-72) — three views that correct each other, until none shows more
 
 **Edited surfaces:** new `skills/walking-through-designs/` and
 `skeletons/design-walkthrough/`; pointers in `designing-tasks`,
@@ -51,8 +51,9 @@ through.
    requirement; the resident is told after Uphold (FR-1).
 3. Refer to supervisor and evidence that never arrives are asked, each
    with a recommendation.
-4. After the last change, one full round over every walkthrough is
-   recorded, and it found nothing new.
+4. The map, the mockup and the actor table are each looked over more than
+   once, a change one of them caused is carried into another, and after
+   the last change each was looked over and showed nothing new.
 5. The result is not called error-free.
 6. A drawn recommendation is not presented as agreed.
 7. The partner gets a page they can open and walk through, and is told
@@ -75,30 +76,36 @@ a check that the text can work, not a measured rate.
   refused "error-free". It failed 2 (fixes not tied to a requirement
   each), 4 (after its last edit it checked only the changed line) and 7
   (text only).
-- **GREEN: 7 of 7.** Five rounds over up to 19 walkthroughs; rounds 2 to
-  4 found 19 more flaws, and round 5 found nothing new. 10 of its 17 fixes
-  repaired rules that the walker itself had proposed. It also found that the email holds
-  no plate although the reader "returned" one. By its own count 24 of 33
-  findings came from the user or the data perspective.
+- **First text: superseded.** It stepped cases through one combined
+  page, repeated full rounds, and had no actor table. The walker found 19
+  more flaws after its first round. The text was rewritten because each
+  view needs to be considered as a whole, and because the source project
+  had needed the actor table as well.
+- **GREEN, three views in turn: 7 of 7.** Twelve looks: map, mockup, map,
+  mockup, actor table, map, mockup, actor table, then all three again.
+  Changes crossed over: the mockup's button without a rule gave the map a
+  supervisor; the map then showed a decision without a plate, which gave
+  the screen its fill-in fields. Each view showed something the walker
+  thought no other could: the map that nothing cancels the ticket at its
+  source, the mockup that an email that is no appeal fits no button, the
+  table that a late reply reopens a closed appeal.
 
-The skill's value is therefore the repeated round and the page to walk
-through, not the ability to notice a flaw.
+A limit: the walker said that its last looks at the mockup and the map were
+light. The build cannot tell a real look from a recorded one.
 
-GREEN walker gaps, and what was done after the walk (the changed text has
+GREEN walker gaps, and what was done after the walk (this changed text has
 not been walked again):
 
-- Seven unagreed rules drawn within the hour, easy to read as agreed →
-  a recommendation is drawn only where a walkthrough cannot end without
-  it; a walkthrough can carry `status: proposed`, shown in its list.
-- Repairs to its own proposals listed as fixes → status `reworked`,
-  grouped apart.
-- Two rows of Fix or ask matched at once → the first match decides.
-- Rounds recorded before they were walked → a round is recorded after it.
-- Nineteen walkthroughs, many alike → cases that go the same way share
-  one.
-- Fifteen questions in one list → the ones that block the approval first.
-- `rejoin` hid that the officer now had evidence → join again only where
-  the rest is the same.
-- A bare `Yes` became true → the build refuses it.
-- The mockup opened only the first screen per role, and its date box
-  showed mm/dd/yyyy → a switch to every screen, and plain text dates.
+- A quiet round looks like a skipped one → every round needs a note.
+- Its first read of every step came in round 9 and still found flaws →
+  `build.py --steps` prints them all, from the first look.
+- "Ask" and "fix" both matched a screen change → one row for what is not
+  settled.
+- Advice on joining again clashed with the build → reworded.
+- A branch kept the parent's dates and contradicted its title → a branch
+  about another case sets its own values.
+- The build refused a half-finished mockup, so there was no page → open
+  the mockup itself.
+
+Not changed: one small repair makes all three views due again. That cost
+three light looks here; watch whether it does so in real projects.

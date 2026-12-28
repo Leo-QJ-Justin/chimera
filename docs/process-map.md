@@ -78,10 +78,12 @@ Phase 1c walkthroughs     (v1.17) when the idea has several parts,
    people who act, or changing data → walking-through-designs, before
    the PRD: a rough map (people, steps, screens; no modules) sketched
    from the brainstorm, brief and commitments, or the distilled corpus →
-   one example through system, user and data → findings logged
-   → fixed when an agreed requirement settles it, else asked with a
-   recommendation → every walkthrough again, until a full round with
-   harder examples finds nothing new → partner walks it → endings feed
+   three views take turns: system map → mockup → actor table (every
+   state × every person) → map again; each is pondered as a whole, then
+   followed case by case → findings logged → fixed when an agreed
+   requirement settles it, else asked with a recommendation → the change
+   is carried into the other views → until every view, looked over since
+   the last change, shows nothing new → partner looks → endings feed
    *Done when*; one home: project/walkthroughs/
    ↓
 Phase 1c PRD              written against brief + commitments;
@@ -159,8 +161,9 @@ designing-tasks:
     prototype/<name> branch, verdict in Decisions (v1.14)
   walkthroughs: a task that adds or reshapes a flow, or a project
     with project/walkthroughs/ → walking-through-designs before the
-    design is presented: map changed first, every walkthrough it
-    touches walked again, that list shown with the design (v1.17)
+    design is presented: map changed first, then mockup and actor
+    table looked over, the affected walkthroughs shown with the design
+    (v1.17)
   scope check: work that spans several PRs is a feature → feature
     spec (templates/feature-spec.md): new FRs, seams, decisions,
     rows split per breaking-down.md; on approval FRs go to the PRD,

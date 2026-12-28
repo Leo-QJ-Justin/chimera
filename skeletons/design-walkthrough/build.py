@@ -9,7 +9,7 @@ page.html is the renderer and holds no project content. Any error stops the
 build, because a page with a missing step looks complete. The checks cover
 references and dead ends, never whether a rule is the right one.
 
-Run: uv run project/walkthroughs/build.py [--done]
+Run: uv run project/walkthroughs/build.py [--steps] [--done]
 """
 
 import argparse
@@ -26,17 +26,21 @@ STATUSES = {"given", "decided", "proposed", "open", "future"}
 KINDS = {"person", "part", "store", "external"}
 FINDING_STATUSES = {"fixed", "reworked", "asked", "answered", "for-users"}
 PERSPECTIVES = {"system", "user", "data"}
+LOOKED_OVER = {"map", "mockup", "actors"}
 
 # Allowed keys per element; True marks a required one. A misspelled key is an
 # error because the page would otherwise drop the value without a sign.
 SHAPES: dict[str, dict[str, bool]] = {
     "map": {"title": True, "example": True, "rules": False, "lanes": True, "bands": True, "records": True,
-            "parts": True, "connections": True, "decisions": True, "walkthroughs": True, "rounds": True,
+            "states": False, "actors": False, "parts": True, "connections": True, "decisions": True, "walkthroughs": True, "rounds": True,
             "findings": True},
     "lane": {"id": True, "label": True, "cols": True},
     "band": {"row": True, "label": True},
     "record": {"title": True, "fields": True},
     "field": {"name": True, "means": True},
+    "states": {"field": True, "values": True},
+    "state": {"name": True, "means": True},
+    "actor": {"state": True, "who": True, "note": True},
     "part": {"id": True, "name": True, "cell": True, "kind": True, "status": True, "does": True, "starts": False,
              "notes": False, "code": False},
     "connection": {"id": True, "from": True, "to": True, "carries": True, "status": True},
@@ -49,11 +53,11 @@ SHAPES: dict[str, dict[str, bool]] = {
              "asks": False, "answer": False, "user": False, "data": False},
     "user": {"who": True, "sees": True, "can": True, "if_nothing": True, "screen": False},
     "data": {"note": True, "before": False, "after": False, "picture": False},
-    "round": {"n": True, "by": True, "walked": True},
+    "round": {"n": True, "by": True, "over": True, "walked": True, "note": True},
     "finding": {"id": True, "round": True, "seen_in": True, "flaw": True, "status": True, "basis": False,
                 "change": False, "recommend": False, "answer": False, "touched": True},
 }
-LISTS = {"lanes": "lane", "bands": "band", "parts": "part", "connections": "connection", "decisions": "decision",
+LISTS = {"actors": "actor", "lanes": "lane", "bands": "band", "parts": "part", "connections": "connection", "decisions": "decision",
          "walkthroughs": "walkthrough", "rounds": "round", "findings": "finding"}
 
 
@@ -102,6 +106,9 @@ def shape_errors(m: object) -> list[str]:
                     for part in ("user", "data"):
                         if part in step:
                             test(step[part], part, f"{where} step {n} {part}")
+    if "states" in m and test(m["states"], "states", "states"):
+        for value in m["states"].get("values") or []:
+            test(value, "state", "state")
     for rid, record in (m.get("records") or {}).items():
         if test(record, "record", f"record {rid}"):
             for field in record.get("fields") or []:
@@ -204,12 +211,20 @@ def structure_errors(m: dict, repo: Path) -> list[str]:
             errors.append(f"decision {d['id']}: drawn {d['drawn']!r} is not one of its options")
         if not d.get("decided") and "waits_on" not in d:
             errors.append(f"decision {d['id']}: open, so it needs `waits_on`")
+    names = {v["name"] for v in m["states"]["values"]} if "states" in m else set()
+    for a in m.get("actors", []):
+        if a["state"] not in names:
+            errors.append(f"actor row {a['state']} / {a['who']}: state is not in states: {sorted(names)}")
+        if parts.get(a["who"], {}).get("kind") != "person":
+            errors.append(f"actor row {a['state']} / {a['who']}: who is not a person on the map")
     walks = {w["id"] for w in m["walkthroughs"]}
     numbers = [r["n"] for r in m["rounds"]]
     if numbers != list(range(1, len(numbers) + 1)):
         errors.append(f"rounds must be numbered 1, 2, 3 in order; got {numbers}")
     errors += [f"round {r['n']}: walked {w!r}, which is not a walkthrough"
                for r in m["rounds"] for w in r["walked"] if w not in walks]
+    errors += [f"round {r['n']}: over {r['over']!r}; allowed: {sorted(LOOKED_OVER)}"
+               for r in m["rounds"] if r["over"] not in LOOKED_OVER]
     needs = {"fixed": ("basis", "change"), "reworked": ("change",), "asked": ("recommend",), "answered": ("answer", "change"), "for-users": ()}
     for f in m["findings"]:
         where = f"finding {f['id']}"
@@ -224,6 +239,11 @@ def structure_errors(m: dict, repo: Path) -> list[str]:
     return errors
 
 
+def screen_names(mockup_text: str) -> set[str]:
+    """Return the names of the mockup's screens."""
+    return set(re.findall(r'data-screen="([^"]+)"', mockup_text))
+
+
 def walkthrough_errors(m: dict, routes: dict[str, dict], here: Path) -> list[str]:
     """Return every skipped step, dead end and disagreement between the three perspectives."""
     errors: list[str] = []
@@ -232,7 +252,7 @@ def walkthrough_errors(m: dict, routes: dict[str, dict], here: Path) -> list[str
     rules_text = (here / m["rules"]).read_text(encoding="utf-8") if m.get("rules") else ""
     mockup = here / "mockup.html"
     mockup_text = mockup.read_text(encoding="utf-8") if mockup.exists() else ""
-    screens = set(re.findall(r'data-screen="([^"]+)"', mockup_text))
+    screens = screen_names(mockup_text)
 
     for wid, r in routes.items():
         if r["record"] not in m["records"]:
@@ -261,6 +281,9 @@ def walkthrough_errors(m: dict, routes: dict[str, dict], here: Path) -> list[str
             errors += [f"{where}: sets {k!r}, which is not a field of {r['record']}: {sorted(fields)}"
                        for k in s.get("sets", {}) if k not in fields]
             known |= set(s.get("sets", {}))
+            state = s.get("sets", {}).get(m["states"]["field"]) if "states" in m else None
+            if state and state not in {v["name"] for v in m["states"]["values"]}:
+                errors.append(f"{where}: sets the state {state!r}, which is not in states")
             if s["shared"]:
                 continue
             if s.get("rule") and not re.search(rf"(?<![\w-]){re.escape(s['rule'])}(?![\w-])", rules_text):
@@ -296,19 +319,51 @@ def walkthrough_errors(m: dict, routes: dict[str, dict], here: Path) -> list[str
     return errors
 
 
-def open_ends(m: dict, routes: dict[str, dict]) -> list[str]:
-    """Return what still keeps the loop from stopping. These are work, not errors."""
+def actor_table(m: dict, routes: dict[str, dict]) -> list[dict]:
+    """Return one row per state and person, with what the walkthroughs show there.
+
+    The rows come from every combination, not from the walkthroughs, because
+    the gaps are the combinations that no walkthrough thought of.
+    """
+    if "states" not in m:
+        return []
+    notes = {(a["state"], a["who"]): a["note"] for a in m.get("actors", [])}
+    rows = []
+    for state in m["states"]["values"]:
+        for person in (p for p in m["parts"] if p["kind"] == "person"):
+            views = [{**s["user"], "walk": r["id"], "index": i}
+                     for r in routes.values() for i, s in enumerate(r["steps"])
+                     if not s["shared"] and s.get("user", {}).get("who") == person["id"]
+                     and s["state"].get(m["states"]["field"]) == state["name"]]
+            rows.append({"state": state["name"], "who": person["id"], "views": views,
+                         "note": notes.get((state["name"], person["id"]))})
+    return rows
+
+
+def open_ends(m: dict, routes: dict[str, dict], screens: set[str], actors: list[dict]) -> list[str]:
+    """Return what still keeps the loop from stopping. These are work, not errors.
+
+    A finding changes the design, so the map, the mockup and the actor table must
+    each be looked over in a round after the last one that had a finding.
+    """
     left = []
     walked = {s["at"] for r in routes.values() for s in r["steps"]}
     left += [f"connection {c['id']} is on no walkthrough" for c in m["connections"]
              if c["id"] not in walked and c["status"] != "future"]
-    if not m["rounds"]:
-        return left + ["no round has run"]
-    last = m["rounds"][-1]
-    if missing := sorted(set(routes) - set(last["walked"])):
-        left.append(f"round {last['n']} did not walk {', '.join(missing)}")
-    if new := [f["id"] for f in m["findings"] if f["round"] == last["n"] and f["status"] != "for-users"]:
-        left.append(f"round {last['n']} still found {', '.join(new)}, so another round is due")
+    used = {s.get("user", {}).get("screen") for r in routes.values() for s in r["steps"]}
+    left += [f"mockup screen {name!r} is on no walkthrough" for name in sorted(screens - used)]
+    left += [f"actor table: nobody has said what {a['who']} can do while a case is {a['state']}"
+             for a in actors if not a["views"] and not a["note"]]
+    changed = max((f["round"] for f in m["findings"] if f["status"] != "for-users"), default=0)
+    for name in ["map"] + (["mockup"] if screens else []) + (["actors"] if actors else []):
+        title = "actor table" if name == "actors" else name
+        last = next((r for r in reversed(m["rounds"]) if r["over"] == name), None)
+        if last is None:
+            left.append(f"the {title} has not been looked over")
+        elif last["n"] <= changed:
+            left.append(f"look over the {title} again: round {changed} found something after or during its last round")
+        elif missing := sorted(set(routes) - set(last["walked"])):
+            left.append(f"round {last['n']} did not walk {', '.join(missing)}")
     left += [f"finding {f['id']} waits for an answer" for f in m["findings"] if f["status"] == "asked"]
     if not any(r["by"] == "partner" for r in m["rounds"]):
         left.append("the partner has not walked it")
@@ -331,8 +386,25 @@ def repo_root(here: Path) -> Path:
     return next((p for p in (here, *here.parents) if (p / ".git").exists()), here)
 
 
-def build(here: Path) -> tuple[str, list[str]]:
-    """Check the map in a folder and return its page and what is left to do.
+def steps_text(m: dict, routes: dict[str, dict]) -> str:
+    """Return every walkthrough as plain text, to read in one go."""
+    lines = []
+    for r in routes.values():
+        lines.append(f"\n{r['id']} {r['title']}")
+        for n, s in enumerate(r["steps"], 1):
+            if s["shared"]:
+                continue
+            values = ", ".join(f"{k}={v}" for k, v in s["state"].items())
+            lines.append(f"  {n}. [{s['at']}] {s['text']}  ({values})")
+            if user := s.get("user"):
+                lines.append(f"     {user['who']} sees: {user['sees']} Can: {', '.join(user['can']) or 'nothing'}. "
+                             f"If nothing: {user['if_nothing']}")
+        lines.append(f"  ends: {r['end'] or 'continues in ' + r['rejoin']['id']}")
+    return "\n".join(lines)
+
+
+def build(here: Path) -> tuple[str, list[str], str]:
+    """Check the map in a folder and return its page, what is left to do and its steps as text.
 
     Raises:
         ValueError: The map has errors; the message lists every one found.
@@ -347,27 +419,32 @@ def build(here: Path) -> tuple[str, list[str]]:
         errors = errors or walkthrough_errors(m, routes, here)
     if errors:
         raise ValueError("\n".join(errors))
-    left = open_ends(m, routes)
-    embed_pictures(routes, here)
     mockup = here / "mockup.html"
-    data = {**m, "routes": routes, "left": left,
+    screens = screen_names(mockup.read_text(encoding="utf-8")) if mockup.exists() else set()
+    actors = actor_table(m, routes)
+    left = open_ends(m, routes, screens, actors)
+    embed_pictures(routes, here)
+    data = {**m, "routes": routes, "left": left, "actor_table": actors,
             "mockup": mockup.read_text(encoding="utf-8") if mockup.exists() else None}
     payload = json.dumps(data, ensure_ascii=False, default=str).replace("<", "\\u003c")
     page = (here / "page.html").read_text(encoding="utf-8")
-    return page.replace("/*MAP_DATA*/null", payload), left
+    return page.replace("/*MAP_DATA*/null", payload), left, steps_text(m, routes)
 
 
 def main() -> None:
     """Write system-map.html; with --done, also fail while the loop has work left."""
     parser = argparse.ArgumentParser(description="Check system-map.yaml and build system-map.html.")
     parser.add_argument("--done", action="store_true", help="fail while a round, an answer or a walkthrough is missing")
+    parser.add_argument("--steps", action="store_true", help="also print every step of every walkthrough")
     args = parser.parse_args()
     here = Path(__file__).resolve().parent
     try:
-        page, left = build(here)
+        page, left, steps = build(here)
     except ValueError as error:
         sys.exit(f"system-map.html not written:\n{error}")
     (here / "system-map.html").write_text(page, encoding="utf-8")
+    if args.steps:
+        print(steps)
     print("system-map.html written")
     for item in left:
         print(f"left: {item}")

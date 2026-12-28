@@ -44,9 +44,9 @@ FILE_BUDGETS = {
     "skills/persistent-model-discovery/SKILL.md": 600,
     # walking-through-designs (v1.17): model-invoked, loads only when a design
     # has several parts, users or changing data; its siblings load on demand.
-    "skills/walking-through-designs/SKILL.md": 900,
-    "skills/walking-through-designs/system-map.md": 500,
-    "skills/walking-through-designs/mockups.md": 400,
+    "skills/walking-through-designs/SKILL.md": 950,
+    "skills/walking-through-designs/system-map.md": 650,
+    "skills/walking-through-designs/mockups.md": 550,
     # wizard (v1.14 row 24): model-invoked, loads only when a step needs the
     # partner's hands; template.sh is a script, not context.
     "skills/wizard/SKILL.md": 750,
