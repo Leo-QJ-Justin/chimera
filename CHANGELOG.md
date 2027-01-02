@@ -14,6 +14,11 @@ follows [SemVer](https://semver.org/).
   forecast origin, not merely lagged by one step. The reason to prefer
   precision-recall under imbalance is corrected: ROC does not flatter a
   model that never predicts the minority class, accuracy does.
+- **EDA playbooks, second check:** Welch's t-test and Welch's ANOVA are
+  the default instead of a choice made by Levene's test. Shifting a series to
+  make a multiplicative decomposition possible is no longer advised,
+  because the seasonal ratios depend on the shift. Gap fills that read
+  future values are named as a leak in forecasting features.
 
 ## [1.16.0] - 2026-12-18
 

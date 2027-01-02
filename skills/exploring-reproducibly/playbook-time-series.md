@@ -87,7 +87,8 @@ unhelpful on high-frequency or irregular series.
 
 Additive against multiplicative is a choice to state: run both and read
 which leaves a structureless residual. A multiplicative fit needs a
-positive series, so shift before dividing.
+strictly positive series. Do not add a constant to get one: the seasonal
+ratios then depend on the constant. Use the additive form instead.
 
 ## 6. Dependence structure
 
@@ -140,6 +141,9 @@ produces confident nonsense.
   supports a mean or a centred rolling mean over the ACF window.
 - Compare methods rather than defaulting: ffill, bfill, linear, cubic,
   nearest, and a centred rolling mean plotted over the same gap.
+- **Trap: fills that read the future.** Backward fill, interpolation and
+  a centred mean use values after the gap, so they leak into forecasting
+  features. There, use forward fill or a trailing mean.
 - Re-run the step-1 gap check after imputing, which catches gaps the
   chosen method could not fill.
 
