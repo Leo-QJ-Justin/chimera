@@ -32,8 +32,7 @@ Is your outcome variable continuous or categorical?
     │
     ├── Two independent groups
     │   ├── Normal + large n + known σ → Two-sample Z-test
-    │   ├── Normal + equal variances → Pooled t-test
-    │   ├── Normal + unequal variances → Welch's t-test
+    │   ├── Normal → Welch's t-test
     │   └── Non-normal → Mann-Whitney U test
     │
     └── Same group, two time points (paired)
@@ -48,11 +47,13 @@ Shapiro-Wilk chooses the path: `p > 0.05` supports a parametric test,
 Read it beside a QQ plot, because at large n Shapiro-Wilk rejects on
 deviations too small to matter.
 
-## Variance gate
+## Unequal variances
 
-Levene's test decides between the two-sample t variants: `p > 0.05` for
-equal variances gives the Pooled t-test, `p < 0.05` gives Welch's.
-Welch is the safer default when the test is ambiguous.
+Use Welch's t-test and Welch's ANOVA by default. Do not let Levene's
+test choose the variant: in small samples it misses real differences, so
+the gate keeps part of the pooled test's false positives. Welch loses
+almost no power when variances are equal. SciPy defaults to pooled; pass
+`equal_var=False`.
 
 ## Parametric and non-parametric equivalents
 
@@ -60,8 +61,8 @@ Welch is the safer default when the test is ambiguous.
 |---|---|---|
 | One group vs a known value | One-sample t | Sign test |
 | Same group, two time points | Paired t | Wilcoxon signed-rank |
-| Two independent groups | Independent two-sample t | Mann-Whitney U |
-| Three or more groups | One-way ANOVA | Kruskal-Wallis |
+| Two independent groups | Welch's t | Mann-Whitney U |
+| Three or more groups | Welch's ANOVA | Kruskal-Wallis |
 
 ## Categorical outcomes
 
@@ -77,15 +78,16 @@ Welch is the safer default when the test is ambiguous.
 
 ## Three or more groups
 
-- One-way ANOVA is gated on three assumptions: independence, normality
-  (Shapiro-Wilk per group), and homogeneity of variance (Levene).
-- **Unequal variances → Welch's ANOVA**, then Games-Howell (SciPy
-  `f_oneway` and `tukey_hsd` with `equal_var=False`). Kruskal-Wallis
-  reacts to spread even when centres are equal.
+- One-way ANOVA is gated on independence and normality (Shapiro-Wilk per
+  group).
+- **Default: Welch's ANOVA**, then Games-Howell (SciPy `f_oneway` and
+  `tukey_hsd` with `equal_var=False`). Kruskal-Wallis is no remedy for
+  unequal variances: it reacts to spread even when centres are equal.
 - **Non-normal with similar spread → Kruskal-Wallis.**
 - ANOVA says some group differs. Only the post hoc names which.
-- **Tukey-Kramer is the default post hoc.** It handles unequal group
-  sizes; Bonferroni is overly strict and has lower power.
+- **Tukey-Kramer** is the post hoc when equal variances follow from the
+  design. It handles unequal group sizes; Bonferroni is overly strict
+  and has lower power.
 
 ## Recording the result
 
